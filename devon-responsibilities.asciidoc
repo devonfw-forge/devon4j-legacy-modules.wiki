@@ -21,10 +21,16 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 |Performance Monitoring
 |https://github.com/ohecker[Oliver Hecker]
 |in progress
+|https://github.com/oasp/oasp4js[OASP4JS] / https://angularjs.org/[AngularJS]
+|https://github.com/mmatczak[Marek Matczak]
+|ready
 |http://www.sencha.com/[Sencha/ExtJS]
 |https://github.com/amarinso[Angel L. M. Soler]
 |in progress
-|https://github.com/oasp/oasp4j/wiki/architecture[architecture]               
+|https://github.com/oasp/oasp4j[OASP4J/JEE]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/architecture[architecture]
 |https://github.com/hohwille[Joerg Hohwiller]
 |ready
 |https://github.com/oasp/oasp4j/wiki/coding-conventions[coding-conventions]
