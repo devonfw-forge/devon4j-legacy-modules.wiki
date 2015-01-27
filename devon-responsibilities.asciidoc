@@ -76,10 +76,10 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 |https://github.com/sobkowiak[Krzysztof Sobkowiak]
 |in progress
 |https://github.com/oasp/oasp4j/wiki/guide-scm[SCM] and POM files
-|https://github.com/hohwille[Joerg Hecker]
+|https://github.com/hohwille[Joerg Hohwiller]
 |in progress
 |Performance Monitoring
-|https://github.com/ohecker[Oliver]
+|https://github.com/ohecker[Oliver Hecker]
 |in progress
 |http://oasp.io/terms-of-use.html[Legal]
 |https://github.com/maihacke[Simon Spielmann]
@@ -89,5 +89,8 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 |ready
 |https://github.com/oasp-ip/tools-depman[Dependency-Analysis]
 |https://github.com/ahoerning[Andreas Hörning]
+|in progress
+|https://github.com/oasp-forge/oasp4j-enterprise-security/[Enterprise Security]
+|https://github.com/hohwille[Joerg Hohwiller]
 |in progress
 |=============================================
