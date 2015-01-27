@@ -5,9 +5,7 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 .Topics and Responsibilities
 [options="header"]
 |=============================================
-|*Topic*
-| *Responsibility*
-| *Status*
+|*Topic*|*Responsibility*|*Status*
 |https://github.com/oasp/oasp4j/wiki/architecture[architecture]               
 |https://github.com/hohwille[Joerg H.]
 |ready
