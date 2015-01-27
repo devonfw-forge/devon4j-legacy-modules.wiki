@@ -84,4 +84,10 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 |http://oasp.io/terms-of-use.html[Legal]
 |https://github.com/maihacke[Simon Spielmann]
 |ready
+|https://github.com/oasp-ip/tools-cobigen[Incremental Code-Generator]
+|https://github.com/may-bee[Malte Brunnlieb]
+|ready
+|https://github.com/oasp-ip/tools-depman[Dependency-Analysis]
+|https://github.com/ahoerning[Andreas Hörning]
+|in progress
 |=============================================
