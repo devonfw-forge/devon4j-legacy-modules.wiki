@@ -84,7 +84,7 @@ For the work on devon and OASP we list the topics and assign a person responsibl
 |https://github.com/oasp/oasp4j/wiki/guide-transactions[transactions]
 |https://github.com/hohwille[Joerg Hohwiller]
 |ready
-|https://github.com/oasp/oasp4j/wiki/guide-aop[aop]
+|https://github.com/oasp/oasp4j/wiki/guide-aop[AOP]
 |https://github.com/hohwille[Joerg Hohwiller]
 |ready
 |https://github.com/oasp/oasp4j/wiki/guide-monitoring[monitoring]
