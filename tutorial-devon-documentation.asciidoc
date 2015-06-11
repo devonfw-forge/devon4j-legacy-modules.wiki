@@ -10,7 +10,7 @@ Here we describe all the documents composing the Devon offering and where to get
 
 |OASP4J Tutorial|An step-by-step tutorial for programmers to quickly gasp the framework. 
 The latest version of this document can be found on
-`http://oasp-ci.cloudapp.net/jenkins/view/Java/job/oasp4j-tutorial/lastBuild/artifact/oasp-docgen/target/generated-docs/OASP4J-Tutorial.pdf`
+http://oasp-ci.cloudapp.net/jenkins/view/Java/job/oasp4j-tutorial/lastBuild/artifact/oasp-docgen/target/generated-docs/OASP4J-Tutorial.pdf[jenkins build]
 
 |OASP4JS guide|Tutorial for creating AngularJS RIA applications following OASP principles
 
