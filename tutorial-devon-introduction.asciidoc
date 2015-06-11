@@ -23,6 +23,7 @@ But there advances features on the framework that have been developed within eng
 
 One of such improvements is Devon4Sencha, the addon for creating RIA applications based on Sencha libraries. The investment on custom components and attention to detail is offered only to Capgemini engagements.
 
-Other modules are on the roadmap and will be added based on engagement needs. So for example if an engagement needs a BPM integration it could be developed as a Devon module and be re-used on other engagements. This same philosophy has been a great success on an Spanish BU framework but now on an APPS2 scope.
+Another great example of improved productivity is the CobiGen code generator. It is a Java code generator for Eclipse that can simplify the coding of the applications. Armed with this tool, an engagement can start delivering value in no-time.
 
+Other modules are on the roadmap and will be added based on engagement needs. So for example if an engagement needs a BPM integration it could be developed as a Devon module and be re-used on other engagements. This same philosophy has been a great success on an Spanish BU framework but now on an APPS2 scope.
 
