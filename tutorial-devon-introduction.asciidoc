@@ -1,3 +1,5 @@
+image::images/logo_devonfw.jpg[devon logo]
+
 = Introduction
 
 Welcome to Devon Framework. This is a product of the CSD industrialization effort to bring an standardized platform for custom software development within Capgemini APPS2. This platform is aimed to engagements where client doesn't force the use of a determined technology and so we can offer a better alternative coming from our experience as a group.
