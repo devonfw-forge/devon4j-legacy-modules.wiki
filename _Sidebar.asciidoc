@@ -2,8 +2,10 @@
 
 
 * link:tutorial-devon-introduction[Introduction]
+* link:tutorial-devon-documentation[Documentation]
 * link:tutorial-devon-generator[Using the generator]
 * link:tutorial-devon-modules[Adding Devon modules to the application]
+
 
 === Organizational
 * link:devon-responsibilities[Responsibilities]
