@@ -1,4 +1,4 @@
-=== Devon tutorial
+= Devon documentation
 
 
 * link:tutorial-devon-introduction[Introduction]
