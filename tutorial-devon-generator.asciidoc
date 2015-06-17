@@ -1,0 +1,3 @@
+= Using the generator
+
+Addon to the tutorial for generating a CRUD
