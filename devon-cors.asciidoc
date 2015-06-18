@@ -208,8 +208,6 @@ And finally, you need to create a new property in the application properties fil
 
 [source]
 ----
-
 #CORS support
 corsDisabled=false
-
 ----
