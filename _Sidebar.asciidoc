@@ -5,7 +5,7 @@
 * link:tutorial-devon-documentation[Provided documentation]
 * link:tutorial-devon-generator[Using the generator]
 * link:tutorial-devon-modules[Devon modules]
-* link:cors support[CORS support]
+* link:devon-cors-support[CORS support]
 
 === Organizational
 * link:devon-responsibilities[Responsibilities]
