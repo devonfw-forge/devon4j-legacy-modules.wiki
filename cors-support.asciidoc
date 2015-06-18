@@ -1,4 +1,4 @@
-= Working with CORS
+= CORS support
 
 When you are developing separately Javascript client and server application is usually you have to deal with cross domain issues. We have to do request from a origin domain distinct to target domain and browser does not allow this things. 
 
