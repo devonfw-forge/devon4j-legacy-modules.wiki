@@ -3,9 +3,19 @@
 
 * link:tutorial-devon-introduction[Introduction]
 * link:tutorial-devon-documentation[Provided documentation]
+
+=== Devon Tutorial
+* link:tutorial-introduction[Introduction]
+* link:tutorial-environment[Environment setup]
+* link:tutorial-sample[Running the sample application]
+* link:tutorial-newapp[Starting a new application]
+* link:tutorial-crud[Creating a CRUD for an entity]
 * link:tutorial-devon-generator[Using the generator]
-* link:tutorial-devon-modules[Devon modules]
+* link:tutorial-components[Using business components]
+* link:tutorial-security[Securing the application]
 * link:devon-cors-support[CORS support]
+* link:tutorial-devon-modules[Devon modules]
+* link:tutorial-packaging[Packaging the application]
 
 === Organizational
 * link:devon-responsibilities[Responsibilities]

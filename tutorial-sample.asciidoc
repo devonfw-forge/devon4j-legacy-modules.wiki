@@ -1,0 +1,3 @@
+= Running the sample restaurant application
+
+TODO: put here the complete instructions to run the sample app from eclipse
