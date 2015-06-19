@@ -997,7 +997,230 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 == Internationalization
 
 === Pagination
+
+To add pagination support to our Table CRUD.
+
+The first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to;
+
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import io.oasp.module.jpa.common.api.to.SearchCriteriaTo;
+
+/**
+ * This is the {@link SearchCriteriaTo search criteria} {@link net.sf.mmm.util.transferobject.api.TransferObject TO}
+ */
+public class TableSearchCriteriaTo extends SearchCriteriaTo {
+
+  /** UID for serialization. */
+  private static final long serialVersionUID = 1L;
+
+  private Long waiterId;
+
+  private Long number;
+
+  private TableState state;
+
+  /**
+   * The constructor.
+   */
+  public TableSearchCriteriaTo() {
+
+    super();
+  }
+
+  /**
+   * @return waiterId
+   */
+  public Long getWaiterId() {
+
+    return this.waiterId;
+  }
+
+  /**
+   * @param waiterId the waiterId to set
+   */
+  public void setWaiterId(Long waiterId) {
+
+    this.waiterId = waiterId;
+  }
+
+  /**
+   * @return state
+   */
+  public TableState getState() {
+
+    return this.state;
+  }
+
+  /**
+   * @param state the state to set
+   */
+  public void setState(TableState state) {
+
+    this.state = state;
+  }
+
+  /**
+   * @return number
+   */
+  public Long getNumber() {
+
+    return this.number;
+  }
+
+  /**
+   * @param number the number to set
+   */
+  public void setNumber(Long number) {
+
+    this.number = number;
+  }
+
+}
+
+----
+
 === Sorting
+
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
+
+/**
+ * This enum identifies the entity, on which the sorting should be executed.
+ *
+ */
+public enum TableSortByHitEntry {
+
+  /**
+   * Sort by id.
+   */
+  ID("id"),
+  /**
+   * Sort by number.
+   */
+  NUMBER("number"),
+  /**
+   * Sort by state.
+   */
+  STATE("state"),
+  /**
+   * Sort by waiterId.
+   */
+  WAITERID("waiterId");
+
+  private final String sortByAttributeName;
+
+  private TableSortByHitEntry(String sortByAttributeName) {
+
+    this.sortByAttributeName = sortByAttributeName;
+  }
+
+  /**
+   * @return sortByAttributeName
+   */
+  public String getSortByAttributeName() {
+
+    return this.sortByAttributeName;
+  }
+
+  /**
+   * This method returns an {@link TableSortByHitEntry} for a given {@link #getSortByAttributeName() attribute name}.
+   *
+   * @param sortByAttributeName the name.
+   * @return an {@link TableSortByHitEntry}
+   */
+  public static TableSortByHitEntry getEntryForAttributeName(String sortByAttributeName) {
+
+    for (TableSortByHitEntry entry : TableSortByHitEntry.values()) {
+      if (entry.sortByAttributeName.equals(sortByAttributeName)) {
+        return entry;
+      }
+    }
+
+    return null;
+  }
+}
+
+----
+
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to;
+
+import io.oasp.gastronomy.restaurant.general.common.api.datatype.OrderBy;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableSortByHitEntry;
+
+/**
+ * Table sortBy class
+ */
+public class TableSortBy {
+
+  private TableSortByHitEntry sortByEntry;
+
+  private OrderBy orderBy;
+
+  /**
+   * The constructor.
+   */
+  public TableSortBy() {
+
+    this.sortByEntry = TableSortByHitEntry.ID;
+    this.orderBy = OrderBy.ASC;
+  }
+
+  /**
+   * Returns the field 'sortByEntry'.
+   *
+   * @return Value of sortByEntry
+   */
+  public TableSortByHitEntry getSortByEntry() {
+
+    return this.sortByEntry;
+  }
+
+  /**
+   * Sets the field 'sortByEntry'.
+   *
+   * @param sortByEntry New value for sortByEntry
+   */
+  public void setSortByEntry(TableSortByHitEntry sortByEntry) {
+
+    this.sortByEntry = sortByEntry;
+  }
+
+  /**
+   * Returns the field 'orderBy'.
+   *
+   * @return Value of orderBy
+   */
+  public OrderBy getOrderBy() {
+
+    return this.orderBy;
+  }
+
+  /**
+   * Sets the field 'orderBy'.
+   *
+   * @param orderBy New value for orderBy
+   */
+  public void setOrderBy(OrderBy orderBy) {
+
+    this.orderBy = orderBy;
+  }
+
+}
+
+----
+
 === Testing endpoints
 
 SOAPUI, JUnit? 
