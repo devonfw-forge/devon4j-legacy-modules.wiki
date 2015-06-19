@@ -998,9 +998,7 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 
 === Pagination
 
-To add pagination support to our Table CRUD.
-
-The first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
+To add pagination support to our Table CRUD, the first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
 
 [source,java]
 ----
@@ -1081,6 +1079,62 @@ public class TableSearchCriteriaTo extends SearchCriteriaTo {
   }
 
 }
+
+----
+
+Next step is create a new Post REST endopoint (pagination request have to be POST) in our `TablemanagementRestServiceImpl` class.
+
+[source,java]
+----
+
+ /**
+   * Delegates to {@link UcFindOrderPosition#findOrderPositions}.
+   *
+   * @param searchCriteriaTo the pagination and search criteria to be used for finding orders.
+   * @return the {@link PaginatedListTo list} of matching {@link OrderCto}s.
+   */
+  @Path("/table/search")
+  @POST
+  public PaginatedListTo<TableEto> findTablesByPost(TableSearchCriteriaTo searchCriteriaTo) {
+
+    return this.tableManagement.findTableEtos(searchCriteriaTo);
+  }
+
+----
+
+Consecuently we have to declare this new method in the different use-case classes.
+
+UCFindTable.java
+
+[source,java]
+----
+
+/**
+   * Returns a list of restaurant tables matching the search criteria.
+   *
+   * @param criteria the {@link TableSearchCriteriaTo}.
+   * @return the {@link List} of matching {@link TableEto}s.
+   */
+  PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria);
+
+----
+
+UCFindImplTable.java
+
+[source,java]
+----
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
+
+    criteria.limitMaximumPageSize(MAXIMUM_HIT_LIMIT);
+    PaginatedListTo<TableEntity> tables = getTableDao().findTables(criteria);
+
+    return mapPaginatedEntityList(tables, TableEto.class);
+  }
 
 ----
 
