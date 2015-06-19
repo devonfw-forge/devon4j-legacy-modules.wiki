@@ -1082,7 +1082,7 @@ public class TableSearchCriteriaTo extends SearchCriteriaTo {
 
 ----
 
-Next step is create a new Post REST endopoint (pagination request have to be POST) in our `TablemanagementRestServiceImpl` class.
+Next step is create a new Post REST endpoint (pagination request have to be POST) in our `TablemanagementRestServiceImpl` class.
 
 [source,java]
 ----
