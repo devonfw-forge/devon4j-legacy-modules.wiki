@@ -1124,9 +1124,6 @@ UCFindImplTable.java
 [source,java]
 ----
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
 
@@ -1134,6 +1131,66 @@ UCFindImplTable.java
     PaginatedListTo<TableEntity> tables = getTableDao().findTables(criteria);
 
     return mapPaginatedEntityList(tables, TableEto.class);
+  }
+
+----
+
+TablemanagementImpl.java
+
+[source,java]
+----
+
+  @Override
+  public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
+
+    return this.ucFindTable.findTableEtos(criteria);
+  }
+
+----
+
+And finally, we have to defined our pagination method in DAO classes.
+
+TableDao.java
+
+[source,java]
+----
+
+/**
+   * Finds the {@link TableEntity orders} matching the given {@link TableSearchCriteriaTo}.
+   *
+   * @param criteria is the {@link TableSearchCriteriaTo}.
+   * @return the {@link List} with the matching {@link TableEntity} objects.
+   */
+  PaginatedListTo<TableEntity> findTables(TableSearchCriteriaTo criteria);
+
+----
+
+TableDaoImpl.java
+
+[source,java]
+----
+
+ @Override
+  public PaginatedListTo<TableEntity> findTables(TableSearchCriteriaTo criteria) {
+
+    TableEntity table = Alias.alias(TableEntity.class);
+    EntityPathBase<TableEntity> alias = Alias.$(table);
+    JPAQuery query = new JPAQuery(getEntityManager()).from(alias);
+
+    Long waiterId = criteria.getWaiterId();
+    if (waiterId != null) {
+      query.where(Alias.$(table.getWaiterId()).eq(waiterId));
+    }
+    Long number = criteria.getNumber();
+    if (number != null) {
+      query.where(Alias.$(table.getNumber()).eq(number));
+    }
+    TableState state = criteria.getState();
+    if (state != null) {
+      query.where(Alias.$(table.getState()).eq(state));
+    }
+
+    return findPaginated(criteria, query, alias);
   }
 
 ----
