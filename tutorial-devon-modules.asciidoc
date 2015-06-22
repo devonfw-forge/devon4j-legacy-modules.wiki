@@ -1,4 +1,4 @@
-= Plugin devon modules
+= Plugin devon addons
 
 Devon framework aproaches aplication development in a modular manner. This way a module developed on one engagement can be generalized to be part of the framework to be used on future engagements.
 
