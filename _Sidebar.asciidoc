@@ -16,6 +16,7 @@
 * link:devon-cors-support[CORS support]
 * link:tutorial-devon-modules[Plugin Devon addons]
 * link:tutorial-packaging[Packaging the application]
+* link:using-cobigen[Using Cobigen]
 
 === Organizational
 * link:devon-responsibilities[Responsibilities]
