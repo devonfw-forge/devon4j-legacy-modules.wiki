@@ -14,7 +14,7 @@
 * link:tutorial-components[Using business components]
 * link:tutorial-security[Securing the application]
 * link:devon-cors-support[CORS support]
-* link:tutorial-devon-modules[Plugin Devon modules]
+* link:tutorial-devon-modules[Plugin Devon addons]
 * link:tutorial-packaging[Packaging the application]
 
 === Organizational
