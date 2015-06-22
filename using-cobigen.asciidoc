@@ -4,7 +4,7 @@
 
 Cobigen needs a starter point to generate the code of a CRUD case. This starter point is the `Entity` class. So we are going to create a CRUD about tables from a `TableEntity` class.
 
-1. Entity creation
+1- Entity creation
 
 We create a new Table entity in a package like `io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api` .
 
@@ -68,7 +68,7 @@ public class TableEntity extends ApplicationPersistenceEntity {
 
 ----
 
-2. Generate classes
+2- Generate classes
 
 To generate the others classes, we only have to do a right click in the `TableEntity.java` class and click `Generate` in the Eclipse Cobigen menu.
 
