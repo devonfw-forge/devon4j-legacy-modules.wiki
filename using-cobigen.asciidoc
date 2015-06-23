@@ -1,5 +1,7 @@
 = Using Cobigen
 
+Cobigen is a Devon server-side code generator integrated with Eclipse. Cobigen is available in Devon-IDE. 
+
 == Creating a CRUD with Cobigen
 
 Cobigen needs a starter point to generate the code of a CRUD case. This starter point is the `Entity` class. So we are going to create a CRUD about tables from a `TableEntity` class.
