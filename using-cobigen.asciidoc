@@ -4,6 +4,8 @@ Cobigen is a Devon server-side code generator integrated with Eclipse. Cobigen i
 
 == Creating a CRUD with Cobigen
 
+image::images/cobigen_eclipse_menu.png[gg]
+
 Cobigen needs a starter point to generate the code of a CRUD case. This starter point is the `Entity` class. So we are going to create a CRUD about tables from a `TableEntity` class.
 
 1- Entity creation
@@ -80,4 +82,3 @@ PHOTO.
 
 
 Cobigen also works when you have CRUD generated. Cobigen merge your changes and update all classes based on Entity class fields.
-
