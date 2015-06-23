@@ -1,6 +1,6 @@
 = Using Cobigen
 
-Cobigen is a Devon server-side code generator integrated with Eclipse. Cobigen is available in Devon-IDE. 
+Cobigen is a Devon server-side code generator integrated with Eclipse. Cobigen is distributed in Devon-IDE. 
 
 == Creating a CRUD with Cobigen
 
