@@ -1,3 +1,83 @@
 = Using the generator
 
-Addon to the tutorial for generating a CRUD
+In Devon we have a server-side code generator to create CRUD code, this code generator is called Cobigen. Cobigen is distributed in Devon-IDE, so is installed in all Devon-IDE available for Devon developers.
+
+== Creating a CRUD with Cobigen
+
+Cobigen needs a starter point to generate the code of a CRUD case. This starter point is the `Entity` class. So we are going to create a CRUD about tables from a `TableEntity` class.
+
+1- Entity creation
+
+We create a new Table entity in a package like `io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api` .
+
+[source, java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api;
+
+import io.oasp.gastronomy.restaurant.general.dataaccess.api.ApplicationPersistenceEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+
+@Entity(name = "Table")
+@javax.persistence.Table(name = "RestaurantTable")
+public class TableEntity extends ApplicationPersistenceEntity {
+
+  private static final long serialVersionUID = 1L;
+
+  private Long number;
+
+  private Long waiterId;
+
+  private TableState state;
+
+  @Column(unique = true)
+  public Long getNumber() {
+    return this.number;
+  }
+
+  public void setNumber(Long number) {
+    this.number = number;
+  }
+
+  @Column(name = "waiter_id")
+  public Long getWaiterId() {
+    return this.waiterId;
+  }
+
+  public void setWaiterId(Long waiterId) {
+    this.waiterId = waiterId;
+  }
+
+  public TableState getState() {
+    return this.state;
+  }
+
+  public void setState(TableState state) {
+    this.state = state;
+  }
+}
+
+----
+
+2- Generate classes
+
+To generate the others classes, we only have to do a right click in the `TableEntity.java` class and click `Generate` in the Eclipse Cobigen menu.
+
+image::images/cobigen_eclipse_menu.png[menu]
+
+This action opens a code generator wizard, like this:
+
+image::images/cobigen_generator.PNG[wizard]
+
+In this wizard you can select which classes you want to generate. You can select classes organized in layers (DAO`s, logic classes, services classes).
+
+In the next step you can select the fields that you want to be displayed.
+
+image::images/cobigen_attribute_selection.PNG[attribute]
+
+
+Cobigen also works when you have already generated CRUD. Cobigen merge your changes and update all classes based on Entity class fields. So you can use Cobigen to generate the structure and the different classes and then develop custom parts of your CRUD.
