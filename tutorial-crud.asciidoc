@@ -1220,7 +1220,7 @@ In Devon server-side we have defined a sorting TO classes to define an especific
 
 Is important to mention we need a POST Rest method to use sorting.
 
-By default, in Devon, `SearchCriteriaTo` class is already embedded sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification. 
+By default, in Devon, `SearchCriteriaTo` class is already embedding sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification. 
 If our method needs sorting but not pagination we need to add to our in transfer object the follow variable (and its setter and getter methods):
 
 [source,java]
