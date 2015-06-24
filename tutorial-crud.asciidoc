@@ -376,6 +376,200 @@ In OASP, we propose to divide the CRUD logic into different files to sepparate r
 
 * An interface and an implementing class fro CRUD write methods, UCManage[XXX]. E.g. UCManageTable.
 
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.api;
+
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableSearchCriteriaTo;
+import io.oasp.module.jpa.common.api.to.PaginatedListTo;
+
+import java.util.List;
+
+import javax.validation.Valid;
+
+/**
+ * Interface for TableManagement component.
+ *
+ * @author etomety
+ */
+public interface Tablemanagement {
+
+  /**
+   * Returns a restaurant table by its id 'id'.
+   *
+   * @param id The id 'id' of the restaurant table.
+   * @return The restaurant {@link TableEto} with id 'id'
+   */
+  TableEto findTable(Long id);
+
+  /**
+   * Returns a list of all existing restaurant tables.
+   *
+   * @return {@link List} of all existing restaurant {@link TableEto}s
+   */
+  List<TableEto> findAllTables();
+
+  /**
+   * Returns a list of all existing free restaurant tables.
+   *
+   * @return {@link List} of all existing free restaurant {@link TableEto}s
+   */
+  List<TableEto> findFreeTables();
+
+  /**
+   * Deletes a restaurant table from the database by its id 'id'.
+   *
+   * @param tableId Id of the restaurant table to delete
+   */
+  void deleteTable(Long tableId);
+
+  /**
+   * Creates a new restaurant table and store it in the database.
+   *
+   * @param table the {@link TableEto} to create.
+   * @return the new {@link TableEto} that has been saved with ID and version.
+   */
+  TableEto saveTable(@Valid TableEto table);
+
+  /**
+   * Evaluate if this table could marked as free.
+   *
+   * @param table {@link TableEto} to be evaluate
+   * @return {@code true} if the table could be released<br>
+   *         {@code false} , otherwise
+   */
+  boolean isTableReleasable(@Valid TableEto table);
+
+}
+
+----
+
+[source,java]
+----
+
+package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl;
+
+import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
+import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
+import io.oasp.gastronomy.restaurant.general.logic.base.AbstractComponentFacade;
+import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
+import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+
+import java.util.List;
+import java.util.Objects;
+
+import javax.annotation.security.RolesAllowed;
+import javax.inject.Inject;
+import javax.inject.Named;
+import javax.validation.Valid;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Implementation of {@link Tablemanagement}.
+ *
+ * @author etomety
+ */
+@Named
+public class TablemanagementImpl extends AbstractComponentFacade implements Tablemanagement {
+
+  /** Logger instance. */
+  private static final Logger LOG = LoggerFactory.getLogger(TablemanagementImpl.class);
+
+  /** @see #getTableDao() */
+  private TableDao tableDao;
+
+  /**
+   * The constructor.
+   */
+  public TablemanagementImpl() {
+
+    super();
+  }
+
+  @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
+  public TableEto findTable(Long id) {
+
+    LOG.debug("Get table with id '" + id + "' from database.");
+    return getBeanMapper().map(getTableDao().findOne(id), TableEto.class);
+  }
+
+  @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
+  public List<TableEto> findAllTables() {
+
+    LOG.debug("Get all restaurant tables from database.");
+    List<TableEntity> tables = getTableDao().findAll();
+    return getBeanMapper().mapList(tables, TableEto.class);
+  }
+
+  @Override
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
+  public List<TableEto> findFreeTables() {
+
+    LOG.debug("Get all free restaurant tables from database.");
+
+    List<TableEntity> tables = getTableDao().getFreeTables();
+    return getBeanMapper().mapList(tables, TableEto.class);
+  }
+
+  @Override
+  @RolesAllowed(PermissionConstants.DELETE_TABLE)
+  public void deleteTable(Long tableId) {
+
+    TableEntity table = getTableDao().find(tableId);
+
+    if (!table.getState().isFree()) {
+      throw new IllegalEntityStateException(table, table.getState());
+    }
+
+    getTableDao().delete(table);
+  }
+
+  @Override
+  @RolesAllowed(PermissionConstants.SAVE_TABLE)
+  public TableEto saveTable(@Valid TableEto table) {
+
+    Objects.requireNonNull(table, "table");
+
+    TableEntity tableEntity = getBeanMapper().map(table, TableEntity.class);
+    // initialize
+    if (tableEntity.getState() == null) {
+      tableEntity.setState(TableState.FREE);
+    }
+
+    getTableDao().save(tableEntity);
+    LOG.debug("Table with id '{}' has been created.", tableEntity.getId());
+    return getBeanMapper().map(tableEntity, TableEto.class);
+  }
+
+  /**
+   * @return the {@link TableDao} instance.
+   */
+  public TableDao getTableDao() {
+
+    return this.tableDao;
+  }
+
+  /**
+   * @param tableDao the {@link TableDao} to {@link Inject}.
+   */
+  @Inject
+  public void setTableDao(TableDao tableDao) {
+
+    this.tableDao = tableDao;
+  }
+
+}
+
+----
 
 .UCFindTable.java
 
