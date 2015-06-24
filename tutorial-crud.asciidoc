@@ -370,11 +370,9 @@ The logic layer is for internal use of an application. In order to access the fu
 
 This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
 
-In OASP, we propose to divide the CRUD logic into different files to sepparate responsability:
+In OASP, we define CRUD logic into a `XXXmanagement` class. So we are going to create our Tablemanagement classes.
 
-* An interface and an implementing class for CRUD read only methods, UCFind[XXX]. E.g. UCFindTable.
-
-* An interface and an implementing class fro CRUD write methods, UCManage[XXX]. E.g. UCManageTable.
+Tablemanagement.java
 
 [source,java]
 ----
@@ -392,7 +390,6 @@ import javax.validation.Valid;
 /**
  * Interface for TableManagement component.
  *
- * @author etomety
  */
 public interface Tablemanagement {
 
@@ -432,19 +429,11 @@ public interface Tablemanagement {
    * @return the new {@link TableEto} that has been saved with ID and version.
    */
   TableEto saveTable(@Valid TableEto table);
-
-  /**
-   * Evaluate if this table could marked as free.
-   *
-   * @param table {@link TableEto} to be evaluate
-   * @return {@code true} if the table could be released<br>
-   *         {@code false} , otherwise
-   */
-  boolean isTableReleasable(@Valid TableEto table);
-
 }
 
 ----
+
+TablemanagementImpl.java
 
 [source,java]
 ----
@@ -473,8 +462,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of {@link Tablemanagement}.
- *
- * @author etomety
  */
 @Named
 public class TablemanagementImpl extends AbstractComponentFacade implements Tablemanagement {
@@ -489,7 +476,6 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
    * The constructor.
    */
   public TablemanagementImpl() {
-
     super();
   }
 
@@ -571,399 +557,7 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 ----
 
-.UCFindTable.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-
-import java.util.List;
-
-/**
- * Interface of UcFindTable to centralize documentation and signatures of methods.
- *
- */
-public interface UcFindTable {
-
-  /**
-   * Returns a restaurant table by its id 'id'.
-   *
-   * @param id The id 'id' of the restaurant table.
-   * @return The restaurant {@link TableEto} with id 'id'
-   */
-  TableEto findTable(Long id);
-
-  /**
-   * Returns a list of all existing restaurant tables.
-   *
-   * @return {@link List} of all existing restaurant {@link TableEto}s
-   */
-  List<tableeto> findAllTables();
-
- /**
-   * Returns a list of all existing free restaurant tables.
-   *
-   * @return {@link List} of all existing free restaurant {@link TableEto}s
-   */
-  List<tableeto> findFreeTables();
-
-}
-
-----
-
-.UCFindTableImpl.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
-
-import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
-
-import java.util.List;
-
-import javax.annotation.security.RolesAllowed;
-import javax.inject.Named;
-
-/**
- * Implementation of {@link UcFindTable}.
- *
- */
-@Named
-@UseCase
-public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public TableEto findTable(Long id) {
-
-    return getBeanMapper().map(getTableDao().findOne(id), TableEto.class);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<tableeto> findAllTables() {
-
-    List<tableentity> tables = getTableDao().findAll();
-    return getBeanMapper().mapList(tables, TableEto.class);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.FIND_TABLE)
-  public List<tableeto> findFreeTables() {
-
-    List<tableentity> tables = getTableDao().getFreeTables();
-    return getBeanMapper().mapList(tables, TableEto.class);
-  }
-
-}
-
-----
-
-.UCManageTable.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-
-import javax.validation.Valid;
-
-/**
- * Interface of UcManageTable to centralize documentation and signatures of methods.
- *
- */
-public interface UcManageTable {
-
-  /**
-   * Deletes a restaurant table from the database by its id 'id'.
-   *
-   * @param tableId Id of the restaurant table to delete
-   */
-  void deleteTable(Long tableId);
-
-  /**
-   * Creates a new restaurant table and store it in the database.
-   *
-   * @param table the {@link TableEto} to create.
-   * @return the new {@link TableEto} that has been saved with ID and version.
-   */
-  TableEto saveTable(@Valid TableEto table);
-
-}
-
-----
-
-.UCManageTableImpl.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
-
-import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
-import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
-
-import java.util.Objects;
-
-import javax.annotation.security.RolesAllowed;
-import javax.inject.Named;
-import javax.validation.Valid;
-
-import org.springframework.validation.annotation.Validated;
-
-/**
- * Implementation of {@link UcManageTable}.
- *
- */
-@Named
-@UseCase
-@Validated
-public class UcManageTableImpl extends AbstractTableUc implements UcManageTable {
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.DELETE_TABLE)
-  public void deleteTable(Long tableId) {
-
-    TableEntity table = getTableDao().find(tableId);
-
-    if (!table.getState().isFree()) {
-      throw new IllegalEntityStateException(table, table.getState());
-    }
-
-    getTableDao().delete(table);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  @RolesAllowed(PermissionConstants.SAVE_TABLE)
-  public TableEto saveTable(@Valid TableEto table) {
-
-    Objects.requireNonNull(table, "table");
-
-    TableEntity tableEntity = getBeanMapper().map(table, TableEntity.class);
-    // initialize
-    if (tableEntity.getState() == null) {
-      tableEntity.setState(TableState.FREE);
-    }
-
-    getTableDao().save(tableEntity);
-    return getBeanMapper().map(tableEntity, TableEto.class);
-  }
-
-}
-
-----
-
-As you can see, implementation classes extend AbstractTableUC class. This class provides the DAO class injection.
-
-.AbstractTableUC.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase;
-
-import io.oasp.gastronomy.restaurant.general.logic.base.AbstractUc;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
-
-import javax.inject.Inject;
-
-/**
- *
- */
-public abstract class AbstractTableUc extends AbstractUc {
-
-  /** @see #getTableDao() */
-  private TableDao tableDao;
-
-  /**
-   * @return the {@link TableDao} instance.
-   */
-  public TableDao getTableDao() {
-
-    return this.tableDao;
-  }
-
-  /**
-   * @param tableDao the {@link TableDao} to {@link Inject}.
-   */
-  @Inject
-  public void setTableDao(TableDao tableDao) {
-
-    this.tableDao = tableDao;
-  }
-
-}
-
-----
-
-Finally, we are going to create an interface and the implementating class that joins both UC classes. OASP naming convention for this classes are: [XXX]management and [XXX]managementImpl.
-
-.Tablemanagement.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
-
-/**
- * Interface for TableManagement component.
- *
- */
-public interface Tablemanagement extends UcFindTable, UcManageTable {
-
-}
-
-----
-
-.TablemanagementImpl.java
-
-[source,java]
-----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl;
-
-import io.oasp.gastronomy.restaurant.general.common.base.AbstractBeanMapperSupport;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
-
-import java.util.List;
-
-import javax.inject.Inject;
-import javax.inject.Named;
-
-/**
- * Implementation of {@link Tablemanagement}.
- *
- */
-@Named
-public class TablemanagementImpl extends AbstractBeanMapperSupport implements Tablemanagement {
-
-  private UcFindTable ucFindTable;
-
-  private UcManageTable ucManageTable;
-
-  /**
-   * The constructor.
-   */
-  public TablemanagementImpl() {
-
-    super();
-  }
-
-  /**
-   * Sets the field 'ucFindTable'.
-   *
-   * @param ucFindTable New value for ucFindTable
-   */
-  @Inject
-  @UseCase
-  public void setUcFindTable(UcFindTable ucFindTable) {
-
-    this.ucFindTable = ucFindTable;
-  }
-
-  /**
-   * Sets the field 'ucManageTable'.
-   *
-   * @param ucManageTable New value for ucManageTable
-   */
-  @Inject
-  @UseCase
-  public void setUcManageTable(UcManageTable ucManageTable) {
-
-    this.ucManageTable = ucManageTable;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public TableEto findTable(Long id) {
-
-    return this.ucFindTable.findTable(id);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public List<tableeto> findAllTables() {
-
-    return this.ucFindTable.findAllTables();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public List<tableeto> findAllTables() {
-
-    return this.ucFindTable.findAllTables();
-  }
-
-  /**
-   * {@inheritDoc}
-   *
-   */
-  @Override
-  public TableEto saveTable(TableEto table) {
-
-    return this.ucManageTable.saveTable(table);
-  }
-
-  /**
-   * {@inheritDoc}
-   *
-   */
-  @Override
-  public void deleteTable(Long id) {
-
-    this.ucManageTable.deleteTable(id);
-  }
-
-}
-
-----
-
-This code shows that is merely a delegation for the injected UC and can be automatically generated with eclipse's powerful refactoring capabilities.
+At this point we have defined all necessary classes in logic layer so we have our API ready. 
 
 == Securing the application
 
