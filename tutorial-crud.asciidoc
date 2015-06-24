@@ -1195,6 +1195,79 @@ TableDaoImpl.java
 
 ----
 
+=== Sorting
+
+In Devon server-side we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
+
+[source,javascript]
+----
+
+{
+    sort: [
+        {
+            name:"sortingCriteria1",
+            direction:"ASC/DESC"
+        },
+        {
+            name:"sortingCriteria2",
+            direction:"ASC/DESC"
+        },
+        ...
+    ]
+}
+
+----
+
+By default, in Devon, `SearchCriteriaTo` class is already embedded sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` . We are going to modify that class:
+
+[source,java]
+----
+
+  @Override
+  public PaginatedListTo<TableEntity> findTables(TableSearchCriteriaTo criteria) {
+
+      ...
+      // Add order by fields
+      addOrderBy(query, alias, table, criteria.getSort());
+
+      return findPaginated(criteria, query, alias);
+  }
+
+  private void addOrderBy(JPAQuery query, EntityPathBase<TableEntity> alias, TableEntity table, List<OrderByTo> sort) {
+
+      if (sort != null && !sort.isEmpty()) {
+          for (OrderByTo orderEntry : sort) {
+              if ("number".equals(orderEntry.getName())) {
+
+                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                      query.orderBy(Alias.$(table.getNumber()).asc());
+                  } else {
+                      query.orderBy(Alias.$(table.getNumber()).desc());
+                  }
+
+              } else if ("waiterId".equals(orderEntry.getName())) {
+
+                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                      query.orderBy(Alias.$(table.getWaiterId()).asc());
+                  } else {
+                      query.orderBy(Alias.$(table.getWaiterId()).desc());
+                  }
+
+              } else if ("state".equals(orderEntry.getName())) {
+
+                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                      query.orderBy(Alias.$(table.getState()).asc());
+                  } else {
+                      query.orderBy(Alias.$(table.getState()).desc());
+                  }
+
+              }
+          }
+      }
+  }
+
+----
+
 === Testing endpoints
 
 SOAPUI, JUnit? 
