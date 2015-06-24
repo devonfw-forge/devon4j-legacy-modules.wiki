@@ -556,7 +556,7 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 At this point we have defined all necessary classes in logic layer so we have our API ready. 
 
-== 4. Securing the application
+=== Securing the application
 
 OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
 So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
@@ -585,7 +585,7 @@ public abstract class PermissionConstants {
 
 ----
 
-== 5. Creating REST endpoints
+== 4. Creating REST endpoints
 
 Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
 
@@ -760,7 +760,7 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 ===== Non controlled exceptions
 == Internationalization
 
-== 6. Adding pagination
+== 5. Adding pagination
 
 To add pagination support to our Table CRUD, the first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
 
@@ -948,7 +948,7 @@ TableDaoImpl.java
 
 In this case, we have used QueryDSL to create the query. You can read more about QueryDSL http://www.querydsl.com/[here.]
 
-== 7. Sorting the results
+== 6. Sorting the results
 
 In Devon server-side we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
 
@@ -1035,8 +1035,8 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 
 As you can see, we have added a private method to add sorting filter to our query depending of the sort params received.
 
-== Testing endpoints
+== 7. Testing endpoints
 
 SOAPUI, JUnit? 
 
-== Creating Web Services
+== 8. Creating Web Services
