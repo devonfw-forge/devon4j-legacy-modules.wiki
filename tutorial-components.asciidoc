@@ -44,7 +44,7 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 Now we can access to Staffmanagement methods an use it. This is an example:
 
-[source,management]
+[source,java]
 ----
 
  @Override
