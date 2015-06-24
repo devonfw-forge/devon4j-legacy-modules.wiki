@@ -1096,15 +1096,14 @@ Next step is create a new Post REST endpoint (pagination request have to be POST
   @Path("/table/search")
   @POST
   public PaginatedListTo<TableEto> findTablesByPost(TableSearchCriteriaTo searchCriteriaTo) {
-
     return this.tableManagement.findTableEtos(searchCriteriaTo);
   }
 
 ----
 
-Consecuently we have to declare this new method in the different use-case classes.
+Consecuently we have to declare this new method in the different table management classes.
 
-UCFindTable.java
+Tablemanagement.java
 
 [source,java]
 ----
@@ -1119,14 +1118,13 @@ UCFindTable.java
 
 ----
 
-UCFindImplTable.java
+TablemanagementImpl.java
 
 [source,java]
 ----
 
   @Override
   public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
-
     criteria.limitMaximumPageSize(MAXIMUM_HIT_LIMIT);
     PaginatedListTo<TableEntity> tables = getTableDao().findTables(criteria);
 
@@ -1135,18 +1133,7 @@ UCFindImplTable.java
 
 ----
 
-TablemanagementImpl.java
-
-[source,java]
-----
-
-  @Override
-  public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
-
-    return this.ucFindTable.findTableEtos(criteria);
-  }
-
-----
+As you can see, we have limited the maximun results per page to avoid get client request exceed the maximum results per page.
 
 And finally, we have to defined our pagination method in DAO classes.
 
@@ -1194,6 +1181,8 @@ TableDaoImpl.java
   }
 
 ----
+
+In this case, we have used QueryDSL to create the query. You can read more about QueryDSL http://www.querydsl.com/[here.]
 
 === Sorting
 
