@@ -1230,7 +1230,7 @@ If our method needs sorting but not pagination we need to add to our in transfer
 
 ----
 
-We are going to modify `TableDaoImpl.java` :
+We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes imports):
 
 [source,java]
 ----
