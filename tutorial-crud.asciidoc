@@ -20,7 +20,7 @@ In our example application we find the different classes in this packages:
 
 For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
 
-== 1. Create the JPA entity
+== step 1. Create the JPA entity
 We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with table on the different layers.
 
 [source,java]
@@ -221,7 +221,7 @@ For example, we are going to add a validation in TableEntity to validate number 
   }
 ----
 
-== 2. Creating persistence layer
+== step 2. Creating persistence layer
 
 Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
@@ -361,7 +361,7 @@ public abstract class NamedQueries {
 
 Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
-== 3. Expose logic as services
+== step 3. Expose logic as services
 
 The logic layer is for internal use of an application. In order to access the functionality of the logic layer from other applications it should be exposed with a bridge layer called the service layer.
 
@@ -585,7 +585,7 @@ public abstract class PermissionConstants {
 
 ----
 
-== 4. Creating REST endpoints
+== step 4. Creating REST endpoints
 
 Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
 
@@ -754,13 +754,7 @@ This is an example of how to convert a entity into a DTO:
 
 In the example, we use the function +getBeanMapper()+. This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class +AbstractUc+ to access to this functionality.
 
-
-==== Exceptions
-===== User exceptions
-===== Non controlled exceptions
-== Internationalization
-
-== 5. Adding pagination
+== step 5. Adding pagination
 
 To add pagination support to our Table CRUD, the first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
 
@@ -948,7 +942,7 @@ TableDaoImpl.java
 
 In this case, we have used QueryDSL to create the query. You can read more about QueryDSL http://www.querydsl.com/[here.]
 
-== 6. Sorting the results
+== step 6. Sorting the results
 
 In Devon server-side we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
 
@@ -1034,9 +1028,3 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 ----
 
 As you can see, we have added a private method to add sorting filter to our query depending of the sort params received.
-
-== 7. Testing endpoints
-
-SOAPUI, JUnit? 
-
-== 8. Creating Web Services
