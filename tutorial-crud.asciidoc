@@ -20,8 +20,7 @@ In our example application we find the different classes in this packages:
 
 For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
 
-== Persitence provider configuration
-== Create the JPA entity
+== 1. Create the JPA entity
 We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with table on the different layers.
 
 [source,java]
@@ -204,8 +203,6 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
 ----
 
-=== Optimistic locking
-
 
 === Validation
 
@@ -224,7 +221,7 @@ For example, we are going to add a validation in TableEntity to validate number 
   }
 ----
 
-== Creating persistence layer
+== 2. Creating persistence layer
 
 Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
@@ -364,7 +361,7 @@ public abstract class NamedQueries {
 
 Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
-== Expose logic as services
+== 3. Expose logic as services
 
 The logic layer is for internal use of an application. In order to access the functionality of the logic layer from other applications it should be exposed with a bridge layer called the service layer.
 
@@ -559,7 +556,7 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 At this point we have defined all necessary classes in logic layer so we have our API ready. 
 
-== Securing the application
+== 4. Securing the application
 
 OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
 So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
@@ -588,7 +585,7 @@ public abstract class PermissionConstants {
 
 ----
 
-=== Creating REST endpoints
+== 5. Creating REST endpoints
 
 Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
 
@@ -732,35 +729,14 @@ Is important to mention:
 * We send and receive the information in JSON format.
 * We specify the version of the entire API or every method. 
 
-Finally, we need to add this implementation into JAX-RS server bean definition:
-
-[source,xml]
-----
-  <jaxrs:server id="CxfRestServices" address="/rest">
-    <jaxrs:providers>
-      <bean class="com.fasterxml.jackson.jaxrs.json.JacksonJsonProvider">
-      <property name="mapper">
-        <ref bean="JacksonObjectMapper">
-      </ref></property>
-      </bean>
-      <ref bean="RestServiceExceptionFacade">
-    </ref></jaxrs:providers>
-    <jaxrs:servicebeans>
-      <ref bean="TablemanagementRestService">
-      <ref bean="SecurityRestService">
-    </ref></ref></jaxrs:servicebeans>
-  </jaxrs:server>
-
-----
-
 As you can see, we have defined the REST URLs for our Table user case. Now, for example, you can find all tables on this URL: 
 
 [source]
 ----
-http://server:port/application-name/tablemanagement/v1/table/
+http://server:port/application-name/services/rest/tablemanagement/v1/table/
 ----
 
-==== DTO conversion
+=== DTO conversion
 
 In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP we have a mechanism to convert the entities into DTOs.
 
@@ -784,7 +760,7 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 ===== Non controlled exceptions
 == Internationalization
 
-=== Pagination
+== 6. Adding pagination
 
 To add pagination support to our Table CRUD, the first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
 
@@ -972,7 +948,7 @@ TableDaoImpl.java
 
 In this case, we have used QueryDSL to create the query. You can read more about QueryDSL http://www.querydsl.com/[here.]
 
-=== Sorting
+== 7. Sorting the results
 
 In Devon server-side we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
 
@@ -1059,8 +1035,8 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 
 As you can see, we have added a private method to add sorting filter to our query depending of the sort params received.
 
-=== Testing endpoints
+== Testing endpoints
 
 SOAPUI, JUnit? 
 
-=== Creating Web Services
+== Creating Web Services
