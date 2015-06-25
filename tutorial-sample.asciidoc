@@ -1,3 +1,19 @@
 = Running the sample restaurant application
 
-TODO: put here the complete instructions to run the sample app from eclipse
+Devon comes with a sample application, which showcases the most common features of Devon and its proposed best practices.
+
+The sample application also serves as a final test to make sure that your environment is setup correctly.
+
+The following steps assume that you have already setup your Devon environment.
+
+1. Open Eclipse by executing "eclipse-main.bat"
+
+1. Select "File - Import"
+
+1. Select "Maven - Existing Maven Projects"
+
+1. Select the directory "workspaces/main/devon"
+
+1. Press "Finish"
+
+1. Wait for Eclipse to finish importing the sample project. This process might take several minutes, depending on the speed of your internet connection.
