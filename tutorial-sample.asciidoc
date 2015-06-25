@@ -11,9 +11,39 @@ The following steps assume that you have already setup your Devon environment.
 1. Select "File - Import"
 
 1. Select "Maven - Existing Maven Projects"
++
+image::images/tutorial_running_sample_1_import_maven.png[]
 
 1. Select the directory "workspaces/main/devon"
++
+image::images/tutorial_running_sample_2_select_folder.png[]
 
 1. Press "Finish"
++
+image::images/tutorial_running_sample_3_import_maven.png[]
 
 1. Wait for Eclipse to finish importing the sample project. This process might take several minutes, depending on the speed of your internet connection.
+
+1. Open the "Server" view
++
+image::images/tutorial_running_sample_4_server_tab.png[]
+
+1. Right-click on "Tomcat" and select "Add and Remove"
+
+1. Click on "devonfw-sample-server" on the left and move it to the right by clicking on "Add >"
++
+image::images/tutorial_running_sample_5_add_remove.png[]
+
+1. Click "Finish"
+
+1. Right-click on "Tomcat" and select "Start"
+
+1. After some time the server state should switch to "Started, Synchronized"
+
+At this point the server-side of the sampel application is running, although the user interface (the client) is still missing.
+
+You can check if it is working by opening a browser and going to http://localhost:8081/devonfw-sample-server/services . Use "chief" as user and password. It should show you a listing of available services.
+
+image::images/tutorial_running_sample_6_services.png[]
+
+To run the sample client and have a working user interface, please refer to the tutorial for the devon4sencha or Angular client.
