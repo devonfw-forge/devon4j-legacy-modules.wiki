@@ -42,8 +42,11 @@ image::images/tutorial_running_sample_5_add_remove.png[]
 
 At this point the server-side of the sampel application is running, although the user interface (the client) is still missing.
 
-You can check if it is working by opening a browser and going to http://localhost:8081/devonfw-sample-server/services . Use "chief" as user and password. It should show you a listing of available services.
+You can check if it is working by opening a browser and going to http://localhost:8081/devonfw-sample-server/services[]. Use "chief" as user and password. It should show you a listing of available services.
 
 image::images/tutorial_running_sample_6_services.png[]
 
-To run the sample client and have a working user interface, please refer to the tutorial for the devon4sencha or Angular client.
+To run the sample client and have a working user interface, please refer to the corresponding tutorial for the client technology you are interested in:
+
+* Devon4sencha for a client based on Sencha ExtJS 5
+* Devon4angular for a client based on Angular and Ionic
