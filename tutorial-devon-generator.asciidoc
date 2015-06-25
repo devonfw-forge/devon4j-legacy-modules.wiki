@@ -1,3 +1,6 @@
+:toc:
+toc::[]
+
 = Using the generator
 
 In Devon we have a server-side code generator to create CRUD code, this code generator is called Cobigen. Cobigen is distributed in Devon-IDE, so is installed in all Devon-IDE available for Devon developers.
