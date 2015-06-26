@@ -1,9 +1,7 @@
 Devon
 ============
 Angel Marin <amarinso@capgemini.com>
-v1.2.0
-:imagesdir: ./
-:footnote: test footnote from asciidoc
+v1.0.0
 :productname: test productname from asciidoc
 
 
