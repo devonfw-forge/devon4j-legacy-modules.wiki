@@ -31,14 +31,14 @@ include::tutorial-crud[leveloffset=1]
 
 <<<<
 
-include::tutorial-security[leveloffset=2]
+include::tutorial-security[leveloffset=1]
 
 <<<<
 
-include::tutorial-monitoring[leveloffset=2]
+include::tutorial-monitoring[leveloffset=1]
 
 <<<<
 
-include::tutorial-packaging[leveloffset=2]
+include::tutorial-packaging[leveloffset=1]
 
 <<<<
