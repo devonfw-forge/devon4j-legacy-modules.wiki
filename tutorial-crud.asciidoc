@@ -3,7 +3,7 @@ toc::[]
 
 = Creating a CRUD functionality for an entity
 
-In this tutorial we are going to create an entity for the application and provide services for Create, Read, Update and Delete instances of that entity.
+In this tutorial we are going to create an entity for the application and provide services for typical Create, Read, Update and Delete operations operating on that entity.
 
 It is important to keep in mind the packaging convention Devon proposes. Devon uses a strict packaging convention to map technical layers and business components to the code. Devon uses the following Java-Package schema:
 
@@ -23,8 +23,9 @@ This convention is based on the OASP conventions, which you can consult in the h
 == step 1. Create the JPA entity
 We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with tables in the different layers.
 
+Create the `devonfw.tutorial.tablemanagement.common.api` package.
 
-Create the following class inside the `com.capgemini.devonfw.application.sampleapp
+Create the following class inside the `devonfw.tutorial.tablemanagement.common.api` package.
 
 [source,java]
 ----
