@@ -14,7 +14,7 @@ The following steps assume that you have already setup your Devon environment.
 +
 image::images/tutorial_running_sample_1_import_maven.png[,scaledwidth=80%]
 
-1. Select the directory "workspaces/main/devon"
+1. Select the directory "workspaces/examples/devon"
 +
 image::images/tutorial_running_sample_2_select_folder.png[,scaledwidth=80%]
 
