@@ -48,5 +48,5 @@ image::images/tutorial_running_sample_6_services.png[,scaledwidth=80%]
 
 To run the sample client and have a working user interface, please refer to the corresponding tutorial for the client technology you are interested in:
 
-* Devon4sencha for a client based on Sencha ExtJS 5
-* Devon4angular for a client based on Angular and Ionic
+* For a client based on Sencha ExtJS 5 please refer to the file DEVON4SENCHA-TUTORIAL.pdf
+* For a client based on Angular and Ionic please refer to the https://github.com/oasp/oasp4js/wiki[OASP4JS wiki]
