@@ -41,7 +41,7 @@ mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -Darchety
 
 [NOTE]
 ====
-Note: If you use a proxy to connect to the Internet, the following will not work, as Eclipse has a known bug where the archetype discovery does not work behind a proxy. In this case, please use the command line version documented above.
+If you use a proxy to connect to the Internet, the following will not work, as Eclipse has a known bug where the archetype discovery does not work behind a proxy. In this case, please use the command line version documented above.
 ====
 
 1. Open Eclipse by executing the batch file "eclipse-main.bat".
