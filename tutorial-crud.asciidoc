@@ -5,7 +5,7 @@ toc::[]
 
 In this tutorial we are going to create an entity for the application and provide services for Create, Read, Update and Delete instances of that entity.
 
-It is important to mention OASP packaging convention. OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
+It is important to keep in mind the packaging convention Devon proposes. Devon uses a strict packaging convention to map technical layers and business components to the code. Devon uses the following Java-Package schema:
 
 [source]
 <basepackage>.<component>.<layer>.<scope>[.<detail>]*
@@ -18,10 +18,13 @@ In our example application we find the different classes in this packages:
 
 * Services: +io.oasp.gastronomy.restaurant.tablemanagement.services[.<detail>]+
 
-For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
+This convention is based on the OASP conventions, which you can consult in the https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[OASP Coding conventions documentation]
 
 == step 1. Create the JPA entity
-We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with table on the different layers.
+We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with tables in the different layers.
+
+
+Create the following class inside the `com.capgemini.devonfw.application.sampleapp
 
 [source,java]
 ----

@@ -23,14 +23,14 @@ This is the default location to create new applications.
 +
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=com.capgemini.devonfw.application.sampleapp
+mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
 ---- 
 
 * Combined WAR and EAR packaging (arguments before archetype:generate identify the Devon archetype):
 +
 [source]
 ---- 
-mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=com.capgemini.devonfw.application  -DearProjectName=enterprise-ear
+mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial -DearProjectName=enterprise-ear
 ---- 
 
 4. Press enter when Maven prompts you to confirm the parameters.
@@ -79,8 +79,6 @@ The Devon archetype generates a Maven Modules Project. It has 3 Maven modules an
 ** Dependency Management: Spring-boot, OASP4J-BOM and JUnit dependencies.
 
 ** Maven plugin compiler to compile the application to desired Java version.
-
-** Profiles for Testing??? TODO
 
 === Core Module
 
