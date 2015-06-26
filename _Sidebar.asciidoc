@@ -3,6 +3,8 @@
 
 * link:tutorial-devon-introduction[Introduction]
 * link:tutorial-devon-documentation[Provided documentation]
+* link:tutorial-devon-modules[Devon addons]
+
 
 === Devon Tutorial
 * link:tutorial-introduction[Introduction]
@@ -13,7 +15,6 @@
 * link:tutorial-devon-generator[Using the generator]
 * link:tutorial-components[Using business components]
 * link:tutorial-security[Securing the application]
-* link:tutorial-devon-modules[Plugin Devon addons]
 * link:tutorial-packaging[Packaging the application]
 
 === Organizational
