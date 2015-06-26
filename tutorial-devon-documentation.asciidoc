@@ -20,7 +20,7 @@ http://oasp-ci.cloudapp.net/jenkins/view/Java/job/oasp4j-tutorial/lastBuild/arti
 The latest version can be found here:
 http://devon-ci.cloudapp.net/jenkins/job/devon4sencha_documentation/lastSuccessfulBuild/artifact/devonfw-docgen/target/generated-docs/DEVON4SENCHA.pdf[here]
 
-|*CobiGen documentation*|The documentation for using the Java code generator for eclipse
+|*CobiGen Guide*|The documentation for using the Java code generator for eclipse
 
 
 |===
