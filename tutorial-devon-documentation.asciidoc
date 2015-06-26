@@ -4,7 +4,7 @@ Here we describe all the documents composing the Devon offering and where to get
 
 |===
 
-|*Devon main documentation*| You are reading it, this is the entry point for all the documentation
+|*Devon documentation*| You are reading it, this is the entry point for all the documentation
 
 |*Platform guide*| Architecture blueprint for server side applications. Part of the OASP Open Source project
 
