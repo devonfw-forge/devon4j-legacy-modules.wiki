@@ -1,3 +1,3 @@
 = Monitoring
 
-Explain how to use Logging (refer to the plattform guide)
+Explain how to use Logging (refer to the platform guide)
