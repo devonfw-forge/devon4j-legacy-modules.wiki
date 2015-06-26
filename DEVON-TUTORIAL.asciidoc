@@ -7,27 +7,27 @@ v1.0.0
 
 :toc:
 
-include::tutorial-introduction[leveloffset=2]
+include::tutorial-introduction[leveloffset=1]
 
 <<<<
 
-include::tutorial-environment[leveloffset=2]
+include::tutorial-environment[leveloffset=1]
 
 <<<<
 
-include::tutorial-sample[leveloffset=2]
+include::tutorial-sample[leveloffset=1]
 
 <<<<
 
-include::tutorial-newapp[leveloffset=2]
+include::tutorial-newapp[leveloffset=1]
 
 <<<<
 
-include::tutorial-eclipse[leveloffset=2]
+include::tutorial-eclipse[leveloffset=1]
 
 <<<<
 
-include::tutorial-crud[leveloffset=2]
+include::tutorial-crud[leveloffset=1]
 
 <<<<
 
