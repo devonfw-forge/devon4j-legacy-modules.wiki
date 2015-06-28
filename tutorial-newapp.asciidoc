@@ -19,19 +19,19 @@ This is the default location to create new applications.
 
 1. Execute one of the following commands:
 +
-* WAR packaging (arguments before archetype:generate identify the Devon archetype): 
+* WAR packaging (arguments before archetype:generate identify the Devon archetype):
 +
 [source,bash]
----- 
+----
 mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
----- 
+----
 
 * Combined WAR and EAR packaging (arguments before archetype:generate identify the Devon archetype):
 +
 [source]
----- 
+----
 mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial -DearProjectName=enterprise-ear
----- 
+----
 
 [start=4]
 1. Press enter when Maven prompts you to confirm the parameters.
@@ -73,7 +73,7 @@ The Devon archetype generates a Maven Modules Project. It has 3 Maven modules an
 
 * xxx-ear: This moudle is responsible for packaging the application as an EAR file. It has a dependency on the server module.
 
-* pom.xml: 
+* pom.xml:
 
 ** Properties definition: Spring-boot version, Java version, server port, database port.
 
@@ -87,7 +87,7 @@ The Devon archetype generates a Maven Modules Project. It has 3 Maven modules an
 
 Core module contains the base classes and the base configuration for the application. We are going to describe each Java file and each XML configuration file the archetype generated.
 
-==== Java 
+==== Java
 
 The Java files contained in each package:
 
@@ -237,11 +237,3 @@ This module contains two files:
 === EAR Module
 
 This module only contains a pom.xml file to package the application as an EAR from the WAR generated.
-
-== Database configuration and creation
-
-Including driver installation if oracle or other db is required.
-
-== Editing the pom.xml
-
-How to edit the pom.xml file for the project to add dependencies and modules for the application.

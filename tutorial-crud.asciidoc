@@ -3,7 +3,7 @@ toc::[]
 
 = Creating a CRUD functionality for an entity
 
-In this tutorial we are going to create an entity for the application and provide services for typical Create, Read, Update and Delete operations operating on that entity.
+In this tutorial we are going to create an entity for the application and provide services for the typical Create, Read, Update and Delete operations for that entity.
 
 It is important to keep in mind the packaging convention Devon proposes. Devon uses a strict packaging convention to map technical layers and business components to the code. Devon uses the following Java-Package schema:
 
@@ -23,27 +23,32 @@ This convention is based on the OASP conventions, which you can consult in the h
 == step 1. Create the JPA entity
 We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with tables in the different layers.
 
-Create the `devonfw.tutorial.tablemanagement.common.api` package.
+Create the `devonfw.tutorial.tablemanagement.common.api` package in the `tutorial-server-core` project, by right-clicking on the project, and selecting "New - Package".
 
-Create the following class inside the `devonfw.tutorial.tablemanagement.common.api` package.
+Create the class `Table` inside the `devonfw.tutorial.tablemanagement.common.api` package, an copy & paste the following code:
 
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api;
+package devonfw.tutorial.tablemanagement.common.api;
 
-import io.oasp.gastronomy.restaurant.general.common.api.ApplicationEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import devonfw.tutorial.general.common.api.ApplicationEntity;
+import devonfw.tutorial.tablemanagement.common.api.datatype.TableState;
 
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
+
 /**
- * This is the interface for a table of the restaurant. 
+ * This is the interface for a table of the restaurant. It has a unique {@link #getNumber() number} can be
+ * {@link TableState#isReserved() reserved}, {@link TableState#isOccupied() occupied} and may have a
+ * {@link #getWaiterId() waiter} assigned.
  */
 public interface Table extends ApplicationEntity {
 
   /**
    * @return the unique table number.
    */
+  @NotNull
+  @Min(0)
   Long getNumber();
 
   /**
@@ -62,7 +67,8 @@ public interface Table extends ApplicationEntity {
   void setState(TableState state);
 
   /**
-   * @return the ID of the waiter
+   * @return the {@link io.oasp.gastronomy.restaurant.staffmanagement.common.api.StaffMember#getId() ID} of the waiter
+   *         currently responsible for this table.
    */
   Long getWaiterId();
 
@@ -76,25 +82,33 @@ public interface Table extends ApplicationEntity {
 }
 ----
 
-As you can see, Table should extend `ApplicationEntity` class. This class provides the neccesary methods for a mutable entity (ID getter and setter basically).
+As you can see, Table extends `ApplicationEntity` class, as is recommended for standard mutable entities of an application. This class provides the necessary methods for a mutable entity (ID getter and setter basically).
 
-In this case, we also need a TableState class for our CRUD example:
+In the above `Table` class, we save the state of the table by using a `TableState` enum, which we will create now:
+
+Create the package `devonfw.tutorial.tablemanagement.common.api.datatype`, and inside this package, create a new class called `TableState` and copy & paste the code below.
 
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
+package devonfw.tutorial.tablemanagement.common.api.datatype;
 
 /**
- * Represents the state table.
+ * Represents the {@link devonfw.tutorial.tablemanagement.common.api.Table#getState() state} of a
+ * {@link devonfw.tutorial.tablemanagement.common.api.Table}.
  */
 public enum TableState {
+  /** The state of a free {@link devonfw.tutorial.tablemanagement.common.api.Table}. */
   FREE,
+
+  /** The state of a reserved {@link devonfw.tutorial.tablemanagement.common.api.Table}. */
   RESERVED,
+
+  /** The state of a occupied {@link devonfw.tutorial.tablemanagement.common.api.Table}. */
   OCCUPIED;
 
   /**
-   * @return ``true`` if {@link #FREE}, ``false`` otherwise.
+   * @return {@code true} if {@link #FREE}, {@code false} otherwise.
    */
   public boolean isFree() {
 
@@ -102,7 +116,7 @@ public enum TableState {
   }
 
   /**
-   * @return ``true`` if {@link #RESERVED}, ``false`` otherwise.
+   * @return {@code true} if {@link #RESERVED}, {@code false} otherwise.
    */
   public boolean isReserved() {
 
@@ -110,32 +124,45 @@ public enum TableState {
   }
 
   /**
-   * @return ``true`` if {@link #OCCUPIED}, ``false`` otherwise.
+   * @return {@code true} if {@link #OCCUPIED}, {@code false} otherwise.
    */
   public boolean isOccupied() {
 
     return (this == OCCUPIED);
   }
-
 }
 
 ----
 
-Finally, we should create the entity implementation:
+[NOTE]
+====
+It is possible that Eclipse, after saving the `Table` class, removed the import of the `TableState` enum, as we hadn't created it yet.
+
+If Eclipse shows errors still, after you've created the `TableState` class, open the `Table` class and press `Ctrl-Shift-O` to automatically fix the class' imports.
+====
+
+Finally, we should create the entity implementation. Create the package `devonfw.tutorial.tablemanagement.dataaccess.api`, create the class `TableEntity` inside it and paste the following code:
 
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api;
+package devonfw.tutorial.tablemanagement.dataaccess.api;
 
-import io.oasp.gastronomy.restaurant.general.dataaccess.api.ApplicationPersistenceEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+import devonfw.tutorial.general.dataaccess.api.ApplicationPersistenceEntity;
+import devonfw.tutorial.tablemanagement.common.api.Table;
+import devonfw.tutorial.tablemanagement.common.api.datatype.TableState;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 
+/**
+ * {@link ApplicationPersistenceEntity Entity} representing a {@link Table} of the restaurant. A table has a unique
+ * {@link #getNumber() number} can be {@link TableState#isReserved() reserved}, {@link TableState#isOccupied() occupied}
+ * and may have a {@link devonfw.tutorial.staffmanagement.dataaccess.api.StaffMemberEntity waiter}
+ * assigned.
+ */
 @Entity(name = "Table")
+// Table is a reserved word in SQL/RDBMS and can not be used as table name
 @javax.persistence.Table(name = "RestaurantTable")
 public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
@@ -147,9 +174,6 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
   private TableState state;
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   @Column(unique = true)
   public Long getNumber() {
@@ -157,18 +181,12 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
     return this.number;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public void setNumber(Long number) {
 
     this.number = number;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   @Column(name = "waiter_id")
   public Long getWaiterId() {
@@ -176,27 +194,18 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
     return this.waiterId;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public void setWaiterId(Long waiterId) {
 
     this.waiterId = waiterId;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public TableState getState() {
 
     return this.state;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public void setState(TableState state) {
 
@@ -210,13 +219,11 @@ public class TableEntity extends ApplicationPersistenceEntity implements Table {
 
 === Validation
 
-You can read more about OASP validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[OASP validation]
-
-For example, we are going to add a validation in TableEntity to validate number property to allow only values greater than 0.
+We want tables to never have negative numbers, so we are going to add a validation to our `TableEntity`. Change the definition of the `getNumber` method of the `TableEntity` class as follows:
 
 [source,java]
 ----
-  
+
   @Min(0)
   @Column(unique = true)
   public Long getNumber() {
@@ -225,43 +232,55 @@ For example, we are going to add a validation in TableEntity to validate number 
   }
 ----
 
+[NOTE]
+====
+You can read more about validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[the OASP guide about validation]
+====
+
 == step 2. Creating persistence layer
 
-Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
+Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <Entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
-For each DAO there is an interface named <entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `io.oasp.module.jpa.persistence.api.dao.ApplicationDao`.
+For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `io.oasp.module.jpa.persistence.api.dao.ApplicationDao`.
+
+[NOTE]
+====
+For the sake of simplicity, in the rest of this tutorial, we will no longer specifically tell you to create java packages for new java classes.
+
+Instead, we ask you to pay attention to the first line of each new java file, and create, if necessary, the class' package.
+====
 
 .TableDao.java
 
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao;
+package devonfw.tutorial.tablemanagement.dataaccess.api.dao;
 
-import io.oasp.gastronomy.restaurant.general.dataaccess.api.dao.ApplicationDao;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
+import devonfw.tutorial.general.dataaccess.api.dao.ApplicationDao;
+import devonfw.tutorial.tablemanagement.dataaccess.api.TableEntity;
 import io.oasp.module.jpa.dataaccess.api.MasterDataDao;
 
 import java.util.List;
 
 /**
  * {@link ApplicationDao Data Access Object} for {@link TableEntity} entity.
- *
  */
-public interface TableDao extends ApplicationDao<tableentity>, MasterDataDao<tableentity> {
+public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<TableEntity> {
 
   /**
    * Returns a list of free restaurant tables.
    *
    * @return {@link List} of free restaurant {@link TableEntity}s
    */
-  List<tableentity> getFreeTables();
+  List<TableEntity> getFreeTables();
+
 
 }
 
 ----
 
-Implementing a DAO is quite simple. We should create a class named <entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface. 
+Implementing a DAO is quite simple. We create a class named <Entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface.
 
 This is the DAO implementation for our table sample:
 
@@ -270,24 +289,23 @@ This is the DAO implementation for our table sample:
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.impl.dao;
-
-import io.oasp.gastronomy.restaurant.general.common.api.constants.NamedQueries;
-import io.oasp.gastronomy.restaurant.general.dataaccess.base.dao.ApplicationMasterDataDaoImpl;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
+package devonfw.tutorial.tablemanagement.dataaccess.impl.dao;
 
 import java.util.List;
 
 import javax.inject.Named;
 import javax.persistence.Query;
 
+import devonfw.tutorial.general.common.api.constants.NamedQueries;
+import devonfw.tutorial.general.dataaccess.base.dao.ApplicationMasterDataDaoImpl;
+import devonfw.tutorial.tablemanagement.dataaccess.api.TableEntity;
+import devonfw.tutorial.tablemanagement.dataaccess.api.dao.TableDao;
+
 /**
  * Implementation of {@link TableDao}.
- *
  */
 @Named
-public class TableDaoImpl extends ApplicationMasterDataDaoImpl<tableentity> implements TableDao {
+public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> implements TableDao {
 
   /**
    * The constructor.
@@ -297,20 +315,14 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<tableentity> impl
     super();
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public Class<tableentity> getEntityClass() {
+  public Class<TableEntity> getEntityClass() {
 
     return TableEntity.class;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public List<tableentity> getFreeTables() {
+  public List<TableEntity> getFreeTables() {
 
     Query query = getEntityManager().createNamedQuery(NamedQueries.GET_FREE_TABLES, TableEntity.class);
     return query.getResultList();
@@ -347,7 +359,7 @@ To avoid redundant occurrences of the query name we define the constants for eac
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
+package devonfw.tutorial.general.common.api.constants;
 
 /**
  * Constants of the named queries defined in ``NamedQueries.xml``.
@@ -365,23 +377,140 @@ public abstract class NamedQueries {
 
 Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
-== step 3. Expose logic as services
+== step 3. Business logic
 
-The logic layer is for internal use of an application. In order to access the functionality of the logic layer from other applications it should be exposed with a bridge layer called the service layer.
+The business logic of our application is defined in the logic layer, as proposed by the OASP4J Guide.
 
-This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
+The logic layer also maps entities from the dataaccess layer to/from transfer objects, so we do not expose internal details of the application's implementation to higher layers.
 
-In OASP, we define CRUD logic into a `XXXmanagement` class. So we are going to create our Tablemanagement classes.
+In Devon application, there are several different types of Transfer Objects (short TO). One is the Entity Transfer Object (ETO) used to transfer a representation of an Entity.
 
-Tablemanagement.java
+As a first step, we will define an ETO for the Table entity, to be used in the interface of our logic layer.
+
+Create the following file:
+
+.TableEto.java
 
 [source,java]
 ----
+package devonfw.tutorial.tablemanagement.logic.api.to;
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api;
+import devonfw.tutorial.general.common.api.to.AbstractEto;
+import devonfw.tutorial.tablemanagement.common.api.Table;
+import devonfw.tutorial.tablemanagement.common.api.datatype.TableState;
 
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableSearchCriteriaTo;
+import javax.validation.constraints.Max;
+
+/**
+ * {@link AbstractEto ETO} for {@link Table}.
+ */
+public class TableEto extends AbstractEto implements Table {
+
+  private static final long serialVersionUID = 1L;
+
+  private Long waiterId;
+
+  @Max(value = 1000)
+  private Long number;
+
+  private TableState state;
+
+  /**
+   * The constructor.
+   */
+  public TableEto() {
+
+    super();
+  }
+
+  @Override
+  public Long getNumber() {
+
+    return this.number;
+  }
+
+  @Override
+  public void setNumber(Long number) {
+
+    this.number = number;
+  }
+
+  @Override
+  public Long getWaiterId() {
+
+    return this.waiterId;
+  }
+
+  @Override
+  public void setWaiterId(Long waiterId) {
+
+    this.waiterId = waiterId;
+  }
+
+  @Override
+  public TableState getState() {
+
+    return this.state;
+  }
+
+  @Override
+  public void setState(TableState state) {
+
+    this.state = state;
+  }
+
+  @Override
+  public int hashCode() {
+
+    final int prime = 31;
+    int result = super.hashCode();
+    result = prime * result + ((this.state == null) ? 0 : this.state.hashCode());
+    result = prime * result + ((this.waiterId == null) ? 0 : this.waiterId.hashCode());
+    return result;
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+
+    if (this == obj) {
+      return true;
+    }
+    if (obj == null) {
+      return false;
+    }
+    if (getClass() != obj.getClass()) {
+      return false;
+    }
+    if (!super.equals(obj)) {
+      return false;
+    }
+    TableEto other = (TableEto) obj;
+    if (this.state != other.state) {
+      return false;
+    }
+    if (this.waiterId == null) {
+      if (other.waiterId != null) {
+        return false;
+      }
+    } else if (!this.waiterId.equals(other.waiterId)) {
+      return false;
+    }
+    return true;
+  }
+}
+
+----
+
+In Devon, we define CRUD logic into a `<Entity>management` class. So we are going to create our Tablemanagement interface and implementation:
+
+.Tablemanagement.java
+[source,java]
+----
+
+package devonfw.tutorial.tablemanagement.logic.api;
+
+import devonfw.tutorial.tablemanagement.logic.api.to.TableEto;
+import devonfw.tutorial.tablemanagement.logic.api.to.TableSearchCriteriaTo;
 import io.oasp.module.jpa.common.api.to.PaginatedListTo;
 
 import java.util.List;
@@ -434,12 +563,11 @@ public interface Tablemanagement {
 
 ----
 
-TablemanagementImpl.java
-
+.TablemanagementImpl.java
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl;
+package devonfw.tutorial.tablemanagement.logic.impl;
 
 import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
 import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
@@ -558,7 +686,7 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 ----
 
-At this point we have defined all necessary classes in logic layer so we have our API ready. 
+At this point we have defined all necessary classes in logic layer so we have our API ready.
 
 === Securing the application
 
@@ -731,9 +859,9 @@ public class TablemanagementRestServiceImpl {
 Is important to mention:
 
 * We send and receive the information in JSON format.
-* We specify the version of the entire API or every method. 
+* We specify the version of the entire API or every method.
 
-As you can see, we have defined the REST URLs for our Table user case. Now, for example, you can find all tables on this URL: 
+As you can see, we have defined the REST URLs for our Table user case. Now, for example, you can find all tables on this URL:
 
 [source]
 ----
@@ -971,7 +1099,7 @@ In Devon server-side we have defined a sorting TO classes to define an especific
 
 Is important to mention we need a POST Rest method to use sorting.
 
-By default, in Devon, `SearchCriteriaTo` class is already embedding sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification. 
+By default, in Devon, `SearchCriteriaTo` class is already embedding sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification.
 If our method needs sorting but not pagination we need to add to our in transfer object the follow variable (and its setter and getter methods):
 
 [source,java]
