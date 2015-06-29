@@ -4,17 +4,6 @@ Angel Marin <amarinso@capgemini.com>
 v1.0.0
 :productname: test productname from asciidoc
 
-
-:toc:
-
-[preface]
-== Introduction
-The http://oasp.io[_Open Application Standard Platform_ (OASP)] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
-It massively speeds up development, reduces risks and helps you to deliver better results.
-
-This tutorial is a practical way to get to know the Framework with an step by step aproach.
-
-
 :toc:
 
 include::tutorial-devon-introduction[leveloffset=2]
