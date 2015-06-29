@@ -15,7 +15,34 @@ Cobigen needs a starting point to generate the code of a CRUD case. In this exam
 
 === step 1. Entity creation
 
-We create a new StaffMember entity in the package `devonfw.tutorial.staffmanagement.dataaccess.api` with the following code:
+We are going to create a `StaffMember` entity. First, we are going to add the database schema to our database.
+
+In the script `resources/db/migration/V0001__Create_schema.sql` we add:
+
+[source,sql]
+----
+
+CREATE CACHED TABLE PUBLIC.STAFFMEMBER(
+    id BIGINT NOT NULL,
+    name VARCHAR(255),
+    firstname VARCHAR(255),
+    lastname VARCHAR(255)
+);
+
+----
+
+And in the same path, we are going to create a new file (if it do not exist) to add the default data to the `StaffMember` created. We create `V0002__Master_data.sql` file.
+
+[source,sql]
+----
+
+INSERT INTO STAFFMEMBER (id, name, firstname, lastname) VALUES (0, 'Charly', 'Chief', 'Chief');
+INSERT INTO STAFFMEMBER (id, name, firstname, lastname) VALUES (1, 'Carl', 'Cook', 'Cook');
+INSERT INTO STAFFMEMBER (id, name, firstname, lastname) VALUES (2, 'Willy','Waiter', 'Waiter');
+
+----
+
+Now, we create a new StaffMember entity in the package `devonfw.tutorial.staffmanagement.dataaccess.api` with the following code:
 
 .StaffMemberEntity.java
 [source, java]
