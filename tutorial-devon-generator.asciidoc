@@ -3,84 +3,135 @@ toc::[]
 
 = Using the generator
 
-In Devon we have a server-side code generator to create CRUD code, this code generator is called Cobigen. Cobigen is distributed in Devon-IDE, so is installed in all Devon-IDE available for Devon developers.
+In Devon we have a server-side code generator to create CRUD code, this code generator is called Cobigen. Cobigen is distributed in the Devon distribution, and is available to all Devon developers.
 
 == Creating a CRUD with Cobigen
 
-Cobigen needs a starter point to generate the code of a CRUD case. This starter point is the `Entity` class. So we are going to create a CRUD about tables from a `TableEntity` class.
+In the earlier chapter about CRUD functionality you saw the individual steps necessary to implement a basic CRUD functionality.
+
+Using Cobigen, you can save most of the steps, and get a working result in far less time.
+
+Cobigen needs a starting point to generate the code of a CRUD case. In this example the starting point is the `StaffMemberEntity` class, modelling a member of the staff of our restaurant. So we are going to create a CRUD for the new `StaffMemberEntity` class.
 
 === step 1. Entity creation
 
-We create a new Table entity in a package like `io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api` .
+We create a new StaffMember entity in the package `devonfw.tutorial.staffmanagement.dataaccess.api` with the following code:
 
+.StaffMemberEntity.java
 [source, java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api;
-
-import io.oasp.gastronomy.restaurant.general.dataaccess.api.ApplicationPersistenceEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
+package devonfw.tutorial.staffmanagement.dataaccess.api;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 
-@Entity(name = "Table")
-@javax.persistence.Table(name = "RestaurantTable")
-public class TableEntity extends ApplicationPersistenceEntity {
+import devonfw.tutorial.general.dataaccess.api.ApplicationPersistenceEntity;
+
+/**
+ * 
+ * The {@link devonfw.tutorial.general.dataaccess.api.ApplicationPersistenceEntity persistent entity} for
+ * 
+ * {@link StaffMember}.
+ */
+
+@Entity(name = "StaffMember")
+public class StaffMemberEntity extends ApplicationPersistenceEntity {
 
   private static final long serialVersionUID = 1L;
 
-  private Long number;
+  private String name;
 
-  private Long waiterId;
+  private String firstName;
 
-  private TableState state;
+  private String lastName;
 
-  @Column(unique = true)
-  public Long getNumber() {
-    return this.number;
+  /**
+   * 
+   * The constructor.
+   */
+
+  public StaffMemberEntity() {
+
+    super();
+
   }
 
-  public void setNumber(Long number) {
-    this.number = number;
+  @Column(name = "login", unique = true)
+  public String getName() {
+
+    return this.name;
+
   }
 
-  @Column(name = "waiter_id")
-  public Long getWaiterId() {
-    return this.waiterId;
+  public void setName(String login) {
+
+    this.name = login;
+
   }
 
-  public void setWaiterId(Long waiterId) {
-    this.waiterId = waiterId;
+  public String getFirstName() {
+
+    return this.firstName;
+
   }
 
-  public TableState getState() {
-    return this.state;
+  public void setFirstName(String firstName) {
+
+    this.firstName = firstName;
+
   }
 
-  public void setState(TableState state) {
-    this.state = state;
+  public String getLastName() {
+
+    return this.lastName;
+
   }
+
+  public void setLastName(String lastName) {
+
+    this.lastName = lastName;
+
+  }
+
 }
 
 ----
 
 === step 2. Generate classes
 
-To generate the others classes, we only have to do a right click in the `TableEntity.java` class and click `Generate` in the Eclipse Cobigen menu.
+To generate the rest of the classes concerning the StaffMember CRUD, we only have to do a right click on the `TableEntity.java` class in Eclipse Project Explorer and select "CobiGen ' Generate".
 
-image::images/cobigen_eclipse_menu.png[menu]
+image::images/tutorial_cobigen_1_context_menu.png[,scaledwidth=80%]
 
 This action opens a code generator wizard, like this:
 
-image::images/cobigen_generator.PNG[wizard]
+image::images/tutorial_cobigen_2_template_selection.png[,scaledwidth=80%]
 
-In this wizard you can select which classes you want to generate. You can select classes organized in layers (DAO`s, logic classes, services classes).
+In this wizard you can select which classes you want to generate, organized by layer. In this example, please select:
 
-In the next step you can select the fields that you want to be displayed.
+* CRUD DAO's
+* CRUD REST services
+* CRUD logic layer (simple)
+* Entity infrastructure
+* TO's
 
-image::images/cobigen_attribute_selection.PNG[attribute]
+and continue.
 
+In the next step you can select the fields of the entity that you want to expose via the REST service.
 
-Cobigen also works when you have already generated CRUD. Cobigen merge your changes and update all classes based on Entity class fields. So you can use Cobigen to generate the structure and the different classes and then develop custom parts of your CRUD.
+image::images/tutorial_cobigen_3_field_selection.png[,scaledwidth=80%]
+
+Afterwards, click on "Finish" to let CobiGen do its work.
+
+[NOTE]
+====
+It is possible that you will see a final dialog containing some warnings about ambigous imports. You should review the mentioned files, and fix the imports yourself.
+
+image::images/tutorial_cobigen_4_warnings.png[,scaledwidth=80%]
+
+In many cases, the imports are easily fixable by letting Eclipse auto-complete them by pressing "Ctrl-Shift-O".
+
+====
+
+Cobigen also works incrementally. Cobigen merges your changes and updates all classes based on the Entity class' fields. So you can use Cobigen to generate the structure and the different classes and then develop custom parts of your CRUD.
