@@ -17,9 +17,9 @@ OASP itself is based on other stablished Open Source framework such as Spring, C
 
 == Devon addons
 
-But there advances features on the framework that have been developed within engagements and can not be delivered as Open Source. These parts consist on Capgemini added value to the OASP foundation.
+Server side has become a commodity nowadays and having an Open Source base is great, but there advanced features for applications that have been developed within engagements that can not be delivered as Open Source. These parts consist on Capgemini added value and is what constitutes the real value for devonfw.
 
-One of such improvements is Devon4Sencha, the addon for creating RIA applications based on Sencha libraries. The investment on custom components and attention to detail is offered only to Capgemini engagements.
+One of such improvements is devon4sencha, the addon for creating RIA applications based on Sencha libraries. The investment on custom components and attention to detail is offered only to Capgemini engagements.
 
 Another great example of improved productivity is the CobiGen code generator. It is a Java code generator for Eclipse that can simplify the coding of the applications. Armed with this tool, an engagement can start delivering value in no-time.
 
