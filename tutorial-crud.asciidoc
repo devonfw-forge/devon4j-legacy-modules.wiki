@@ -23,6 +23,13 @@ This convention is based on the OASP conventions, which you can consult in the h
 == step 1. Create the JPA entity
 We are going to create a `Table` entity. First, we are going to create the `Table` entity interface. This will be reused between all the objects involved with tables in the different layers.
 
+[NOTE]
+====
+This tutorial uses the same use-cases and scenario as the Devon sample application: Modelling a restaurant.
+
+Do not confuse `Table` with a DB-table. In this context, we mean a table where the guests of the restaurant are seated.
+====
+
 Create the `devonfw.tutorial.tablemanagement.common.api` package in the `tutorial-server-core` project, by right-clicking on the project, and selecting "New - Package".
 
 Create the class `Table` inside the `devonfw.tutorial.tablemanagement.common.api` package, an copy & paste the following code:
@@ -67,7 +74,7 @@ public interface Table extends ApplicationEntity {
   void setState(TableState state);
 
   /**
-   * @return the {@link io.oasp.gastronomy.restaurant.staffmanagement.common.api.StaffMember#getId() ID} of the waiter
+   * @return the {@link devonfw.tutorial.staffmanagement.common.api.StaffMember#getId() ID} of the waiter
    *         currently responsible for this table.
    */
   Long getWaiterId();
@@ -136,7 +143,7 @@ public enum TableState {
 
 [NOTE]
 ====
-It is possible that Eclipse, after saving the `Table` class, removed the import of the `TableState` enum, as we hadn't created it yet.
+It is possible that Eclipse, removed the import of the `TableState` enum in the `Table` class, if you saved the file before creating the `TableState` class.
 
 If Eclipse shows errors still, after you've created the `TableState` class, open the `Table` class and press `Ctrl-Shift-O` to automatically fix the class' imports.
 ====
@@ -241,7 +248,7 @@ You can read more about validation in https://github.com/oasp-forge/oasp4j-wiki/
 
 Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <Entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
-For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `io.oasp.module.jpa.persistence.api.dao.ApplicationDao`.
+For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `devonfw.tutorial.general.dataaccess.api.dao.ApplicationDao`, which was automatically generated while using the OASP archetype to generate your application
 
 [NOTE]
 ====
@@ -249,6 +256,8 @@ For the sake of simplicity, in the rest of this tutorial, we will no longer spec
 
 Instead, we ask you to pay attention to the first line of each new java file, and create, if necessary, the class' package.
 ====
+
+Create the following Dao for our `Table` entity:
 
 .TableDao.java
 
@@ -279,6 +288,53 @@ public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<Tab
 }
 
 ----
+
+=== Defining querys
+
+Before we proceed to the implementation of this DAO interface, we will create the SQL query.
+
+OASP advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to return all free tables that we will use in `TableDaoImpl`.
+
+.src/main/resources/config/app/dataaccess/NamedQueries.xml
+[source,xml]
+----
+
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
+
+  <named-query name="get.free.tables">
+    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
+  </named-query>
+
+</entity-mappings>
+
+----
+
+To avoid redundant occurrences of the query name we define the constants for each named query:
+
+.NamedQueries.java
+[source,java]
+----
+
+package devonfw.tutorial.general.common.api.constants;
+
+/**
+ * Constants of the named queries defined in ``NamedQueries.xml``.
+ *
+ */
+public abstract class NamedQueries {
+
+  // put your query names from NamedQueries.xml as constants here
+  /** @see devonfw.tutorial.tablemanagement.dataaccess.impl.dao.TableDaoImpl#getFreeTables() */
+  public static final String GET_FREE_TABLES = "get.free.tables";
+
+}
+
+----
+
+Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
+
+=== Implementation of DAO interface
 
 Implementing a DAO is quite simple. We create a class named <Entity>DaoImpl that extends ApplicationMasterDataDaoImpl class and implements our DAO interface.
 
@@ -334,48 +390,6 @@ public class TableDaoImpl extends ApplicationMasterDataDaoImpl<TableEntity> impl
 
 As you can see ApplicationMasterDataDaoImpl already implements the CRUD operations so you only have to implement the additional methods that you have declared in your <entity>Dao interface.
 
-=== Defining querys
-
-OASP advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to get free tables that we have used in TableDaoImpl.
-
-.src/main/resources/config/app/dataaccess/NamedQueries.xml
-[source,xml]
-----
-
-<!--?xml version="1.0" encoding="UTF-8"?-->
-<entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
-
-  <named-query name="get.free.tables">
-    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
-  </named-query>
-
-</entity-mappings>
-
-----
-
-To avoid redundant occurrences of the query name we define the constants for each named query:
-
-.NamedQueries.java
-[source,java]
-----
-
-package devonfw.tutorial.general.common.api.constants;
-
-/**
- * Constants of the named queries defined in ``NamedQueries.xml``.
- *
- */
-public abstract class NamedQueries {
-
-  // put your query names from NamedQueries.xml as constants here
-  /** @see io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.impl.dao.TableDaoImpl#getFreeTables() */
-  public static final String GET_FREE_TABLES = "get.free.tables";
-
-}
-
-----
-
-Note that changing the name of the java constant can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
 
 == step 3. Business logic
 
@@ -510,8 +524,6 @@ In Devon, we define CRUD logic into a `<Entity>management` class. So we are goin
 package devonfw.tutorial.tablemanagement.logic.api;
 
 import devonfw.tutorial.tablemanagement.logic.api.to.TableEto;
-import devonfw.tutorial.tablemanagement.logic.api.to.TableSearchCriteriaTo;
-import io.oasp.module.jpa.common.api.to.PaginatedListTo;
 
 import java.util.List;
 
@@ -686,12 +698,13 @@ public class TablemanagementImpl extends AbstractComponentFacade implements Tabl
 
 ----
 
-At this point we have defined all necessary classes in logic layer so we have our API ready.
+At this point we have defined all the necessary classes in the logic layer, so we have our API ready, with the exception of finishing its security aspect.
 
 === Securing the application
 
-OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
-So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
+OASP proposes role-based authorization to cope with the authorization of executing use cases of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
+
+So, finally, we have to create a class to declare the actual roles we use as values for the `@RolesAllowed` annotation:
 
 [source,java]
 ----
@@ -719,23 +732,17 @@ public abstract class PermissionConstants {
 
 == step 4. Creating REST endpoints
 
-Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
+Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to these applications. We need a class that exposes methods as URLs to allow the applications to get the data. By convention, we call this class `<Entity>managementRestServiceImpl`.
 
-This is an example of a REST API for our `Table` use case using JAX-RS. OASP recommends to use CXF as the implementation for JAX-RS but other libraries following the standard will perform equally.
+This is an example of a REST API for our `Table` use case using JAX-RS.
 
-Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-service-layer[service layer] chapter for more information on the subject.
+Also note that the implementation does not follow the dogmatic +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the OASP4J Guide's  https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-service-layer[service layer] chapter for more information on the subject.
 
 
 .TablemanagementRestServiceImpl.java
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.tablemanagement.service.impl.rest;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+package devonfw.tutorial.tablemanagement.service.impl.rest;
 
 import java.util.List;
 
@@ -752,16 +759,19 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 
-import net.sf.mmm.util.exception.api.ObjectNotFoundUserException;
-
 import org.springframework.transaction.annotation.Transactional;
 
+import devonfw.tutorial.tablemanagement.logic.api.Tablemanagement;
+import devonfw.tutorial.tablemanagement.logic.api.to.TableEto;
+
 /**
+ * 
  * The service class for REST calls in order to execute the methods in {@link Tablemanagement}.
  */
-@Path("/tablemanagement/v1")
+
+@Path("/tablemanagement/v1") // <2>
 @Named("TablemanagementRestService")
-@Consumes(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON) // <1>
 @Produces(MediaType.APPLICATION_JSON)
 @Transactional
 public class TablemanagementRestServiceImpl {
@@ -769,110 +779,151 @@ public class TablemanagementRestServiceImpl {
   private Tablemanagement tableManagement;
 
   /**
+   * 
    * This method sets the field <tt>tableManagement</tt>.
+   * 
    *
+   * 
    * @param tableManagement the new value of the field tableManagement
    */
+
   @Inject
   public void setTableManagement(Tablemanagement tableManagement) {
 
     this.tableManagement = tableManagement;
+
   }
 
   /**
-   * Delegates to {@link UcFindTable#findTable}.
+   * 
+   * Delegates to {@link Tablemanagement#findTable}.
+   * 
    *
+   * 
    * @param id the ID of the {@link TableEto}
+   * 
    * @return the {@link TableEto}
    */
+
   @GET
   @Path("/table/{id}/")
   public TableEto getTable(@PathParam("id") String id) {
 
     Long idAsLong;
+
     if (id == null) {
+
       throw new BadRequestException("missing id");
+
     }
+
     try {
+
       idAsLong = Long.parseLong(id);
+
     } catch (NumberFormatException e) {
+
       throw new BadRequestException("id is not a number");
+
     } catch (NotFoundException e) {
+
       throw new BadRequestException("table not found");
+
     }
+
     return this.tableManagement.findTable(idAsLong);
+
   }
 
   /**
-   * Delegates to {@link UcFindTable#findAllTables}.
+   * 
+   * Delegates to {@link Tablemanagement#findAllTables}.
+   * 
    *
+   * 
    * @return list of all existing restaurant {@link TableEto}s
    */
+
   @GET
   @Path("/table/")
-  public List<tableeto> getAllTables() {
+  public List<TableEto> getAllTables() {
 
-    List<tableeto> allTables = this.tableManagement.findAllTables();
+    List<TableEto> allTables = this.tableManagement.findAllTables();
+
     return allTables;
+
   }
 
   /**
-   * Delegates to {@link UcFindTable#findFreeTables}.
+   * 
+   * Delegates to {@link Tablemanagement#findFreeTables}.
+   * 
    *
+   * 
    * @return list of all existing free {@link TableEto}s
    */
+
   @GET
   @Path("/freetables/")
-  public List<tableeto> getFreeTables() {
+  public List<TableEto> getFreeTables() {
 
     return this.tableManagement.findFreeTables();
+
   }
 
   /**
-   * Delegates to {@link UcManageTable#saveTable}.
+   * 
+   * Delegates to {@link Tablemanagement#saveTable}.
+   * 
    *
+   * 
    * @param table the {@link TableEto} to be created
+   * 
    * @return the recently created {@link TableEto}
    */
+
   @POST
   @Path("/table/")
   public TableEto saveTable(TableEto table) {
 
     return this.tableManagement.saveTable(table);
+
   }
 
   /**
-   * Delegates to {@link UcManageTable#deleteTable}.
+   * 
+   * Delegates to {@link Tablemanagement#deleteTable}.
+   * 
    *
+   * 
    * @param id ID of the {@link TableEto} to be deleted
    */
+
   @DELETE
   @Path("/table/{id}/")
   public void deleteTable(@PathParam("id") Long id) {
 
     this.tableManagement.deleteTable(id);
+
   }
+
 }
-
 ----
-
-Is important to mention:
-
-* We send and receive the information in JSON format.
-* We specify the version of the entire API or every method.
+<1> We send and receive the information in JSON format.
+<2> We specify the version of the entire API inside its path.
 
 As you can see, we have defined the REST URLs for our Table user case. Now, for example, you can find all tables on this URL:
 
 [source]
 ----
-http://server:port/application-name/services/rest/tablemanagement/v1/table/
+http://<server>:<port>/application-name/services/rest/tablemanagement/v1/table/
 ----
 
 === DTO conversion
 
 In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP we have a mechanism to convert the entities into DTOs.
 
-This is an example of how to convert a entity into a DTO:
+This is an example of how to convert an entity into a DTO:
 
 [source,java]
 ----
@@ -884,26 +935,31 @@ This is an example of how to convert a entity into a DTO:
 
 ----
 
-In the example, we use the function +getBeanMapper()+. This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class +AbstractUc+ to access to this functionality.
+In the example, we use the function +getBeanMapper()+. This function provides us an API to convert entities into DTOs. In the logic layer, we only have to extend the class +AbstractComponentFacade+ to get access to this functionality.
 
 == step 5. Adding pagination
 
-To add pagination support to our Table CRUD, the first thing is create a new Table TO that extends SearchCriteriaTo class. This class contains all params needed for pagination.
+To add pagination support to our Table CRUD, the first step is creating a new Table TO that extends the `SearchCriteriaTo` class. This class forms the foundation for every request which needs search or pagination funcionality.
 
+.TableSearchCriteriaTo.java
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to;
+package devonfw.tutorial.tablemanagement.logic.api.to;
 
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
 import io.oasp.module.jpa.common.api.to.SearchCriteriaTo;
 
+import devonfw.tutorial.tablemanagement.common.api.datatype.TableState;
+
 /**
+ * 
  * This is the {@link SearchCriteriaTo search criteria} {@link net.sf.mmm.util.transferobject.api.TransferObject TO}
  */
+
 public class TableSearchCriteriaTo extends SearchCriteriaTo {
 
   /** UID for serialization. */
+
   private static final long serialVersionUID = 1L;
 
   private Long waiterId;
@@ -913,88 +969,114 @@ public class TableSearchCriteriaTo extends SearchCriteriaTo {
   private TableState state;
 
   /**
+   * 
    * The constructor.
    */
+
   public TableSearchCriteriaTo() {
 
     super();
+
   }
 
   /**
+   * 
    * @return waiterId
    */
+
   public Long getWaiterId() {
 
     return this.waiterId;
+
   }
 
   /**
+   * 
    * @param waiterId the waiterId to set
    */
+
   public void setWaiterId(Long waiterId) {
 
     this.waiterId = waiterId;
+
   }
 
   /**
+   * 
    * @return state
    */
+
   public TableState getState() {
 
     return this.state;
+
   }
 
   /**
+   * 
    * @param state the state to set
    */
+
   public void setState(TableState state) {
 
     this.state = state;
+
   }
 
   /**
+   * 
    * @return number
    */
+
   public Long getNumber() {
 
     return this.number;
+
   }
 
   /**
+   * 
    * @param number the number to set
    */
+
   public void setNumber(Long number) {
 
     this.number = number;
+
   }
 
 }
 
 ----
 
-Next step is create a new Post REST endpoint (pagination request have to be POST) in our `TablemanagementRestServiceImpl` class.
+Now we will create a new POST REST endpoint (pagination request have to be POST) in our `TablemanagementRestServiceImpl` class.
 
 [source,java]
 ----
 
- /**
-   * Delegates to {@link UcFindOrderPosition#findOrderPositions}.
+  /**
+   * Delegates to {@link Tablemanagement#findTableEtos}.
    *
-   * @param searchCriteriaTo the pagination and search criteria to be used for finding orders.
-   * @return the {@link PaginatedListTo list} of matching {@link OrderCto}s.
+   * @param searchCriteriaTo the pagination and search criteria to be used for finding tables.
+   * @return the {@link PaginatedListTo list} of matching {@link TableEto}s.
    */
   @Path("/table/search")
   @POST
   public PaginatedListTo<TableEto> findTablesByPost(TableSearchCriteriaTo searchCriteriaTo) {
+
     return this.tableManagement.findTableEtos(searchCriteriaTo);
   }
 
 ----
 
-Consecuently we have to declare this new method in the different table management classes.
+[NOTE]
+====
+Make sure to press `Ctrl-Shift-O` after inserting this new method, to make Eclipse auto-import the dependencies of `PaginatedListTo` and `TableSearchCriteriaTo`.
+====
 
-Tablemanagement.java
+Consequently we have to declare this new method in the table management classes in our logic layer:
 
+.Tablemanagement.java
 [source,java]
 ----
 
@@ -1008,27 +1090,24 @@ Tablemanagement.java
 
 ----
 
-TablemanagementImpl.java
-
+.TablemanagementImpl.java
 [source,java]
 ----
 
   @Override
   public PaginatedListTo<TableEto> findTableEtos(TableSearchCriteriaTo criteria) {
-    criteria.limitMaximumPageSize(MAXIMUM_HIT_LIMIT);
+    criteria.limitMaximumPageSize(MAXIMUM_HIT_LIMIT); // <1>
     PaginatedListTo<TableEntity> tables = getTableDao().findTables(criteria);
 
     return mapPaginatedEntityList(tables, TableEto.class);
   }
 
 ----
+<1> As you can see, we have limited the maximum results per page to prevent clients from requesting pages with too big a size.
 
-As you can see, we have limited the maximun results per page to avoid get client request exceed the maximum results per page.
+And finally, we have to define our pagination method in our DAO class.
 
-And finally, we have to defined our pagination method in DAO classes.
-
-TableDao.java
-
+.TableDao.java
 [source,java]
 ----
 
@@ -1042,8 +1121,7 @@ TableDao.java
 
 ----
 
-TableDaoImpl.java
-
+.TableDaoImpl.java
 [source,java]
 ----
 
@@ -1072,11 +1150,16 @@ TableDaoImpl.java
 
 ----
 
-In this case, we have used QueryDSL to create the query. You can read more about QueryDSL http://www.querydsl.com/[here.]
+[NOTE]
+====
+While auto-completing the new imports using `Ctrl-Shift-O` after adding the above methods, select `com.mysema.query.alias.Alias` as the import for the `Alias` class.
+====
+
+In this case, we have used QueryDSL to create the query. You can read more about QueryDSL at http://www.querydsl.com/[www.querydsl.com].
 
 == step 6. Sorting the results
 
-In Devon server-side we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
+In Devon we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
 
 [source,javascript]
 ----
