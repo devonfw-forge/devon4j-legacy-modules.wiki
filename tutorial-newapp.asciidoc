@@ -1,4 +1,4 @@
-= Creating a new application
+= Starting a new application
 
 == Running the archetype
 
@@ -53,13 +53,13 @@ If you use a proxy to connect to the Internet, the following will not work, as E
 
 1. Choose the oas4j-template-server archetype. Make sure to select the latest non-SNAPSHOT version (currently 1.3.0).
 
-image::images/tutorial_new_app_1_eclipse_archetype.png[]
+image::images/tutorial_new_app_1_eclipse_archetype.png[scaledwidth="80%",align="center"]
 
 1. Fill the Group Id, Artifact Id, Version and Package for your project.
 +
 If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
 +
-image::images/tutorial_new_app_2_eclipse_archetype.png[]
+image::images/tutorial_new_app_2_eclipse_archetype.png[scaledwidth="80%",align="center"]
 
 1. Finish the Eclipse assistant and you are ready to start your project.
 
