@@ -31,6 +31,10 @@ include::tutorial-crud[leveloffset=1]
 
 <<<<
 
+include::tutorial-devon-generator[leveloffset=1]
+
+<<<<
+
 include::tutorial-security[leveloffset=1]
 
 <<<<

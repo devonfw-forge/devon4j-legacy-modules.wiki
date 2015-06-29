@@ -1,9 +1,8 @@
 = Using Business components
 
-In Devon is quite easy access to other business components from a business component and deal with its entities.
+In Devon it is quite easy to access other business components from a business component and deal with its entities. You only have to inject the business component you need in the current component and use it. 
 
-You only have to inject the business component you need in the current component and use it. 
-First, we declare a new variable with desirable component type so we are showing that wit an example. We suppose a component `Staffmanagement` exists in our application and we want to use it in our table sample so we are going to add it to our `TablemanagementImpl.java` class.
+First, we declare a new variable with the component type we want to access. Suppose a component `Staffmanagement` exists in our application and we want to use it in our table sample so we are going to add it to our `TablemanagementImpl.java` class.
 
 [source,java]
 ----
