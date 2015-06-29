@@ -1,3 +1,5 @@
 Welcome to the devon wiki!
 
-image::images/logo_devonfw.jpg[devon logo,400]
+image::images/tutorial_environment_setup_3_proxy_maven.png[,scaledwidth=80%]
+
+
