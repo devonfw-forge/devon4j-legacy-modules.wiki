@@ -6,6 +6,8 @@ v1.0.0
 
 :toc:
 
+:toc:
+
 include::tutorial-devon-introduction[leveloffset=2]
 
 <<<
