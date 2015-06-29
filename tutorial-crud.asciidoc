@@ -1159,7 +1159,7 @@ In this case, we have used QueryDSL to create the query. You can read more about
 
 == step 6. Sorting the results
 
-In Devon we have defined a sorting TO classes to define an especific format to manage sorting params. This is the JSON format that server is expecting:
+In Devon exists a special TO (Transfer Object) called ´OrderByTo` to transmit sorting parameters from client to server. This is the JSON format that the server expects when using this TO:
 
 [source,javascript]
 ----
@@ -1168,11 +1168,11 @@ In Devon we have defined a sorting TO classes to define an especific format to m
     sort: [
         {
             name:"sortingCriteria1",
-            direction:"ASC/DESC"
+            direction:"ASC"
         },
         {
             name:"sortingCriteria2",
-            direction:"ASC/DESC"
+            direction:"DESC"
         },
         ...
     ]
@@ -1180,10 +1180,11 @@ In Devon we have defined a sorting TO classes to define an especific format to m
 
 ----
 
-Is important to mention we need a POST Rest method to use sorting.
+Devon proposes to use POST as the HTTP method for endpoints implementing search or pagination support.
 
-By default, in Devon, `SearchCriteriaTo` class is already embedding sorting TO´s classes so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification.
-If our method needs sorting but not pagination we need to add to our in transfer object the follow variable (and its setter and getter methods):
+By default, in Devon, `SearchCriteriaTo` class is already embedding this sorting TO, so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification.
+
+If our method needs sorting but not pagination we need to manually add to our own transfer object the following variable (and its setter and getter methods):
 
 [source,java]
 ----
@@ -1192,28 +1193,25 @@ If our method needs sorting but not pagination we need to add to our in transfer
 
 ----
 
-We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes imports):
+We are going to modify the method `findTables` in our `TableDaoImpl`. Insert the following line right before the final `return` statement:
 
 [source,java]
 ----
+  // Add order by fields
+  addOrderBy(query, alias, table, criteria.getSort());
+----
 
-  @Override
-  public PaginatedListTo<TableEntity> findTables(TableSearchCriteriaTo criteria) {
+Now add the following method to `TableDaoImpl`:
 
-      ...
-      // Add order by fields
-      addOrderBy(query, alias, table, criteria.getSort());
-
-      return findPaginated(criteria, query, alias);
-  }
-
+[source,java]
+----
   private void addOrderBy(JPAQuery query, EntityPathBase<TableEntity> alias, TableEntity table, List<OrderByTo> sort) {
 
       if (sort != null && !sort.isEmpty()) {
           for (OrderByTo orderEntry : sort) {
               if ("number".equals(orderEntry.getName())) {
 
-                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                  if (OrderDirection.ASC.equals(orderEntry.getDirection())) {
                       query.orderBy(Alias.$(table.getNumber()).asc());
                   } else {
                       query.orderBy(Alias.$(table.getNumber()).desc());
@@ -1221,7 +1219,7 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 
               } else if ("waiterId".equals(orderEntry.getName())) {
 
-                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                  if (OrderDirection.ASC.equals(orderEntry.getDirection())) {
                       query.orderBy(Alias.$(table.getWaiterId()).asc());
                   } else {
                       query.orderBy(Alias.$(table.getWaiterId()).desc());
@@ -1229,7 +1227,7 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 
               } else if ("state".equals(orderEntry.getName())) {
 
-                  if (OrderBy.ASC.equals(orderEntry.getDirection())) {
+                  if (OrderDirection.ASC.equals(orderEntry.getDirection())) {
                       query.orderBy(Alias.$(table.getState()).asc());
                   } else {
                       query.orderBy(Alias.$(table.getState()).desc());
@@ -1242,4 +1240,4 @@ We are going to modify `TableDaoImpl.java` (note you have to choose OASP classes
 
 ----
 
-As you can see, we have added a private method to add sorting filter to our query depending of the sort params received.
+As you can see, we have added a private method to add sorting filter to our query depending on the sort params received.
