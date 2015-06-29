@@ -12,11 +12,11 @@ It is important to keep in mind the packaging convention Devon proposes. Devon u
 
 In our example application we find the different classes in this packages:
 
-* Entity and DAO: +io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api[.<detail>]+
+* Entity and DAO: +devonfw.tutorial.tablemanagement.dataaccess.api[.<detail>]+
 
-* Logic: +io.oasp.gastronomy.restaurant.tablemanagement.logic[.<detail>]+
+* Logic: +devonfw.tutorial.tablemanagement.logic[.<detail>]+
 
-* Services: +io.oasp.gastronomy.restaurant.tablemanagement.services[.<detail>]+
+* Services: +devonfw.tutorial.tablemanagement.services[.<detail>]+
 
 This convention is based on the OASP conventions, which you can consult in the https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[OASP Coding conventions documentation]
 
@@ -303,7 +303,7 @@ OASP advises to specify all queries in one mapping file called NamedQueries.xml.
 <entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
 
   <named-query name="get.free.tables">
-    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
+    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = devonfw.tutorial.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
   </named-query>
 
 </entity-mappings>
@@ -581,14 +581,14 @@ public interface Tablemanagement {
 
 package devonfw.tutorial.tablemanagement.logic.impl;
 
-import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
-import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
-import io.oasp.gastronomy.restaurant.general.logic.base.AbstractComponentFacade;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import devonfw.tutorial.general.common.api.constants.PermissionConstants;
+import devonfw.tutorial.general.common.api.exception.IllegalEntityStateException;
+import devonfw.tutorial.general.logic.base.AbstractComponentFacade;
+import devonfw.tutorial.tablemanagement.common.api.datatype.TableState;
+import devonfw.tutorial.tablemanagement.dataaccess.api.TableEntity;
+import devonfw.tutorial.tablemanagement.dataaccess.api.dao.TableDao;
+import devonfw.tutorial.tablemanagement.logic.api.Tablemanagement;
+import devonfw.tutorial.tablemanagement.logic.api.to.TableEto;
 
 import java.util.List;
 import java.util.Objects;
@@ -709,7 +709,7 @@ So, finally, we have to create a class to declare the actual roles we use as val
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
+package devonfw.tutorial.general.common.api.constants;
 
 /**
  * Contains constants for the keys of all

@@ -1,4 +1,4 @@
-= Creating a new application
+= Starting a new application
 
 == Running the archetype
 
@@ -53,13 +53,13 @@ If you use a proxy to connect to the Internet, the following will not work, as E
 
 1. Choose the oas4j-template-server archetype. Make sure to select the latest non-SNAPSHOT version (currently 1.3.0).
 
-image::images/tutorial_new_app_1_eclipse_archetype.png[]
+image::images/tutorial_new_app_1_eclipse_archetype.png[scaledwidth="80%",align="center"]
 
 1. Fill the Group Id, Artifact Id, Version and Package for your project.
 +
 If you want to add an EAR generation mechanism to your project, you should fill the property earProjectName with the value Artifact Id + "-ear". For example, "sampleapp-ear". If you only want to WAR generation, you can remove the property earProjectName.
 +
-image::images/tutorial_new_app_2_eclipse_archetype.png[]
+image::images/tutorial_new_app_2_eclipse_archetype.png[scaledwidth="80%",align="center"]
 
 1. Finish the Eclipse assistant and you are ready to start your project.
 
@@ -94,35 +94,33 @@ The Java files contained in each package:
 * general.common
 
 [options="header"]
-[cols="40,60"]
-|=============================================
+|=======================
 |*File*   |*Descripcion*
 |api.ApplicationEntity.java|Abstract interface for a MutableGenericEntity of this application.
 |api.BinaryObject.java|Interface for a BinaryObject.
 |api.NlsBundleApplicationRoot.java|NlsBundle for this application.
 |api.Usermanagement.java|Interface to get a user from its login.
 |api.UserProfile.java|Interface for the profile of a logged user.
-|api.constants.PermissionConstants.java|Constants for AccessControlPermission´s keys.
+|api.constants.PermissionConstants. java|Constants for AccessControlPermission´s keys.
 |api.datatype.OrderBy.java|Enum for sort order.
 |api.datatype.Role.java|Enum for roles.
-|api.exception.ApplicationBusinessException.java|Abstract business main exception.
-|api.exception.ApplicationException.java|Abstract main exception.
-|api.exception.ApplicationTechnicalException.java|Abstract technical main exception.
-|api.exception.IllegalEntityStateException.java|Manage entities illegal state exceptions.
-|api.exception.IllegalPropertyChangeException.java|Manage entities illegal property changes exceptions.
-|api.exception.NoActiveUserException.java| Manage exceptions when user require to be logged in.
+|api.exception. ApplicationBusinessException.java|Abstract business main exception.
+|api.exception. ApplicationException.java|Abstract main exception.
+|api.exception. ApplicationTechnicalException.java|Abstract technical main exception.
+|api.exception. IllegalEntityStateException.java|Manage entities illegal state exceptions.
+|api.exception. IllegalPropertyChangeException.java|Manage entities illegal property changes exceptions.
+|api.exception. NoActiveUserException.java| Manage exceptions when user require to be logged in.
 |api.security.UserData.java|Container class for the profile of a user.
 |api.to.AbstractCto.java|Abstract class for Composite Transfer Object.
 |api.to.AbstractEto.java|Abstract class for Entity Transfer Object.
 |api.to.AbstractTo.java|Abstract class for a plain Transfer Object.
 |api.to.SearchCriteriaTo.java|Abstract class for a Transfer Object with the criteria for a search query.
 |api.to.UserDetailsClientTo.java|.
-|base.AbstractBeanMapperSupport.java|Provides access to the BeanMapper.
-|impl.security.ApplicationAuthenticationProvider.java|Responsible for the security aspects of authentication.
-|impl.security.
-PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
+|base. AbstractBeanMapperSupport.java|Provides access to the BeanMapper.
+|impl.security. ApplicationAuthenticationProvider.java|Responsible for the security aspects of authentication.
+|impl.security. PrincipalAccessControlProviderImpl.java|Implementation of PrincipalAccessControlProvider.
 
-|=============================================
+|=======================
 
 * general.dataaccess
 
