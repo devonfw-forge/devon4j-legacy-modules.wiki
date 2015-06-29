@@ -1,5 +1,1 @@
 Welcome to the devon wiki!
-
-image::images/tutorial_environment_setup_3_proxy_maven.png[,scaledwidth=80%]
-
-
