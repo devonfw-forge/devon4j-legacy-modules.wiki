@@ -1,4 +1,4 @@
-Devon Tutorial
+devon tutorial
 ==============
 Angel Marin <amarinso@capgemini.com>
 v1.0.0
