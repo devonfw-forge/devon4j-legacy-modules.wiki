@@ -14,6 +14,18 @@ The following steps assume that you have already setup your Devon environment.
 +
 image::images/tutorial_running_sample_1_import_maven.png[,scaledwidth=80%]
 
+1. Select the directory "workspaces/examples/oasp4j/oasp4j-samples
++
+image::images/tutorial_running_sample_2_select_folder_oasp.png[,scaledwidth=80%]
+
+1. Press "Finish"
++
+image::images/tutorial_running_sample_3_import_maven_oasp.png[,scaledwidth=80%]
+
+1. Select "File - Import"
+
+1. Select "Maven - Existing Maven Projects"
+
 1. Select the directory "workspaces/examples/devon"
 +
 image::images/tutorial_running_sample_2_select_folder.png[,scaledwidth=80%]
