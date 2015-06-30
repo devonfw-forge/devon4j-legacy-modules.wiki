@@ -37,6 +37,6 @@ The module should be deployed as an independent artifact (in a jar file) and it'
 
 As important as quality code is, it is even more important to provide a good documentation to use the module for the next engagement to come. This documentation should contain:
 
- -- design document
- -- javadoc
- -- user guide
+-- design document
+-- javadoc
+-- user guide
