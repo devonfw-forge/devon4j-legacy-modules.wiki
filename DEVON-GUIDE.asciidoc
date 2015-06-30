@@ -6,17 +6,15 @@ v1.0.0
 
 :toc:
 
-Guide
------
 
-include::tutorial-devon-introduction[leveloffset=2]
+include::tutorial-devon-introduction[leveloffset=1]
 
 <<<
 
-include::tutorial-devon-documentation[leveloffset=2]
+include::tutorial-devon-documentation[leveloffset=1]
 
 <<<
 
-include::tutorial-devon-modules[leveloffset=2]
+include::tutorial-devon-modules[leveloffset=1]
 
 <<<
