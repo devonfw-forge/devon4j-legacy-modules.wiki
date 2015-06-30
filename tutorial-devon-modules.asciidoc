@@ -14,15 +14,15 @@ Things to take into account when developing a devonfw addon.
 
 If the module needs to be configured by means of property values they should reside on the Devon proposed structure (app.properties)
 
-- Module context files
+*Module context files*
 
 If the module is to be developed with spring support then it's context st file should be located on /main/resources/config/modules/[name_of_the_module]/beans-name.xml
 
-- Logging
+*Logging*
 
 Since slf4j is the recommendation for Devon applications , modules should adhere to this convention.
 
-- Naming
+*Naming*
 
 Packaging of the Devon modules should be located 
 
@@ -33,10 +33,15 @@ com.capgemini.devonfw.addon.[name]
 
 The module should be deployed as an independent artifact (in a jar file) and it's use will be resolved by maven on the applications pin.xml file
 
-- Documentation
+*Documentation*
 
 As important as quality code is, it is even more important to provide a good documentation to use the module for the next engagement to come. This documentation should contain:
 
 ** design document
 ** javadoc
 ** user guide
+
+The documentation for the project can be on PDF file or on wiki format.
+
+
+
