@@ -23,10 +23,6 @@ include::tutorial-newapp[leveloffset=1]
 
 <<<<
 
-include::tutorial-eclipse[leveloffset=1]
-
-<<<<
-
 include::tutorial-crud[leveloffset=1]
 
 <<<<
