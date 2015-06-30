@@ -39,10 +39,6 @@ include::tutorial-security[leveloffset=1]
 
 <<<<
 
-include::tutorial-monitoring[leveloffset=1]
-
-<<<<
-
 include::tutorial-packaging[leveloffset=1]
 
 <<<<
