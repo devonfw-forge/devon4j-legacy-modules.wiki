@@ -1,10 +1,10 @@
 = Plugin devon addons
 
-Devon framework aproaches aplication development in a modular manner. This way a module developed on one engagement can be generalized to be part of the framework to be used on future engagements.
+Devon framework approaches application development in a modular manner. This way a module developed on one engagement can be generalized to be part of the framework to be used on future engagements.
 
-Think for example on a BPM module for connection to a tool like jBPM. The module could be developed in collaboration between the engagement team and the Devon core team following some patterns to guarantee consistency with the platform.
+Think for example on a BPM module for connection to a tool like jBPM. The module could be developed in collaboration between the engagement team and the devonfw core team following some patterns to guarantee consistency with the platform.
 
-First the coding of the module must follow Devon recommendations and be based on standards whenever possible. For example try not to couple too much to the base Spring Framework.
+First the coding of the module must follow devon recommendations and be based on standards whenever possible. For example try not to couple too much to the base Spring Framework.
 
 Initialization of the modules and communication with the rest of the application should follow also some rules. For example by injecting an instance of the service façade wherever is it used on the application code.
 
