@@ -5,7 +5,7 @@ Welcome to Devon Framework. This is a product of the CSD industrialization effor
 
 Current version of the framework is oriented to develop web applications based on the Java EE programming model using the Spring framework project as the default implementation. The main idea is not to create a monolithic framework but to offer helpers to develop applications with proven patterns. Devon tries to be close to standards and not relying too much on custom implementations. That way the ideas can be re-used on other implementations like on a Java EE pure solution (that is, with no Spring involved).
 
-== []Open Source Otra cosa
+== [Open Source Otra cosa]
 
 Devon is composed of an Open Source part that can be freely used by other people and proprietary addons which are Capgemini IP and can be used only on Capgemini engagements.
 
