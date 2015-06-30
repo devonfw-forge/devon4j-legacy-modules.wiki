@@ -10,7 +10,7 @@ Initialization of the modules and communication with the rest of the application
 
 Things to take into account when developing a devonfw addon.
 
- - Configuration of the module
+*Configuration of the module*
 
 If the module needs to be configured by means of property values they should reside on the Devon proposed structure (app.properties)
 
