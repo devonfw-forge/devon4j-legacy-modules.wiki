@@ -9,6 +9,7 @@
 ** link:tutorial-availability[Abailability]
 ** link:tutorial-reliability[Reliability]
 ** link:tutorial-performance[Performance]
+** link:tutorial-security[Security]
 
 === Devon Tutorial
 * link:tutorial-introduction[Introduction]
