@@ -4,12 +4,7 @@
 * link:tutorial-devon-introduction[Introduction]
 * link:tutorial-devon-documentation[Provided documentation]
 * link:tutorial-devon-modules[Devon addons]
-* link:tutorial-nfr[Non functional requirements]
-** link:tutorial-scalability[Scalability]
-** link:tutorial-availability[Abailability]
-** link:tutorial-reliability[Reliability]
-** link:tutorial-performance[Performance]
-** link:tutorial-security[Security]
+
 
 === Devon Tutorial
 * link:tutorial-introduction[Introduction]
