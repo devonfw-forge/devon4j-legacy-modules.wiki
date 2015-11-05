@@ -197,7 +197,7 @@ import javax.persistence.Entity;
  * and may have a {@link devonfw.tutorial.staffmanagement.dataaccess.api.StaffMemberEntity waiter}
  * assigned.
  */
-@Entity(name = "Table")
+@Entity
 // Table is a reserved word in SQL/RDBMS and can not be used as table name
 @javax.persistence.Table(name = "RestaurantTable")
 public class TableEntity extends ApplicationPersistenceEntity implements Table {
@@ -332,7 +332,7 @@ OASP advises to specify all queries in one mapping file called NamedQueries.xml.
 <entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
 
   <named-query name="get.free.tables">
-    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = devonfw.tutorial.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
+    <query><!--[CDATA[SELECT t FROM TableEntity t WHERE t.state = devonfw.tutorial.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
   </named-query>
 
 </entity-mappings>
