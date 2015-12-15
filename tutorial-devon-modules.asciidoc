@@ -6,9 +6,9 @@ Think for example on a BPM module for connection to a tool like jBPM. The module
 
 First of all, the coding of the module must follow Devon recommendations and be based on standards whenever possible. For example try not to couple to the base Spring Framework.
 
-Initialization of the modules and communication with the rest of the application should follow also some rules. For example by injecting an instance of the service facade wherever is it used on the application code. The final spec for a devonfw addon is not yet finalized and will be provided on a following release with some example addons.
+Initialization of the modules and communication with the rest of the application should follow also some rules. For example by injecting an instance of the service facade wherever is it used on the application code. The final spec for a devonfw module is not yet finalized and will be provided on a following release with some example modules.
 
-Things to take into account when developing a devonfw addon.
+Things to take into account when developing a devonfw module.
 
 *Configuration of the module*
 
@@ -28,7 +28,7 @@ Packaging of the Devon modules should be located
 
 [source,java]
 ----
-com.capgemini.devonfw.addon.[name]
+com.capgemini.devonfw.modules.[name]
 ----
 
 The module should be deployed as an independent artifact (in a jar file) and it's use will be resolved by maven on the applications pin.xml file
