@@ -28,7 +28,7 @@ Packaging of the Devon modules should be located
 
 [source,java]
 ----
-com.capgemini.devonfw.modules.[name]
+com.capgemini.devonfw.module.[name]
 ----
 
 The module should be deployed as an independent artifact (in a jar file) and it's use will be resolved by maven on the applications pin.xml file
