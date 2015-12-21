@@ -23,14 +23,14 @@ This is the default location to create new applications.
 +
 [source,bash]
 ----
-mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
+mvn -DarchetypeVersion=1.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
 ----
 
 * Combined WAR and EAR packaging (arguments before archetype:generate identify the Devon archetype):
 +
 [source]
 ----
-mvn -DarchetypeVersion=1.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial -DearProjectName=enterprise-ear
+mvn -DarchetypeVersion=1.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial-server -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial -DearProjectName=enterprise-ear
 ----
 
 [start=4]
