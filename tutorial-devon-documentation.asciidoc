@@ -2,7 +2,8 @@
 
 Here we describe all the documents composing the Devon offering. You can get the versions for the 1.0.0 release on the troom site:
 
-https://coconet.capgemini.com/sf/frs/do/viewRelease/projects.apps2_devon/frs.devon_distribution.1_0_0
+https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.devon_distribution
+
 
 |===
 
