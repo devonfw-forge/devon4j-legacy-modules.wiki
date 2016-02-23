@@ -5,6 +5,7 @@ The application packaging is based on maven package, including the integration w
 == General description of the packaging process
 
 
+image::images/tutorial_devon_jspackaging_process.png[,scaledwidth=80%]
 
 == Requirements for the web client.
 
