@@ -1,6 +1,6 @@
 # Packaging the JavaScript application
 
-The application packaging is based on maven package, including the integration with the web clients. In this chapter only the process in which the Sencha web client is described in detail, but most is applicable to the packaging of the Angular client as well. 
+The application packaging is based on Maven package, including the integration with the web clients. In this chapter only the process involving the Sencha web client is described in detail, but most is applicable to the packaging of the Angular client as well. 
 
 == General description of the packaging process
 
@@ -8,16 +8,16 @@ The general overview of the packaging process is as follows:
 
 image::images/tutorial_devon_jspackaging_process.png[,scaledwidth=80%]
 
-. The Sencha application contains a +pom.xml+ file which executes the sencha build process through the command  
+. The Sencha application contains a +pom.xml+ file which executes the Sencha build process (the "production" build, creating a single, compressed Javascript file from all of the application and Ext JS files) through the command  
 
 [source]
 ---- 
 mvn install 
 ----
 
-and packages the resulting build artifacts. After installation in the local repository, it becomes available to the subsequent step.
+and packages the resulting build artifacts. After installation in the local Maven repository, it becomes available to the subsequent step.
 
-. The Java server application contains a +pom.xml+ file which refers to (is dependent on) the JavaScript artifact which has now been installed in the Maven repository. After executing 
+. The Java server application contains a +pom.xml+ file which refers to (is dependent on) the JavaScript package which has now been installed in the Maven repository. After executing 
 
 [source]
 ---- 
