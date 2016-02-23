@@ -48,4 +48,4 @@ After packaging a single WAR or EAR file, containing both server as well as Java
 
 For this to work, de +groupId+ and +artifactId+ of the web project must be set it is +pom.xml+ file and, subsequently, correctly used from within the +pom.xml+ of the server project. 
 
-For more details about the package structure and process see: 
+For more details about the package structure and process see: * link:tutorial-devon-jspackaging[Packaging the Javascript application]
