@@ -1,70 +1,85 @@
 # Packaging the JavaScript application
 
-The application packaging is based on maven package, including the integration with the web clients. In this chapter only the process in which the Sencha web client is described in detail, but most is applicable to the packaging of the Angular client as well. 
+The application packaging is based on Maven package, including the integration with the web clients. In this chapter only the process involving the Sencha web client is described in detail, but most is applicable to the packaging of the Angular client as well. 
 
 == General description of the packaging process
 
+The general overview of the packaging process is as follows: 
 
 image::images/tutorial_devon_jspackaging_process.png[,scaledwidth=80%]
 
-== Requirements for the web client.
-
-The directory which contains the 
-
-[source ]
----- 
-<groupId>com.capgemini.anothergroupdid</>
-<artifactId>app-or-other-name</artifactId>
-<version>1.0.0-SNAPSHOT</version>
-
-
-
-The application packaging is based on maven package, so you must execute the command 
+. The Sencha application contains a +pom.xml+ file which executes the Sencha build process (the "production" build, creating a single, compressed Javascript file from all of the application and Ext JS files) through the command  
 
 [source]
 ---- 
-mvn package
+mvn install 
 ----
 
-Based on which choose you done on archetype execution, the project will create war or ear packaging in the apropiate project. 
+and packages the resulting build artifacts. After installation in the local Maven repository, it becomes available to the subsequent step.
 
-== Packaging as WAR file
-
-The war packaging is the default packaging output and all oasp projects create this packaging. 
-
-The war packaging will be created in the oasp server project (called ${artifactId}-server, where ${artifactId} is your maven project artifactId)  and will include all web files, including client ones.
-
-This output allow you to deploy the application in all application servers and servlet containers, but if you use an application server, you would choose ear packaging to allow further configuration and exploits all enterprise advantages. 
-
-
-== Packaging as EAR file
-
-This packaging is the preferred one when you will deploy your application in an application server and you would like to use all power of enterprise applications (optimizing shared libraries packaging, using JCA, JTA transactions supported by server container, EJBs,...). 
-
-To find the ear package you will navigate to the ear project you created with the archetype throw the earProjectName property. 
-
-This project will generate an ear containing the war project and you could create specific application.xml file in order to use specific server features (like Weblogic multi version deployment) or will allow you to add more application modules (like another Web modules, EJBs,...). 
-
-
-
-== Packaging with JS client integrated (Sencha or Angular)
-
-It is possible to package the JavaScript client, made with either Sencha or Angular within the server package. From within the +java+ directory, which can be found in the root of the web project, the following command must be executed:
-
-[source]
----- 
-mvn install
-----
-
-All JavaScript files and resources linke images etc, are compressed and stored in the local Maven repository (the folder _.m2/repository_ within the Devon distribution directory). These files can be incorporated within the server package by executing the command:
+. The Java server application contains a +pom.xml+ file which refers to (is dependent on) the JavaScript package which has now been installed in the Maven repository. After executing 
 
 [source]
 ---- 
 mvn package -Pjsclient
 ----
 
-After packaging a single WAR or EAR file, containing both server as well as JavaScript application, can be found in the +target+ directory. 
+the JavaScript app is integrated within the WAR (or EAR) package.
 
-For this to work, de +groupId+ and +artifactId+ of the web project must be set it is +pom.xml+ file and, subsequently, correctly used from within the +pom.xml+ of the server project. 
+== Requirements for the web client.
 
-For more details about the package structure and process see: link:tutorial-devon-jspackaging[Packaging the Javascript application]
+The directory which contains the web application has a +java+ directory. The +pom.xml+ file therein, needs to have its +groupId+, +artifactId+ and +version+ properties set.
+
+[source ]
+---- 
+<groupId>com.capgemini.anothergroupdid</>
+<artifactId>app-or-other-name</artifactId>
+<version>1.0.0-SNAPSHOT</version>
+---- 
+
+== Requirements for the java server 
+
+The java server project has a +pom.xml+ file which needs to set a reference to the JavaScript package as follows
+
+[source]
+---- 
+<profiles>
+    <profile>
+      <id>jsclient</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <dependencies>
+        <dependency>
+          <groupId>com.capgemini.anothergroupdid</>
+          <artifactId>app-or-other-name</artifactId>
+          <version>1.0.0-SNAPSHOT</version>
+          <type>zip</type>
+          <classifier>web</classifier>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+.....
+---- 
+
+and further on in the pom file, it needs to refer to the package again within the +<overlay>+ tag.
+
+[source]
+---- 
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-war-plugin</artifactId>
+            <configuration>
+              <overlays>
+                <overlay>
+                  <groupId>com.capgemini.anothergroupdid</>
+                  <artifactId>app-or-other-name</artifactId>
+                  <type>zip</type>
+                  <classifier>web</classifier>
+                  <targetPath>jsclient</targetPath>
+                </overlay>
+              </overlays>
+            </configuration>
+          </plugin>
+---- 
+
