@@ -8,7 +8,7 @@ The general overview of the packaging process is as follows:
 
 image::images/tutorial_devon_jspackaging_process.png[,scaledwidth=80%]
 
-Firstly, the Sencha application contains a +pom.xml+ file which executes the Sencha build process (the "production" build, creating a single, compressed Javascript file from all of the application and Ext JS files) through the command  
+Firstly _(1)_, the Sencha application contains a +pom.xml+ file which executes the Sencha build process (the "production" build, creating a single, compressed Javascript file from all of the application and Ext JS files) through the command _(2)_  
 
 [source]
 ---- 
@@ -17,14 +17,14 @@ mvn install
 
 and which packages the resulting build artifacts. After installation in the local Maven repository, it becomes available to the subsequent step.
 
-The Java server application contains a +pom.xml+ file which refers to (is dependent on) the JavaScript package which has now been installed in the Maven repository. After executing 
+The Java server application contains a +pom.xml+ file _(3)_ which refers to (is dependent on) the +groupId+, +artifactId+ and +version+ properties of the JavaScript package, which has now been installed in the Maven repository. After executing the following command _(4)_ from within the projects _root_ directory (the parent of the server project)
 
 [source]
 ---- 
 mvn package -Pjsclient
 ----
 
-the JavaScript app is integrated within the WAR (or EAR) package.
+the JavaScript app is integrated within the resulting WAR (or EAR) package.
 
 == Requirements for the web client.
 
