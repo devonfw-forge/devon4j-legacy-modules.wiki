@@ -1,3 +1,3 @@
-# tutorial-configure-db
+# Tutorial Configure Database
 
 TODO Put content
