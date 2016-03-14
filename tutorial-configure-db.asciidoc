@@ -14,10 +14,12 @@ MySQL:
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
 
-H2:
+H2: 
+
+[source]
 <dependency>
-<groupId>com.h2database</groupId>
-<artifactId>h2</artifactId>
+ 	<groupId>com.h2database</groupId>
+ 	<artifactId>h2</artifactId>
 </dependency>
 
 ## Step 2: Set the database information
@@ -25,14 +27,17 @@ H2:
 If we are using MySQL or H2 we can just active the profile the framework has configure for us. In src/main/resources/application.properties we need to set the specific profile for our technology.
 
 MySQL:
-
+[source]
 spring.profiles.active=mysql
-H2:
-spring.profiles.active=h2mem
-Now we need to open the file with name applicarion-mysql.properties, or application-h2mem.properties if we are using H2, and set the information of the our database. We just need to set url, username and password.
-MySQL:
 
-# Datasource for accessing the database
+H2:
+[source]
+spring.profiles.active=h2mem
+
+Now we need to open the file with name applicarion-mysql.properties, or application-h2mem.properties if we are using H2, and set the information of the our database. We just need to set url, username and password.
+
+MySQL:
+[source]
 spring.jpa.database= mysql
 spring.datasource.url= url
 spring.datasource.username= username
@@ -41,7 +46,7 @@ spring.datasource.driver-class-name= com.mysql.jdbc.Driver
 spring.jpa.database-platform= org.hibernate.dialect.MySQL5Dialect
 
 H2:
-# Datasource for accessing the database
+[source]
 spring.jpa.database=h2
 spring.datasource.url= url
 spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
@@ -49,5 +54,7 @@ spring.datasource.username= username
 spring.datasource.password= username
 spring.datasource.driver-class-name=org.h2.Driver 
 
-[Note] 
+[NOTE]
+====
 If we are using other database technology, we need to create a new profile with the configuration or set the configuration in application.properties and don’t activate any profile.
+====
