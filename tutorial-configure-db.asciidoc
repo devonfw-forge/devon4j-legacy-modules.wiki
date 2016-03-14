@@ -34,7 +34,7 @@ H2:
 [source]
 spring.profiles.active=h2mem
 
-Now we need to open the file with name applicarion-mysql.properties, or application-h2mem.properties if we are using H2, and set the information of the our database. We just need to set url, username and password.
+Now we need to open the file applicarion-mysql.properties, or application-h2mem.properties if we are using H2, and set the information of the our database. We just need to set url, username and password.
 
 MySQL:
 [source]
