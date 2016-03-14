@@ -1,4 +1,4 @@
-= Devon Guide
+# Devon Guide
 
 - Introduction iCSD, Devon, OASP etc
 - Getting started: downloading & installing Devon dist
@@ -25,7 +25,7 @@
 - File Upload / download
 - Websockets
 
-= Client GUI 
+# Client GUI 
 
 - Define/explain Sechna Workspace & Sencha Cmd
 - Create a new Sencha App
@@ -41,15 +41,15 @@
 - CORS & protection against Cross Site Scription (XSS)
 - Explanation & modifying Sencha Theme
 
-= Deployment
+# Deployment
 
 - Project packaging (Spring Boot / War) (client / server)
 - Deployment on Tomcat (client / server)
 - Deployment on Wildfly (JBoss) (client / server)
 
-= Security; Defense in depth
+# Security; Defense in depth
 
 - Security: protection against XSS / untrusted input
 - Security: protection against SQL injection
 
-= TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
+# TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
