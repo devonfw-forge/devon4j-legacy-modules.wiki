@@ -1,4 +1,4 @@
-# Tutorial Configure Database
+# Tutorial Database configuration
 
 In this tutorial we are going to configure our application to connect with a database. Devon give us a very simple configuration, so we just need to add the dependency of the database libraries, create a profile, set the information of our database in the profile and activate it.
 
