@@ -2,7 +2,7 @@
 
 - Introduction iCSD, Devon, OASP etc
 - Getting started: downloading & installing Devon dist
-- Explanaition /understanding of Devon Dist structure
+- Explanation /understanding of Devon Dist structure
 - Create new OASP4J app
 - Explanation/understanding oasp4j app structure (practical; not abstract)
 - Location & structure of OASP4J Spring Boot config (Java & xml config)
@@ -25,7 +25,7 @@
 - File Upload / download
 - Websockets
 
-# Client GUI 
+# Client GUI Sencha
 
 - Define/explain Sechna Workspace & Sencha Cmd
 - Create a new Sencha App
@@ -41,6 +41,8 @@
 - CORS & protection against Cross Site Scription (XSS)
 - Explanation & modifying Sencha Theme
 
+# Client GUI Angular (TODO: define chapters)
+
 # Deployment
 
 - Project packaging (Spring Boot / War) (client / server)
@@ -53,3 +55,4 @@
 - Security: protection against SQL injection
 
 # TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
+
