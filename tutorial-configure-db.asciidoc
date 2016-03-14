@@ -1,10 +1,10 @@
 # Tutorial Configure Database
 
-In this tutorial we are going to configure our application to connect with a database. Devon give us a very simple configuration, we just need to add the dependency of the database libraries and set the information of our database in the configuration.
+In this tutorial we are going to configure our application to connect with a database. Devon give us a very simple configuration, we just need to add the dependency of the database libraries, create a profile and set the information of our database in the profile.
 
 ## Step 1: Add dependencies
 
-First of all we need to keep in mind the technology we are using in our application and what kind of database are we using. Devon has some profiles defined to work with MySQL and H2. So we need to introduce the dependency of the technology that we are using in pom.xml. 
+First of all we need to keep in mind the technology we are using in our application and what kind of database are we using and introduce the dependency of the technology that we are using in pom.xml. 
 
 MySQL:
 
@@ -14,27 +14,15 @@ MySQL:
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
 
-H2: 
+## Step 2: Create a Spring Profile
 
-[source]
-<dependency>
- 	<groupId>com.h2database</groupId>
- 	<artifactId>h2</artifactId>
-</dependency>
+Spring Profile provide a way to segregate parts of your application configuration and make it only available in certain environments. In our case, we're going to create a profile to your database configuration.
 
-## Step 2: Set the database information
+Create a file in src/resources/config named application-{PROFILE_NAME}.properties. The name of the profile isn't important, for this example we named it application-mysql.properties.
 
-If we are using MySQL or H2 we can just active the profile the framework has configure for us. In src/main/resources/application.properties we need to set the specific profile for our technology.
+## Step 3: Set the database configuration
 
-MySQL:
-[source]
-spring.profiles.active=mysql
-
-H2:
-[source]
-spring.profiles.active=h2mem
-
-Now we need to open the file applicarion-mysql.properties, or application-h2mem.properties if we are using H2, and set the information of the our database. We just need to set url, username and password.
+Now we need to put in the new profile the configuration of our database
 
 MySQL:
 [source]
@@ -45,16 +33,10 @@ spring.datasource.password= password
 spring.datasource.driver-class-name= com.mysql.jdbc.Driver
 spring.jpa.database-platform= org.hibernate.dialect.MySQL5Dialect
 
-H2:
-[source]
-spring.jpa.database=h2
-spring.datasource.url= url
-spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
-spring.datasource.username= username
-spring.datasource.password= username
-spring.datasource.driver-class-name=org.h2.Driver 
+## Step 4: Activate the new profile
 
-[NOTE]
-====
-If we are using other database technology, we need to create a new profile with the configuration or set the configuration in application.properties and don’t activate any profile.
-====
+To specify we want to make available the new prifile we need to active it. To activate we open the file src/main/resources/application.properties and add or modify, if we have someone activate, the active profile.
+ 
+MySQL:
+[source]
+spring.profiles.active=mysql 
