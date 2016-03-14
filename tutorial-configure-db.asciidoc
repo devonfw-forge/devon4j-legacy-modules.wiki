@@ -2,7 +2,7 @@
 
 In this tutorial we are going to configure our application to connect with a database. 
 
-## Step 1: Dependencies
+## Step 1: Add dependencies
 
 First of all we need to keep in mind the technology we are using in our application and what kind of database are we using. The framework has some profiles defined to work with MySQL and h2. So we need to introduce the dependency of the technology that we are using in pom.xml. 
 
