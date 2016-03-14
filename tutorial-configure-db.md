@@ -13,6 +13,7 @@ MySQL:
  	<groupId>mysql</groupId>
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
+
 H2:
 <dependency>
 <groupId>com.h2database</groupId>
@@ -50,4 +51,3 @@ spring.datasource.driver-class-name=org.h2.Driver
 
 [Note] 
 If we are using other database technology, we need to create a new profile with the configuration or set the configuration in application.properties and don’t activate any profile.
-
