@@ -7,6 +7,8 @@ In this tutorial we are going to configure our application to connect with a dat
 First of all we need to keep in mind the technology we are using in our application and what kind of database are we using. The framework has some profiles defined to work with MySQL and h2. So we need to introduce the dependency of the technology that we are using in pom.xml. 
 
 MySQL:
+
+[source]
 <dependency>
  	<groupId>mysql</groupId>
  	<artifactId>mysql-connector-java</artifactId>
@@ -46,5 +48,6 @@ spring.datasource.username= username
 spring.datasource.password= username
 spring.datasource.driver-class-name=org.h2.Driver 
 
-Note: If we are using other database technology, we need to create a new profile with the configuration or set the configuration in application.properties and don’t activate any profile.
+[Note] 
+If we are using other database technology, we need to create a new profile with the configuration or set the configuration in application.properties and don’t activate any profile.
 
