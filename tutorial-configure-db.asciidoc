@@ -4,7 +4,7 @@ In this tutorial we are going to configure our application to connect with a dat
 
 ## Step 1: Add dependencies
 
-First of all we need to keep in mind the technology we are using in our application and what kind of database are we using and introduce the dependency of the technology that we are using in pom.xml. 
+First of all we need to keep in mind the technology we are using in our application and what kind of database we are using and introduce the dependency of the technology that we are using in pom.xml. 
 
 MySQL:
 
