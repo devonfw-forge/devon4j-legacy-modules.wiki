@@ -74,6 +74,6 @@ In class AbstractPersistenceEntity.java , check for
 Here GenerationType is SEQUENCE. But mysql do not support it. So we need to change it to AUTO.
 
 [source]
-@GeneratedValue(strategy = GenerationType.AUTO).
+@GeneratedValue(strategy = GenerationType.AUTO)
 
 In class DatabaseMigrator.java , copy  flyway.setBaselineOnMigrate(true) before flyway.migrate().
