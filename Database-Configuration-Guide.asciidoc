@@ -22,16 +22,18 @@ Create a file in src/resources/config named application-{PROFILE_NAME}.propertie
 
 ## Step 3: Set the database configuration
 
-Now we need to put in the new profile the configuration of our database
+Add database configuration in application-{PROFILE_NAME}.properties file. For e.g
 
 MySQL:
 [source]
-spring.jpa.database= mysql
-spring.datasource.url= url
-spring.datasource.username= username
-spring.datasource.password= password
-spring.datasource.driver-class-name= com.mysql.jdbc.Driver
-spring.jpa.database-platform= org.hibernate.dialect.MySQL5Dialect
+# Datasource for accessing the database
+spring.jpa.database=mysql
+spring.datasource.url=jdbc:mysql://localhost:3306/restaurant?user=root&password=root&connectTimeout=10000&socketTimeout=10000&autoReconnect=true
+spring.jpa.database-platform=org.hibernate.dialect.MySQL5Dialect
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 ## Step 4: Activate the new profile
 
