@@ -62,7 +62,7 @@ Make sure script files are error  free.
 
 ## Step 7: Update java class
 
-Devon doesn't work well with all database technologies, because of this, we need to do some changes to solve it. For now we need to check this java classes.
+Devon doesn't work well with all database in some versions, because of this, we need to check this two java classes to check if your framework is the last version.
 
 1. AbstractPersistenceEntity.java 
 2. DatabaseMigrator.java
