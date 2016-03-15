@@ -1,4 +1,4 @@
-# Tutorial Database configuration
+# Database Configuration Guide
 
 In this tutorial we are going to configure our application to connect with a real database of our choice. Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration. Devon give us a very simple configuration, so we just need to add the dependency of the database libraries, create a profile, set the information of our database in the profile and activate it, update the script files , if any, as per DB syntax.
 
