@@ -36,7 +36,7 @@ flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 ## Step 4: Activate the new profile
 
-To specify we want to make available the new prifile we need to active it. To activate we open the file src/main/resources/application.properties and add or modify, if we have someone activate, the active profile.
+To activate new profile update src/main/resources/application.properties file. Set spring.profiles.active= profile-name. In our example profile-name is mysql. 
  
 MySQL:
 [source]
