@@ -26,7 +26,6 @@ Add database configuration in application-{PROFILE_NAME}.properties file. For e.
 
 MySQL:
 [source]
-# Datasource for accessing the database
 spring.jpa.database=mysql
 spring.datasource.url=jdbc:mysql://localhost:3306/restaurant?user=root&password=root&connectTimeout=10000&socketTimeout=10000&autoReconnect=true
 spring.jpa.database-platform=org.hibernate.dialect.MySQL5Dialect
