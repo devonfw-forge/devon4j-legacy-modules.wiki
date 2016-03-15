@@ -53,14 +53,14 @@ Configure datasource for corresponding database. For e.g to configure mysql data
     <property name="password" value="${database.user.password}"/>
   </bean>
 
-## Step 6:Update database script files
+## Step 6: Update database script files
 
 Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
 DDL Script file is generally present in location db/migration/database/1.0. For e.g db/migration/mysql/1.0
 Other script files are present at db/migration.
 Make sure script files are error  free.
 
-## Step 7:Update java class
+## Step 7: Update java class
 
 For now we need to check 2 java classes.
 1. AbstractPersistenceEntity.java 
