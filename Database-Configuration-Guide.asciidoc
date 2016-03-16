@@ -1,6 +1,6 @@
 # Database Configuration Guide
 
-In this tutorial we are going to configure our application to connect with a real database of our choice. Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration. Devon give us a very simple configuration, so we just need to add the dependency of the database libraries, create a profile, set the information of our database in the profile and activate it, update the script files , if any, as per DB syntax.
+In this tutorial we are going to configure our application to connect with a real database of our choice. Devon give us a very simple configuration, so we just need to add the dependency of the database libraries, create a profile, set the information of our database in the profile and activate it, update the script files , if any, as per DB syntax.
 
 ## Step 1: Add dependencies
 
@@ -55,29 +55,30 @@ Configure datasource for corresponding database. For e.g to configure mysql data
 
 ## Step 6: Update database script files
 
-Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
-DDL Script file is generally present in location db/migration/database/1.0. For e.g db/migration/mysql/1.0
-Other script files are present at db/migration.
+Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration.Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
+
+Generally, DDL Script file is present at location db/migration/database/1.0. For e.g db/migration/mysql/1.0
+And other script files are present at location db/migration.
 Make sure script files are error  free.
+We can set customized location for migration scripts. We need to add following property in application.properties.
+
+[source]
+flyway.locations=classpath:db/migration,classpath:db/migration/mysql
+
+Here we can mention classpath or filesystems path.
 
 ## Step 7: Update java class
 
-Devon doesn't work well with all database in some versions, because of this, we need to check the following two java classes to make sure if your framework is the last version.
+Devon doesn't work well with all database in some versions, because of this, we need to check the following java class to make sure if your framework is the last version.
 
 1. AbstractPersistenceEntity.java 
-2. DatabaseMigrator.java
 
 In class AbstractPersistenceEntity.java, check for 
 
 [source]
 @GeneratedValue(strategy = GenerationType.SEQUENCE)
 
-Here GenerationType is SEQUENCE. But mysql do not support it. So we need to change it to AUTO.
+Here GenerationType is SEQUENCE. But some database do not support it. So we need to change it to AUTO.
 
 [source]
 @GeneratedValue(strategy = GenerationType.AUTO)
-
-In class DatabaseMigrator.java, copy the next line before flyway.migrate().
-
-[source]
-flyway.setBaselineOnMigrate(true) 
