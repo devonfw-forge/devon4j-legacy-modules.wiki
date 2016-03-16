@@ -11,7 +11,7 @@
 * link:tutorial-environment[Environment setup]
 * link:tutorial-sample[Running the sample application]
 * link:tutorial-newapp[Starting a new application]
-* link:tutorial-configure-db[Database configuration]
+* link:Database-Configuration-Guide[Database configuration]
 * link:tutorial-crud[Creating a CRUD for an entity]
 * link:tutorial-devon-generator[Using the generator]
 * link:tutorial-components[Using business components]
