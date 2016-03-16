@@ -42,18 +42,7 @@ MySQL:
 [source]
 spring.profiles.active=mysql 
 
-## Step 5: Add Datasource
-
-Configure datasource for corresponding database. For e.g to configure mysql database we need to add datasource as below:
-
-[source]
-  <bean id="appDataSource" class="javax.sql.DataSource">
-    <property name="URL" value="${database.url}"/>
-    <property name="user" value="${database.user.login}"/>
-    <property name="password" value="${database.user.password}"/>
-  </bean>
-
-## Step 6: Update database script files
+## Step 5: Update database script files
 
 Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration.Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
 
@@ -67,7 +56,7 @@ flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 Here we can mention classpath or filesystems path.
 
-## Step 7: Update java class
+## Step 6: Update java class
 
 Devon doesn't work well with all database in some versions, because of this, we need to check the following java class to make sure if your framework is the last version.
 
