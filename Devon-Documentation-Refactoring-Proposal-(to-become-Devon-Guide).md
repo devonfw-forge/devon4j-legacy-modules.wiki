@@ -99,7 +99,7 @@
 # TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
 
 
-*(MAYBE to include)*
+# MAYBE to include
 
 - Internationalization [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
 
