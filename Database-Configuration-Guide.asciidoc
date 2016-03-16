@@ -60,7 +60,7 @@ Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an ope
 Generally, DDL Script file is present at location db/migration/database/1.0. For e.g db/migration/mysql/1.0
 And other script files are present at location db/migration.
 Make sure script files are error  free.
-We can set customized location for migration scripts. We need to add following property in application.properties.
+We can set customized location for migration scripts. We need to add flyway.locations property in application.properties. For example
 
 [source]
 flyway.locations=classpath:db/migration,classpath:db/migration/mysql
