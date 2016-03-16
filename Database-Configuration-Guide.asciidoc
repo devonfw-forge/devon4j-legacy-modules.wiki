@@ -6,7 +6,7 @@ toc::[]
 
 In this tutorial we are going to configure our application to connect with a real database of our choice. Devon give us a very simple configuration, so we just need to add the dependency of the database libraries, create a profile, set the information of our database in the profile and activate it, update the script files , if any, as per DB syntax.
 
-== Step 1: Add dependencies
+== 1. Add dependencies
 Add Dependency for database in pom.xml file. For e.g If we are configuring mysql databse in our application, then need to add below dependency in pom.xml file.
 
 MySQL:
@@ -17,13 +17,13 @@ MySQL:
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
 
-== Step 2: Create a Spring Profile
+== 2: Create a Spring Profile
 
 Spring Profile provides a way to segregate parts of your application configuration and make it only available in certain environments. In our case, we're going to create a profile to your database configuration.
 
 Create a file in src/resources/config named application-{PROFILE_NAME}.properties. The name of the profile isn't important, for this example we named it application-mysql.properties.
 
-== Step 3: Set the database configuration
+== 3: Set the database configuration
 
 Add database configuration in application-{PROFILE_NAME}.properties file. For e.g
 
@@ -37,7 +37,7 @@ spring.datasource.password=root
 spring.datasource.driver-class-name=com.mysql.jdbc.Driver
 flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
-== Step 4: Activate the new profile
+== 4: Activate the new profile
 
 To activate new profile update src/main/resources/application.properties file. Set spring.profiles.active= profile-name. In our example profile-name is mysql. 
  
@@ -45,7 +45,7 @@ MySQL:
 [source]
 spring.profiles.active=mysql 
 
-== Step 5: Update database script files
+== 5: Update database script files
 
 Devon have https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration.Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
 
@@ -59,7 +59,7 @@ flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 Here we can mention classpath or filesystems path.
 
-== Step 6: Update java class
+== 6: Update java class
 
 Devon doesn't work well with all database in some versions, because of this, we need to check the following java class to make sure if your framework is the last version.
 
