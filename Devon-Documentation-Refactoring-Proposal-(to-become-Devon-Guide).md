@@ -1,6 +1,8 @@
 # Devon Guide
 
-- Introduction iCSD, Devon, OASP etc [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-introduction)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/architecture#key-principles)]
+- Introduction iCSD, Devon, OASP etc 
+[Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-introduction)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/architecture#key-principles)]
+
 - Getting started: downloading & installing Devon dist [Devon = ] - [OASP =]
 - Explanation /understanding of Devon Dist structure [Devon = ] - [OASP = ]
 - Create new OASP4J app [Devon = ] - [OASP = ]
