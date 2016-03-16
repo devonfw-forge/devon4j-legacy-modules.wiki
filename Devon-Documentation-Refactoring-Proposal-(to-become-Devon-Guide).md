@@ -32,7 +32,7 @@
 
 - Creating Rest Service [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework), [2](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
 
-- Repeat 12-17 with Cobigen [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator)] - [OASP = ]
+- Repeat 12-17 with Cobigen [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)] - [OASP = ]
 
 - Security: Login & roles, auth& authorisation [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
 
@@ -61,7 +61,7 @@
 
 - Creating Tests and Mocks (Jasmin & Simlets) TDD [Devon = ] - [OASP = ]
 
-- Calling web services [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
+- Calling web services [Devon = ] - [OASP = ]
 
 - Models, Stores and Proxies [Devon = ] - [OASP = ]
 
@@ -99,7 +99,7 @@
 # TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
 
 
-# MAYBE to include
+*(MAYBE to include)*
 
 - Internationalization [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
 
