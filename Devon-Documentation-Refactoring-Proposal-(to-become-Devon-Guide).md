@@ -14,7 +14,7 @@
 
 - Configure database(s)  (1 and multiple) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
-- Creation & updating DB Schema [Devon = ] - [OASP = ]
+- Flyway & Creation & updating DB Schema [Devon = ] - [OASP = ]
 
 - How to write unit tests (remainder of tutorial is TDD) [Devon = ] - [OASP = ]
 
