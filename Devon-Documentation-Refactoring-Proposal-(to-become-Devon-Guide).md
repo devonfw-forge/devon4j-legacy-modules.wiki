@@ -20,11 +20,11 @@
 
 - Logging / Audit [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
 
-- JPA, Hibernate & creation of JPA Entity [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer)]
+- [JPA, Hibernate & creation of JPA Entity](https://github.com/devonfw/devon/wiki/devon-guide-dataaccess-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer)]
 
-- Crud operations & DAO BDD: DAOs [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-crud)] - [OASP = ]
+- [Crud operations & DAO BDD: DAOs](https://github.com/devonfw/devon/wiki/devon-guide-crud) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-crud)] - [OASP = ]
 
-- ETOs & CTOs [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
+- [ETOs & CTOs](https://github.com/devonfw/devon/wiki/devon-guide-transferobject) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
 
 - Manager Classes, Use cases, Business Logic [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
 
@@ -40,7 +40,7 @@
 
 - WS*, client and server [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework)]
 
-- Batch [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
+- [Batch](https://github.com/devonfw/devon/wiki/devon-guide-batch-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
 
 - JMS [Devon = ] - [OASP = ]
 
