@@ -34,7 +34,7 @@
 
 - Repeat 12-17 with Cobigen [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)] - [OASP = ]
 
-- Security: Login & roles, auth& authorisation [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
+- [Security: Login & roles, auth& authorisation](https://github.com/devonfw/devon/wiki/devon-guide-security) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
 
 - ReST, client [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer#rest)]
 
