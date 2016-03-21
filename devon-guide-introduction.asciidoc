@@ -1,0 +1,28 @@
+
+= Introduction
+
+Welcome to Devon Framework. This is a product of the CSD industrialization effort to bring an standardized platform for custom software development within Capgemini APPS2. This platform is aimed to engagements where client doesn't force the use of a determined technology so we can offer a better alternative coming from our experience as a group.
+
+Current version of the framework is oriented to develop web applications based on the Java EE programming model using the Spring framework project as the default implementation. The main idea is not to create a monolithic framework but to offer helpers to develop applications with proven patterns. Devon tries to be close to standards and not relying too much on custom implementations. That way the ideas can be re-used on other implementations like on a Java EE pure solution (that is, with no Spring involved).
+
+[sect2]
+Devon and Open Source
+---------------------
+
+Devon is composed of an Open Source part that can be freely used by other people and proprietary addons which are Capgemini IP and can be used only on Capgemini engagements.
+
+The Open Source part of Devon is called OASP (Open Application Standard Platform) which started as an initiative of the German BU (Apps evolve). This project offers both a server side solution (based on Spring) and an AngularJS solution for client side.
+
+Having an Open Source foundation is an advantage on clients that don't want to be tied to an internal framework of a company like Capgemini. Since all the code is provided, the client is free to evolve it freely.
+
+OASP itself is based on other stablished Open Source framework such as Spring, CXF or Hibernate. Adopting best practices and being enriched by the experience of our community of experts.
+
+== Devon modules
+
+Server side has become a commodity nowadays and having an Open Source base is great, but there advanced features for applications that have been developed within engagements that can not be delivered as Open Source. These parts consist on Capgemini added value and is what constitutes the real value for devonfw.
+
+One of such improvements is devon4sencha, the module for creating RIA applications based on Sencha libraries. The investment on custom components and attention to detail is offered only to Capgemini engagements.
+
+Another great example of improved productivity is the CobiGen code generator. It is a Java code generator for Eclipse that can simplify the coding of the applications. Armed with this tool, an engagement can start delivering value in no-time.
+
+Other modules are on the roadmap and will be added based on engagement needs. So for example if an engagement needs a BPM integration it could be developed as a Devon module and be re-used on other engagements. This same philosophy has been a great success on an Spanish BU framework but now on an APPS2 scope.
