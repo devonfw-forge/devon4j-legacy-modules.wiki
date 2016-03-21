@@ -32,7 +32,7 @@
 
 - Creating Rest Service [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework), [2](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
 
-- Repeat 12-17 with Cobigen [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)] - [OASP = ]
+- [Repeat 12-17 with Cobigen](https://github.com/devonfw/devon/wiki/devon-guide-cobigen) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)] - [OASP = ]
 
 - [Security: Login & roles, auth& authorisation](https://github.com/devonfw/devon/wiki/devon-guide-security) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
 
