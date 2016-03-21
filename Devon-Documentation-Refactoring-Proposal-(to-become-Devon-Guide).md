@@ -51,31 +51,31 @@
 
 # Client GUI Sencha
 
-- Define/explain Sechna Workspace & Sencha Cmd [Devon = ] - [OASP = ]
+- [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd) [Devon = ] - [OASP = ]
 
-- Create a new Sencha App [Devon = ] - [OASP = ]
+- [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp) [Devon = ] - [OASP = ]
 
-- Explain Sencha app structure [Devon = ] - [OASP = ]
+- [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) [Devon = ] - [OASP = ]
 
-- Defining an Ext component [Devon = ] - [OASP = ]
+- [Defining an Ext component](https://github.com/devonfw/devon/wiki/devon-guide-define-ext-component) [Devon = ] - [OASP = ]
 
-- Creating Tests and Mocks (Jasmin & Simlets) TDD [Devon = ] - [OASP = ]
+- [Creating Tests and Mocks (Jasmin & Simlets) TDD](https://github.com/devonfw/devon/wiki/devon-guide-creating-tests-mocks) [Devon = ] - [OASP = ]
 
-- Calling web services [Devon = ] - [OASP = ]
+- [Calling web services](https://github.com/devonfw/devon/wiki/devon-guide-calling-web-service) [Devon = ] - [OASP = ]
 
-- Models, Stores and Proxies [Devon = ] - [OASP = ]
+- [Models, Stores and Proxies](https://github.com/devonfw/devon/wiki/devon-guide-models-stores-proxies) [Devon = ] - [OASP = ]
 
-- Panels & Windows [Devon = ] - [OASP = ]
+- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-panels-windows) [Devon = ] - [OASP = ]
 
-- Layouts & positioning [Devon = ] - [OASP = ]
+- [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-layouts-positioning) [Devon = ] - [OASP = ]
 
-- Grids [Devon = ] - [OASP = ]
+- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-grids) [Devon = ] - [OASP = ]
 
-- Forms [Devon = ] - [OASP = ]
+- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-forms) [Devon = ] - [OASP = ]
 
-- CORS & protection against Cross Site Scription (XSS) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
+- [CORS & protection against Cross Site Scription (XSS)](https://github.com/devonfw/devon/wiki/devon-guide-cors) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
 
-- Explanation & modifying Sencha Theme [Devon = ] - [OASP = ]
+- [Explanation & modifying Sencha Theme](https://github.com/devonfw/devon/wiki/devon-guide-sencha-theme) [Devon = ] - [OASP = ]
 
 
 # Client GUI Angular (TODO: define chapters) 
@@ -84,16 +84,16 @@
 
 - [Project packaging (Spring Boot / War) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-project-packaging) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-packaging), [2](https://github.com/devonfw/devon/wiki/tutorial-devon-jspackaging)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-packaging)]
 
-- Deployment on Tomcat (client / server) [Devon = ] - [OASP = ]
+- [Deployment on Tomcat (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-tomcat) [Devon = ] - [OASP = ]
 
-- Deployment on Wildfly (JBoss) (client / server) [Devon = ] - [OASP = ]
+- [Deployment on Wildfly (JBoss) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-wildfly) [Devon = ] - [OASP = ]
 
 
 # Security; Defense in depth
 
-- Security: protection against XSS / untrusted input [Devon = ] - [OASP = ]
+- [Security: protection against XSS / untrusted input](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-xss-untrused) [Devon = ] - [OASP = ]
 
-- Security: protection against SQL injection [Devon = ] - [OASP = ]
+- [Security: protection against SQL injection](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-sql-injection) [Devon = ] - [OASP = ]
 
 
 # TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
@@ -101,10 +101,10 @@
 
 # MAYBE to include
 
-- Internationalization [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
+- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-i18n) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
 
-- Responsabilities/legal [Devon = [1](https://github.com/devonfw/devon/wiki/devon-responsibilities)] - [OASP = [1](http://oasp.github.io/terms-of-use.html)]
+- [Responsabilities/legal](https://github.com/devonfw/devon/wiki/devon-guide-responsabilities) [Devon = [1](https://github.com/devonfw/devon/wiki/devon-responsibilities)] - [OASP = [1](http://oasp.github.io/terms-of-use.html)]
 
-- BLOB [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
+- [BLOB](https://github.com/devonfw/devon/wiki/devon-guide-blob-support) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
 
-- Migration from older versions [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
+- [Migration from older versions](https://github.com/devonfw/devon/wiki/devon-guide-migration-from-oasp4j-1.5.0-to-2.0.0) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
