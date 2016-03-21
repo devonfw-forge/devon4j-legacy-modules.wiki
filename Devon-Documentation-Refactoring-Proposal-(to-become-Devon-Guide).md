@@ -12,9 +12,9 @@
 
 - Location & structure of OASP4J Spring Boot config (Java & xml config) [Devon = ] - [OASP = ]
 
-- [Configure database(s)  (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
+- [Configure database(s) (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
-- Flyway & Creation & updating DB Schema [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
+- [Flyway & Creation & updating DB Schema](https://github.com/devonfw/devon/wiki/devon-guide-flyway) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
 - How to write unit tests (remainder of tutorial is TDD) [Devon = ] - [OASP = ]
 
@@ -28,7 +28,7 @@
 
 - Manager Classes, Use cases, Business Logic [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
 
-- Dozer [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
+- [Dozer](https://github.com/devonfw/devon/wiki/devon-guide-dozer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
 
 - Creating Rest Service [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework), [2](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
 
