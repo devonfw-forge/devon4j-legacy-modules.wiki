@@ -51,31 +51,31 @@
 
 # Client GUI Sencha
 
-- Define/explain Sechna Workspace & Sencha Cmd [Devon = ] - [OASP = ]
+- [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd) [Devon = ] - [OASP = ]
 
-- Create a new Sencha App [Devon = ] - [OASP = ]
+- [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp) [Devon = ] - [OASP = ]
 
-- Explain Sencha app structure [Devon = ] - [OASP = ]
+- [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) [Devon = ] - [OASP = ]
 
-- Defining an Ext component [Devon = ] - [OASP = ]
+- [Defining an Ext component](https://github.com/devonfw/devon/wiki/devon-guide-define-ext-component) [Devon = ] - [OASP = ]
 
-- Creating Tests and Mocks (Jasmin & Simlets) TDD [Devon = ] - [OASP = ]
+- [Creating Tests and Mocks (Jasmin & Simlets) TDD](https://github.com/devonfw/devon/wiki/devon-guide-creating-tests-mocks) [Devon = ] - [OASP = ]
 
-- Calling web services [Devon = ] - [OASP = ]
+- [Calling web services](https://github.com/devonfw/devon/wiki/devon-guide-calling-web-service) [Devon = ] - [OASP = ]
 
-- Models, Stores and Proxies [Devon = ] - [OASP = ]
+- [Models, Stores and Proxies](https://github.com/devonfw/devon/wiki/devon-guide-models-stores-proxies) [Devon = ] - [OASP = ]
 
-- Panels & Windows [Devon = ] - [OASP = ]
+- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-panels-windows) [Devon = ] - [OASP = ]
 
-- Layouts & positioning [Devon = ] - [OASP = ]
+- [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-layouts-positioning) [Devon = ] - [OASP = ]
 
-- Grids [Devon = ] - [OASP = ]
+- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-grids) [Devon = ] - [OASP = ]
 
-- Forms [Devon = ] - [OASP = ]
+- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-forms) [Devon = ] - [OASP = ]
 
-- CORS & protection against Cross Site Scription (XSS) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
+- [CORS & protection against Cross Site Scription (XSS)](https://github.com/devonfw/devon/wiki/devon-guide-cors) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
 
-- Explanation & modifying Sencha Theme [Devon = ] - [OASP = ]
+- [Explanation & modifying Sencha Theme](https://github.com/devonfw/devon/wiki/devon-guide-sencha-theme) [Devon = ] - [OASP = ]
 
 
 # Client GUI Angular (TODO: define chapters) 
