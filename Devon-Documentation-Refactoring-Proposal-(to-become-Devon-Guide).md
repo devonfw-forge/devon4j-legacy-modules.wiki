@@ -10,7 +10,7 @@
 
 - [Explanation/understanding oasp4j app structure (practical; not abstract)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-app-structure) [Devon = ] - [OASP = ]
 
-- Location & structure of OASP4J Spring Boot config (Java & xml config) [Devon = ] - [OASP = ]
+- [Location & structure of OASP4J Spring Boot config (Java & xml config)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-spring-config) [Devon = ] - [OASP = ]
 
 - [Configure database(s) (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
