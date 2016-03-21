@@ -12,7 +12,7 @@
 
 - Location & structure of OASP4J Spring Boot config (Java & xml config) [Devon = ] - [OASP = ]
 
-- Configure database(s)  (1 and multiple) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
+- [Configure database(s)  (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
 - Flyway & Creation & updating DB Schema [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
