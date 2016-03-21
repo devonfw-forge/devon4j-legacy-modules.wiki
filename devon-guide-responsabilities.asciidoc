@@ -1,0 +1,105 @@
+= Responsibilities
+
+For the work on devon and OASP we list the topics and assign a person responsible for it (both documentation and code):
+
+.Topics and Responsibilities
+[options="header"]
+|=============================================
+|*Topic*|*Responsibility*|*Status*
+|http://oasp.io/terms-of-use.html[Legal]
+|https://github.com/maihacke[Simon Spielmann]
+|ready
+|https://github.com/oasp-ip/tools-cobigen[Incremental Code-Generator]
+|https://github.com/may-bee[Malte Brunnlieb]
+|ready
+|https://github.com/oasp-ip/tools-depman[Dependency-Analysis]
+|https://github.com/ahoerning[Andreas Hörning]
+|in progress
+|https://github.com/oasp-forge/oasp4j-enterprise-security/[Enterprise Security]
+|https://github.com/hohwille[Joerg Hohwiller]
+|in progress
+|Performance Monitoring
+|https://github.com/ohecker[Oliver Hecker]
+|in progress
+|https://github.com/oasp/oasp4js[OASP4JS] / https://angularjs.org/[AngularJS]
+|https://github.com/mmatczak[Marek Matczak]
+|ready
+|http://www.sencha.com/[Sencha/ExtJS]
+|https://github.com/amarinso[Angel L. M. Soler]
+|in progress
+|https://github.com/oasp/oasp4j[OASP4J/JEE]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/architecture[architecture]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/coding-conventions[coding-conventions]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-client-layer[client]
+|https://github.com/mmatczak[Marek Matczak], Andreas Baumann?
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-service-layer[services]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-logic-layer[business-logic]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer[data-access]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-batch-layer[batches]
+|https://github.com/hohwille[Joerg Hohwiller]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-logging[logging]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-configuration[configuration]
+|https://github.com/7Bit[Julian M.]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[dependency-injection]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-exceptions[exceptions]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-i18n[i18n]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-transferobject[transferobjects]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-validation[validation]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-security[security]
+|https://github.com/may-bee[Malte Brunnlieb]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-testing[testing]
+|https://github.com/Max-Goebel[Max Göbel]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-transactions[transactions]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-aop[AOP]
+|https://github.com/hohwille[Joerg Hohwiller]
+|ready
+|https://github.com/oasp/oasp4j/wiki/guide-monitoring[monitoring]
+|https://github.com/hohwille[Joerg Hohwiller]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-auditing[auditing]
+|https://github.com/hohwille[Joerg Hohwiller]
+|not started
+|https://github.com/oasp/oasp4j/wiki/guide-accessibility[accessibility]
+|https://github.com/hohwille[Joerg Hohwiller]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-queueing[queueing]
+|https://github.com/sobkowiak[Krzysztof Sobkowiak]
+|in progress
+|https://github.com/oasp/oasp4j/wiki/guide-scm[SCM] and POM files
+|https://github.com/hohwille[Joerg Hohwiller]
+|in progress
+|=============================================
