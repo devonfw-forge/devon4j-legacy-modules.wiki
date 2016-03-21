@@ -6,7 +6,7 @@
 
 - Explanation /understanding of Devon Dist structure [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-sample)]
 
-- Create new OASP4J app [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-newapp)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-newapp), [2](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
+- [Create new OASP4J app](https://github.com/devonfw/devon/wiki/devon-guide-newapp) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-newapp)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-newapp), [2](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
 
 - Explanation/understanding oasp4j app structure (practical; not abstract) [Devon = ] - [OASP = ]
 
@@ -18,7 +18,7 @@
 
 - How to write unit tests (remainder of tutorial is TDD) [Devon = ] - [OASP = ]
 
-- Logging / Audit [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
+- [Logging / Audit](https://github.com/devonfw/devon/wiki/devon-guide-logging-audit) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
 
 - [JPA, Hibernate & creation of JPA Entity](https://github.com/devonfw/devon/wiki/devon-guide-dataaccess-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer)]
 
