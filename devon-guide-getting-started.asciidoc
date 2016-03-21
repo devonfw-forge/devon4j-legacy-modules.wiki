@@ -18,13 +18,13 @@ In order to setup your environment, you need the following pre-requisites:
 
 1. Run the batch file "create-or-update-workspace.bat".
 +
-image::images/devon-guide/devon_guide_environment_setup_1_create_workspace.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_1_create_workspace.png[,scaledwidth=80%]
 +
 This will configure the included tools like Eclipse with the default settings of the Devon distribution.
 +
 The result should be as seen below
 +
-image::images/devon-guide/devon_guide_environment_setup_2_create_workspace.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_2_create_workspace.png[,scaledwidth=80%]
 
 1. If you use a proxy to connect to the Internet, you have to manually configure it in the following tools:
 
@@ -32,13 +32,13 @@ image::images/devon-guide/devon_guide_environment_setup_2_create_workspace.png[,
 +
 Open the file "conf/.m2/settings.xml" in an editor
 +
-image::images/devon-guide/devon_guide_environment_setup_3_proxy_maven.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_3_proxy_maven.png[,scaledwidth=80%]
 +
 Remove the comment tags around the <proxy> section at the beginning of the file.
 +
 Then update the settings to match your proxy configuration.
 +
-image::images/devon-guide/devon_guide_environment_setup_4_proxy_maven.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_4_proxy_maven.png[,scaledwidth=80%]
 +
 If your proxy does not require authentication, simply remove the <username> and <password> lines.
 
@@ -46,7 +46,7 @@ If your proxy does not require authentication, simply remove the <username> and 
 +
 Open the file software/Sencha/Cmd/default/sencha.cfg in an editor
 +
-image::images/devon-guide/devon_guide_environment_setup_5_proxy_sencha.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_5_proxy_sencha.png[,scaledwidth=80%]
 +
 Search for the property definition of "cmd.jvm.args" (around line 45).
 +
@@ -54,7 +54,7 @@ Comment the existing property definition and uncomment the line above it.
 +
 Then update the settings to match your proxy configuration.
 +
-image::images/devon-guide/devon_guide_environment_setup_6_proxy_sencha.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_6_proxy_sencha.png[,scaledwidth=80%]
 +
 If your proxy does not require authentication, simply remove the "-Dhttp.proxyUser", "-DhttpProxyPassword", "-Dhttps.proxyUser" and "-Dhttps.proxyPassword" parameters.
 
@@ -62,19 +62,83 @@ If your proxy does not require authentication, simply remove the "-Dhttp.proxyUs
 +
 Open eclipse by executing "eclipse-main.bat".
 +
-image::images/devon-guide/devon_guide_environment_setup_7_proxy_eclipse.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_7_proxy_eclipse.png[,scaledwidth=80%]
 +
 In the Eclipse preferences dialog, go to "General - Network Connection".
 +
-image::images/devon-guide/devon_guide_environment_setup_8_proxy_eclipse.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_8_proxy_eclipse.png[,scaledwidth=80%]
 +
 Switch from "Native" to "Manual"
 +
 Enter your proxy configuration
 +
-image::images/devon-guide/devon_guide_environment_setup_9_proxy_eclipse.png[,scaledwidth=80%]
+image::images/devon_guide_environment_setup_9_proxy_eclipse.png[,scaledwidth=80%]
 
 1. You now have a working Devon environment.
 +
 You can find example projects inside `workspaces\examples`. In the next section you will learn how to run the devon example application.
 
+= Running the sample restaurant application
+
+Devon comes with a sample application, which showcases the most common features of Devon and its proposed best practices.
+
+The sample application also serves as a final test to make sure that your environment is setup correctly.
+
+The following steps assume that you have already setup your Devon environment.
+
+1. Open Eclipse by executing "eclipse-main.bat"
+
+1. Select "File - Import"
+
+1. Select "Maven - Existing Maven Projects"
++
+image::images/tutorial_running_sample_1_import_maven.png[,scaledwidth=80%]
+
+1. Select the directory "workspaces/examples/oasp4j/oasp4j-samples
++
+image::images/tutorial_running_sample_2_select_folder_oasp.png[,scaledwidth=80%]
+
+1. Press "Finish"
++
+image::images/tutorial_running_sample_3_import_maven_oasp.png[,scaledwidth=80%]
+
+1. Select "File - Import"
+
+1. Select "Maven - Existing Maven Projects"
+
+1. Select the directory "workspaces/examples/devon"
++
+image::images/tutorial_running_sample_2_select_folder.png[,scaledwidth=80%]
+
+1. Press "Finish"
++
+image::images/tutorial_running_sample_3_import_maven.png[,scaledwidth=80%]
+
+1. Wait for Eclipse to finish importing the sample project. This process might take several minutes, depending on the speed of your internet connection.
+
+1. Open the "Server" view
++
+image::images/tutorial_running_sample_4_server_tab.png[,scaledwidth=80%]
+
+1. Right-click on "Tomcat" and select "Add and Remove"
+
+1. Click on "devonfw-sample-server" on the left and move it to the right by clicking on "Add >"
++
+image::images/tutorial_running_sample_5_add_remove.png[,scaledwidth=80%]
+
+1. Click "Finish"
+
+1. Right-click on "Tomcat" and select "Start"
+
+1. After some time the server state should switch to "Started, Synchronized"
+
+At this point the server-side of the sampel application is running, although the user interface (the client) is still missing.
+
+You can check if it is working by opening a browser and going to http://localhost:8081/devonfw-sample-server/services[]. Use "chief" as user and password. It should show you a listing of available services.
+
+image::images/tutorial_running_sample_6_services.png[,scaledwidth=80%]
+
+To run the sample client and have a working user interface, please refer to the corresponding tutorial for the client technology you are interested in:
+
+* For a client based on Sencha ExtJS 5 please refer to the file DEVON4SENCHA-TUTORIAL.pdf
+* For a client based on Angular and Ionic please refer to the https://github.com/oasp/oasp4js/wiki[OASP4JS wiki]
