@@ -91,7 +91,7 @@
 
 # Security; Defense in depth
 
-- [Security: protection against XSS / untrusted input](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-xss/untrused) [Devon = ] - [OASP = ]
+- [Security: protection against XSS / untrusted input](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-xss-untrused) [Devon = ] - [OASP = ]
 
 - [Security: protection against SQL injection](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-sql-injection) [Devon = ] - [OASP = ]
 
