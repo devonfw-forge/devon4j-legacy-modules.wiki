@@ -16,7 +16,7 @@
 
 - [Flyway & Creation & updating DB Schema](https://github.com/devonfw/devon/wiki/devon-guide-flyway) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
-- How to write unit tests (remainder of tutorial is TDD) [Devon = ] - [OASP = ]
+- [How to write unit tests (remainder of tutorial is TDD)](https://github.com/devonfw/devon/wiki/devon-guide-unit-test) [Devon = ] - [OASP = ]
 
 - [Logging / Audit](https://github.com/devonfw/devon/wiki/devon-guide-logging-audit) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
 
@@ -26,7 +26,7 @@
 
 - [ETOs & CTOs](https://github.com/devonfw/devon/wiki/devon-guide-transferobject) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
 
-- Manager Classes, Use cases, Business Logic [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
+- [Manager Classes, Use cases, Business Logic](https://github.com/devonfw/devon/wiki/devon-guide-logic-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
 
 - [Dozer](https://github.com/devonfw/devon/wiki/devon-guide-dozer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
 
@@ -36,17 +36,17 @@
 
 - [Security: Login & roles, auth& authorisation](https://github.com/devonfw/devon/wiki/devon-guide-security) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
 
-- ReST, client [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer#rest)]
+- [ReST, client](https://github.com/devonfw/devon/wiki/devon-guide-rest-client) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer#rest)]
 
-- WS*, client and server [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework)]
+- [WS*, client and server](https://github.com/devonfw/devon/wiki/devon-guide-ws-client-server) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework)]
 
 - [Batch](https://github.com/devonfw/devon/wiki/devon-guide-batch-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
 
-- JMS [Devon = ] - [OASP = ]
+- [JMS](https://github.com/devonfw/devon/wiki/devon-guide-jms) [Devon = ] - [OASP = ]
 
-- File Upload / download [Devon = ] - [OASP = ]
+- [File Upload / download](https://github.com/devonfw/devon/wiki/devon-guide-file-update-download) [Devon = ] - [OASP = ]
 
-- Websockets [Devon = ] - [OASP = ]
+- [Websockets](https://github.com/devonfw/devon/wiki/devon-guide-websockets) [Devon = ] - [OASP = ]
 
 
 # Client GUI Sencha
