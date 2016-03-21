@@ -101,10 +101,10 @@
 
 # MAYBE to include
 
-- Internationalization [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
+- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-i18n) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
 
-- Responsabilities/legal [Devon = [1](https://github.com/devonfw/devon/wiki/devon-responsibilities)] - [OASP = [1](http://oasp.github.io/terms-of-use.html)]
+- [Responsabilities/legal](https://github.com/devonfw/devon/wiki/devon-guide-responsabilities) [Devon = [1](https://github.com/devonfw/devon/wiki/devon-responsibilities)] - [OASP = [1](http://oasp.github.io/terms-of-use.html)]
 
-- BLOB [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
+- [BLOB](https://github.com/devonfw/devon/wiki/devon-guide-blob-support) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
 
-- Migration from older versions [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
+- [Migration from older versions](https://github.com/devonfw/devon/wiki/devon-guide-migration-from-oasp4j-1.5.0-to-2.0.0) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
