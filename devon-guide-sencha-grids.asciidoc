@@ -5,6 +5,25 @@ toc::[]
 
 Ext.grid.Panel is one of the centerpieces of Ext JS. It’s an incredibly versatile component that provides an easy way to display, sort, group, and edit data.
 
-image::images/devon_guide_sencha_grids_simple_grid.png
+== Basic Grid Panel
 
+image::images/devon_guide_sencha_grids_simple_grid.png[,scaledwidth=80%] 
+
+Let’s get started by creating a basic Ext.grid.Panel. Here’s all you need to know to get a simple grid up and running:
+
+=== Model and Store
+
+Ext.grid.Panel is simply a component that displays data contained in a Ext.data.Store. Ext.data.Store can be thought of as a collection of records, or Ext.data.Model instances.
+
+The benefit of this setup is separating our concerns. Ext.grid.Panel is only concerned with displaying the data, while Ext.data.Store takes care of fetching and saving the data using Ext.data.proxy.Proxy.
+
+First, we need to define a Ext.data.Model. A model is just a collection of fields that represents a type of data. Let’s define a model that represents a “User”:
+
+[source,java]
+----
+Ext.define('User', {
+    extend: 'Ext.data.Model',
+    fields: [ 'name', 'email', 'phone' ]
+});
+----
 
