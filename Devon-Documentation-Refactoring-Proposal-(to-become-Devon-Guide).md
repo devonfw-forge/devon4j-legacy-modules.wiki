@@ -95,29 +95,29 @@
 
 # Client GUI Angular (TODO: define chapters) 
 
-- [Introduction](https://github.com/devonfw/devon/wiki/devon-guide-angular-introduction) (TODO)
+- [Introduction](https://github.com/devonfw/devon/wiki/devon-guide-angular-introduction) 
 
-- [Enviroment Setup](https://github.com/devonfw/devon/wiki/devon-guide-angular-enviroment-setup) (TODO)
+- [Enviroment Setup](https://github.com/devonfw/devon/wiki/devon-guide-angular-enviroment-setup) 
 
-- Running sample aplication (TODO)
+- [Running sample aplication](https://github.com/devonfw/devon/wiki/devon-guide-angular-sample-application (TODO)
 
-- Create a new application (TODO)
+- [Create a new application](https://github.com/devonfw/devon/wiki/devon-guide-angular-newapp (TODO)
 
-- Create a new page (TODO)
+- [Create a new page](https://github.com/devonfw/devon/wiki/devon-guide-angular-newpage (TODO)
 
-- Create a new CRUD page (TODO)
+- [Create a new CRUD page](https://github.com/devonfw/devon/wiki/devon-guide-angular-crud (TODO)
 
-- Explain Angular structure (TODO)
+- [Explain Angular structure](https://github.com/devonfw/devon/wiki/devon-guide-angular-structure (TODO)
 
-- Testing (TODO)
+- [Testing](https://github.com/devonfw/devon/wiki/devon-guide-angular-testing (TODO)
  
-- Calling web services (TODO)
+- [Calling web services](https://github.com/devonfw/devon/wiki/devon-guide-angular-services (TODO)
 
-- Modules (TODO)
+- [Modules](https://github.com/devonfw/devon/wiki/devon-guide-angular-modules (TODO)
 
-- Security (TODO)
+- [Security](https://github.com/devonfw/devon/wiki/devon-guide-angular-security (TODO)
  
-- Internationalization (TODO)
+- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-angular-i18n (TODO)
 
 # Deployment
 
