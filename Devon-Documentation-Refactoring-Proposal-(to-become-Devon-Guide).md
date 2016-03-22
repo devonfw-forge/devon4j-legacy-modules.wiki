@@ -53,6 +53,8 @@
 
 # Client GUI Sencha
 
+- [Introduction devon4sencha](https://github.com/devonfw/devon/wiki/devon-guide-sencha-introduction)
+
 - [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd) [Devon = ] - [OASP = ]
 
 - [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp) [Devon = ] - [OASP = ]
