@@ -55,39 +55,39 @@
 
 - [Introduction devon4sencha](https://github.com/devonfw/devon/wiki/devon-guide-sencha-introduction)
 
-- [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd) [Devon = ] - [OASP = ]
+- [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd)
 
-- [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp) [Devon = ] - [OASP = ]
+- [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp)
 
 - [Create a new page](https://github.com/devonfw/devon/wiki/devon-guide-sencha-page)
 
 - [Create a new CRUD page](https://github.com/devonfw/devon/wiki/devon-guide-sencha-crud)
 
-- [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) [Devon = ] - [OASP = ]
+- [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) 
 
 - [Explain Sencha app main template structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-maintemplate)
 
-- [Defining an Ext component](https://github.com/devonfw/devon/wiki/devon-guide-sencha-define-ext-component) (TODO) [Devon = ] - [OASP = ]
+- [Defining an Ext component](https://github.com/devonfw/devon/wiki/devon-guide-sencha-define-ext-component) (TODO) 
 
-- [Creating Tests and Mocks (Jasmin & Simlets) TDD](https://github.com/devonfw/devon/wiki/devon-guide-sencha-creating-tests-mocks) (TODO) [Devon = ] - [OASP = ]
+- [Creating Tests and Mocks (Jasmin & Simlets) TDD](https://github.com/devonfw/devon/wiki/devon-guide-sencha-creating-tests-mocks) (TODO) 
 
-- [Calling web services](https://github.com/devonfw/devon/wiki/devon-guide-sencha-calling-web-service) [Devon = ] - [OASP = ]
+- [Calling web services](https://github.com/devonfw/devon/wiki/devon-guide-sencha-calling-web-service)
 
-- [Models, Stores and Proxies](https://github.com/devonfw/devon/wiki/devon-guide-sencha-models-stores-proxies) [Devon = ] - [OASP = ]
+- [Models, Stores and Proxies](https://github.com/devonfw/devon/wiki/devon-guide-sencha-models-stores-proxies) 
 
-- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-sencha-panels-windows) (TODO) [Devon = ] - [OASP = ]
+- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-sencha-panels-windows) (TODO) 
 
-- [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-sencha-layouts-positioning) (TODO) [Devon = ] - [OASP = ]
+- [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-sencha-layouts-positioning)
 
-- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-sencha-grids) [Devon = ] - [OASP = ]
+- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-sencha-grids)
 
-- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-sencha-forms) [Devon = ] - [OASP = ]
+- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-sencha-forms)
 
-- [CORS & protection against Cross Site Scription (XSS)](https://github.com/devonfw/devon/wiki/devon-guide-sencha-cors) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
+- [CORS & protection against Cross Site Scription (XSS)](https://github.com/devonfw/devon/wiki/devon-guide-sencha-cors) 
 
 - [Security](https://github.com/devonfw/devon/wiki/devon-guide-sencha-security)
 
-- [Explanation & modifying Sencha Theme](https://github.com/devonfw/devon/wiki/devon-guide-sencha-theme) (TODO) [Devon = ] - [OASP = ]
+- [Explanation & modifying Sencha Theme](https://github.com/devonfw/devon/wiki/devon-guide-sencha-theme) (TODO) 
 
 - [Error processing](https://github.com/devonfw/devon/wiki/devon-guide-sencha-error-processing)
 
