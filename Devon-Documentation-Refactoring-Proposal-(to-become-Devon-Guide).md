@@ -28,7 +28,7 @@
 
 - [ETOs & CTOs](https://github.com/devonfw/devon/wiki/devon-guide-transferobject) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
 
-- [Manager Classes, Use cases, Business Logic](https://github.com/devonfw/devon/wiki/devon-guide-logic-layer) (TODO) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
+- [Manager Classes, Use cases, Business Logic](https://github.com/devonfw/devon/wiki/devon-guide-logic-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
 
 - [Dozer](https://github.com/devonfw/devon/wiki/devon-guide-dozer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
 
