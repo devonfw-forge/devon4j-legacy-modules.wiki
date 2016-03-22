@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Devon estructure
 
 The Devon archetype generates a Maven Modules Project. It has 3 Maven modules and a pom.xml file:
