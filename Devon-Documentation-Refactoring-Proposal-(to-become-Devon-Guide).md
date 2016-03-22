@@ -10,15 +10,15 @@
 
 - [Create new OASP4J app](https://github.com/devonfw/devon/wiki/devon-guide-newapp) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-newapp)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-newapp), [2](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
 
-- [Explanation/understanding oasp4j app structure (practical; not abstract)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-app-structure) (TODO) [Devon = ] - [OASP = ]
+- [Explanation/understanding oasp4j app structure (practical; not abstract)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-app-structure) (TODO) 
 
-- [Location & structure of OASP4J Spring Boot config (Java & xml config)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-spring-config) (TODO) [Devon = ] - [OASP = ]
+- [Location & structure of OASP4J Spring Boot config (Java & xml config)](https://github.com/devonfw/devon/wiki/devon-guide-oasp-spring-config) (TODO) 
 
 - [Configure database(s) (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
 - [Flyway & Creation & updating DB Schema](https://github.com/devonfw/devon/wiki/devon-guide-flyway) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
-- [How to write unit tests (remainder of tutorial is TDD)](https://github.com/devonfw/devon/wiki/devon-guide-unit-test) (TODO) [Devon = ] - [OASP = ]
+- [How to write unit tests (remainder of tutorial is TDD)](https://github.com/devonfw/devon/wiki/devon-guide-unit-test) (TODO) 
 
 - [Logging / Audit](https://github.com/devonfw/devon/wiki/devon-guide-logging-audit) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
 
@@ -44,11 +44,11 @@
 
 - [Batch](https://github.com/devonfw/devon/wiki/devon-guide-batch-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
 
-- [JMS](https://github.com/devonfw/devon/wiki/devon-guide-jms) (TODO) [Devon = ] - [OASP = ]
+- [JMS](https://github.com/devonfw/devon/wiki/devon-guide-jms) (TODO) 
 
-- [File Upload / download](https://github.com/devonfw/devon/wiki/devon-guide-file-update-download) (TODO) [Devon = ] - [OASP = ]
+- [File Upload / download](https://github.com/devonfw/devon/wiki/devon-guide-file-update-download) (TODO) 
 
-- [Websockets](https://github.com/devonfw/devon/wiki/devon-guide-websockets) [Devon = ] - [OASP = ]
+- [Websockets](https://github.com/devonfw/devon/wiki/devon-guide-websockets) 
 
 
 # Client GUI Sencha
@@ -99,16 +99,16 @@
 
 - [Project packaging (Spring Boot / War) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-project-packaging) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-packaging), [2](https://github.com/devonfw/devon/wiki/tutorial-devon-jspackaging)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-packaging)]
 
-- [Deployment on Tomcat (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-tomcat) (TODO) [Devon = ] - [OASP = ]
+- [Deployment on Tomcat (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-tomcat) (TODO) 
 
-- [Deployment on Wildfly (JBoss) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-wildfly) (TODO) [Devon = ] - [OASP = ]
+- [Deployment on Wildfly (JBoss) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-deployment-wildfly) (TODO) 
 
 
 # Security; Defense in depth
 
-- [Security: protection against XSS / untrusted input](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-xss-untrused) (TODO) [Devon = ] - [OASP = ]
+- [Security: protection against XSS / untrusted input](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-xss-untrused) (TODO) 
 
-- [Security: protection against SQL injection](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-sql-injection) (TODO) [Devon = ] - [OASP = ]
+- [Security: protection against SQL injection](https://github.com/devonfw/devon/wiki/devon-guide-security-protection-ageinst-sql-injection) (TODO) 
 
 
 # TO INCLUDE Capabilities / Features Devon Template  (where to put ???)
