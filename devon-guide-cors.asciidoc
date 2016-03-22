@@ -80,5 +80,4 @@ Access-Control-Allow-Headers = Origin, X-Requested-With, Content-Type, Accept
 
 If we reload the page we should get the data as expected:
 
-image::images/devon_guide_CORS_example_ok.png[,scaledwidth=80%]
-image::images/devon_guide_cobigen_3_field_selection.png[,scaledwidth=80%]
+image::images/devon_guide_CORS_example_ok.png[,scaledwidth=80%] 
