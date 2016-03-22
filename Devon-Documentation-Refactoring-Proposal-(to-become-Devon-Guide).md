@@ -4,6 +4,8 @@
 
 - [Getting started: downloading & installing Devon dist](https://github.com/devonfw/devon/wiki/devon-guide-getting-started) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-documentation), [2](https://github.com/devonfw/devon/wiki/tutorial-environment), [3](https://github.com/devonfw/devon/wiki/tutorial-sample), [4](https://github.com/devonfw/devon/wiki/tutorial-components)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/oasp-ide-setup), [2](https://github.com/oasp/oasp4j/wiki/coding-tools),[3](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
 
+- [Running sample application](https://github.com/devonfw/devon/wiki/devon-guide-running-sample-application)
+
 - [Explanation /understanding of Devon Dist structure](https://github.com/devonfw/devon/wiki/devon-guide-devon-structure) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-sample)]
 
 - [Create new OASP4J app](https://github.com/devonfw/devon/wiki/devon-guide-newapp) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-newapp)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-newapp), [2](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
