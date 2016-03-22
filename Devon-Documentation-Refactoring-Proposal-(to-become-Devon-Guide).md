@@ -61,6 +61,8 @@
 
 - [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) [Devon = ] - [OASP = ]
 
+- [Explain Sencha app main template structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-maintemplate)
+
 - [Defining an Ext component](https://github.com/devonfw/devon/wiki/devon-guide-define-ext-component) [Devon = ] - [OASP = ]
 
 - [Creating Tests and Mocks (Jasmin & Simlets) TDD](https://github.com/devonfw/devon/wiki/devon-guide-creating-tests-mocks) [Devon = ] - [OASP = ]
