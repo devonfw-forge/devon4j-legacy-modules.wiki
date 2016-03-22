@@ -1,0 +1,12 @@
+= WebSocket
+
+=== WebSocket configuration
+A websocket endpoint is configured within the business package as a Spring configuration class. The annotation @EnableWebSocketMessageBroker makes Spring Boot registering this endpoint.
+ 
+[source, java]
+package io.oasp.gastronomy.restaurant.salesmanagement.websocket.config;
+...
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
+...
