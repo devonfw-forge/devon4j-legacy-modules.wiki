@@ -178,7 +178,24 @@ a.	Add below property in pom.xml as shown in screenshot
 	
 [[img-migration-guide]]
 .property1
-image::images/property2.png["property2", width="450", link="images/property2.png"]
+[source,xml]
+----
+<parent>
+    <groupId>io.oasp.java.dev</groupId>
+    <artifactId>oasp4j-samples</artifactId>
+    <version>dev-SNAPSHOT</version>
+  </parent>
+  <groupId>io.oasp.java.samples</groupId>
+  <artifactId>oasp4j-sample-server</artifactId>
+  <packaging>war</packaging>
+  <name>${project.artifactId}</name>
+  <description>Core of the server for the restaurant application - a simple example using the Open Application Standard Platform for Java (OASP4J).</description>
+
+  <properties>
+    <java.version>1.7</java.version>
+    <tomcat.version>7.0.57</tomcat.version>
+  </properties>
+----
 
 &#160; + 
 
