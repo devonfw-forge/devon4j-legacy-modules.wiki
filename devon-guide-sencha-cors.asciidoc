@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = CORS support
 
 When you are developing the Javascript client separately from the server application, you usually have to deal with cross domain issues. We have to do the request from an origin domain distinct from the target domain and the browser does not allow this. 
