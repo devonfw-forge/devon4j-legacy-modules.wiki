@@ -79,7 +79,7 @@
 
 - [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-sencha-layouts-positioning) (TODO) [Devon = ] - [OASP = ]
 
-- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-sencha-grids) (TODO) [Devon = ] - [OASP = ]
+- [Grids](https://github.com/devonfw/devon/wiki/devon-guide-sencha-grids) [Devon = ] - [OASP = ]
 
 - [Forms](https://github.com/devonfw/devon/wiki/devon-guide-sencha-forms) [Devon = ] - [OASP = ]
 
