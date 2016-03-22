@@ -172,7 +172,7 @@ Ext.create({
 
 Alternatively, you can specify that only the window’s header is to be constrained. By using constrainHeader: true the window’s header cannot be dragged outside of the owning container.
 
-[source,java]
+[source,java]
 ----
 Ext.create({
     xtype: 'window',
