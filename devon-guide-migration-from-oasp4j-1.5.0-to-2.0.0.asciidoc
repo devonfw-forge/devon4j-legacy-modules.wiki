@@ -1,4 +1,7 @@
-## **Migration Guide from oasp4j 1.5.0 to oasp4j 2.0.0**
+:toc: macro
+toc::[]
+
+= Migration Guide from oasp4j 1.5.0 to oasp4j 2.0.0
 
 Following are two approaches to migrate oasp4j 1.5.0 to oasp4j 2.0.0:
 
