@@ -75,7 +75,7 @@
 
 - [Models, Stores and Proxies](https://github.com/devonfw/devon/wiki/devon-guide-sencha-models-stores-proxies) 
 
-- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-sencha-panels-windows) (TODO) 
+- [Panels & Windows](https://github.com/devonfw/devon/wiki/devon-guide-sencha-panels-windows)
 
 - [Layouts & positioning](https://github.com/devonfw/devon/wiki/devon-guide-sencha-layouts-positioning)
 
