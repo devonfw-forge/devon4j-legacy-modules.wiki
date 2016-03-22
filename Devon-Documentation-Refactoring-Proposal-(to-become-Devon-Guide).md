@@ -95,7 +95,7 @@
 
 # Client GUI Angular (TODO: define chapters) 
 
-- Introduction (TODO)
+- [Introduction](https://github.com/devonfw/devon/wiki/devon-guide-angular-introduction) (TODO)
 
 - Enviroment Setup (TODO)
 
