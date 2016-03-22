@@ -5,4 +5,5 @@ toc::[]
 
 Ext.grid.Panel is one of the centerpieces of Ext JS. It’s an incredibly versatile component that provides an easy way to display, sort, group, and edit data.
 
-image::images/devon_guide_sencha_grids_simple_grid.png
+image::images/devon_guide_sencha_grids_simple_grid.png[,scaledwidth=80%] 
+
