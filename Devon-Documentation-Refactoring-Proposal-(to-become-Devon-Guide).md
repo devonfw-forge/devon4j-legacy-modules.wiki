@@ -81,7 +81,7 @@
 
 - [Grids](https://github.com/devonfw/devon/wiki/devon-guide-sencha-grids) (TODO) [Devon = ] - [OASP = ]
 
-- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-sencha-forms) (TODO) [Devon = ] - [OASP = ]
+- [Forms](https://github.com/devonfw/devon/wiki/devon-guide-sencha-forms) [Devon = ] - [OASP = ]
 
 - [CORS & protection against Cross Site Scription (XSS)](https://github.com/devonfw/devon/wiki/devon-guide-sencha-cors) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-security), [2](https://github.com/devonfw/devon/wiki/cors-support)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-cors-support), [2](https://github.com/oasp/oasp4j/wiki/tutorial-security)]
 
