@@ -1,1 +1,6 @@
-TODO
+:toc: macro
+toc::[]
+
+= Grids
+
+Ext.grid.Panel is one of the centerpieces of Ext JS. It’s an incredibly versatile component that provides an easy way to display, sort, group, and edit data.
