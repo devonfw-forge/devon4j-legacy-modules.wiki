@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-= Anatomy of a Sencha application
+= Structure of a Sencha application
 
 Sencha applications make use of the known MVC pattern and provides base objects for:
 
