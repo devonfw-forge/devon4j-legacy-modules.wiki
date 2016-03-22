@@ -87,6 +87,7 @@
 
 - [Explanation & modifying Sencha Theme](https://github.com/devonfw/devon/wiki/devon-guide-sencha-theme) [Devon = ] - [OASP = ]
 
+- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-sencha-i18n)
 
 # Client GUI Angular (TODO: define chapters) 
 
