@@ -175,9 +175,7 @@ a.	Add below property in pom.xml as shown in screenshot
       		<java.version>1.7</java.version>
      		 <tomcat.version>7.0.57</tomcat.version>
   	</properties>
-	
-[[img-migration-guide]]
-.property1
+	 
 [source,xml]
 ----
 <parent>
@@ -189,7 +187,7 @@ a.	Add below property in pom.xml as shown in screenshot
   <artifactId>oasp4j-sample-server</artifactId>
   <packaging>war</packaging>
   <name>${project.artifactId}</name>
-  <description>Core of the server for the restaurant application - a simple example using the Open Application Standard Platform for Java (OASP4J).</description>
+  <description>Core of the server for the restaurant application...</description>
 
   <properties>
     <java.version>1.7</java.version>
