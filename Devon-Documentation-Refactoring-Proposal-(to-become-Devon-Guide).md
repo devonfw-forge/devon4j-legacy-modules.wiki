@@ -59,6 +59,8 @@
 
 - [Create a new Sencha App](https://github.com/devonfw/devon/wiki/devon-guide-sencha-newapp) [Devon = ] - [OASP = ]
 
+- [Create a CRUD page](https://github.com/devonfw/devon/wiki/devon-guide-sencha-crud)
+
 - [Explain Sencha app structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-structure) [Devon = ] - [OASP = ]
 
 - [Explain Sencha app main template structure](https://github.com/devonfw/devon/wiki/devon-guide-sencha-app-maintemplate)
