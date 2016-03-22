@@ -95,6 +95,30 @@
 
 # Client GUI Angular (TODO: define chapters) 
 
+- Introduction (TODO)
+
+- Enviroment Setup (TODO)
+
+- Running sample aplication (TODO)
+
+- Create a new application (TODO)
+
+- Create a new page (TODO)
+
+- Create a new CRUD page (TODO)
+
+- Explain Angular structure (TODO)
+
+- Testing (TODO)
+ 
+- Calling web services (TODO)
+
+- Modules (TODO)
+
+- Security (TODO)
+ 
+- Internationalization (TODO)
+
 # Deployment
 
 - [Project packaging (Spring Boot / War) (client / server)](https://github.com/devonfw/devon/wiki/devon-guide-project-packaging) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-packaging), [2](https://github.com/devonfw/devon/wiki/tutorial-devon-jspackaging)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-packaging)]
