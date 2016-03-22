@@ -81,8 +81,7 @@ Ext.create('Ext.grid.Panel', {
         }
     ]
 });
-
-----
+----
 
 And that’s all there is to it.
 
