@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-== Sencha Cmd
+= Sencha Cmd
 
 http://www.sencha.com/products/sencha-cmd/#overview[Sencha Cmd] is a cross-platform command line tool that provides many automated tasks around the full life-cycle of your applications from generating a new project to deploying an application to production.
 
