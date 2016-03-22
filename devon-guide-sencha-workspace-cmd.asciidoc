@@ -1,1 +1,35 @@
-TODO
+:toc:
+toc::[]
+
+== Sencha Cmd
+
+http://www.sencha.com/products/sencha-cmd/#overview[Sencha Cmd] is a cross-platform command line tool that provides many automated tasks around the full life-cycle of your applications from generating a new project to deploying an application to production.
+
+It provides a collection of powerful features that work together and in conjunction with the Sencha Ext JS and Sencha Touch frameworks like code generation, javascript compiler, workspace management, mobile native packaging, build scripts, etc.
+
+The workspace management feature allows the import of the Devon4sencha package the applications needs, like `devon-extjs` package.
+
+During application development, we can use the `sencha app watch` feature for compile and test the application on a browser. This command must be launched from the application root folder and starts a web server with the client application ready to access from the browser.
+  
+= Workspaces
+
+With http://docs.sencha.com/cmd/5.x/workspaces.html[Sencha Cmd Workspaces] we can share code and https://github.com/devonfw/devon4sencha/wiki/guide-devon4sencha-packages[packages] between Sencha applications. This is useful because Sencha distribution files occupy quite a bit of disk space.
+
+The easiest way to create a Sencha CMD workspace for your application is simply copying the example workspace of devon4sencha (copy the complete directory at `workspaces\examples\devon4sencha` into `workspaces\main\<NAME OF YOUR PROJECT>` and delete the example application's directory called `ExtSample`.
+
+You can also create a workspace from scratch:
+
+* Create the workspace:
+[source]
+----
+sencha generate workspace /path/to/workspace
+----
+* Copy *ExtJS* distribution to `/path/to/workspace/ext`.
+* Copy *devon4sencha* package from the example workspace to `/path/to/workspace/packages/devon-extjs`.
+* Copy application template `StarterTemplate` from the example workspace to `/path/to/workspace/StarterTemplate`.
+* Now, we can create several applications that share the ExtJS distribution and *devon4sencha* package:
+[source]
+----
+sencha generate app -ext --starter StarterTemplate MyApp1 /path/to/workspace/MyApp1
+sencha generate app -ext --starter StarterTemplate MyApp2 /path/to/workspace/MyApp2
+----
