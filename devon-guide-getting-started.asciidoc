@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Preparing the environment
 
 In this section you will learn how to setup the Devon environment, so you have everything setup to start working on your first project based on Devon.
@@ -77,4 +80,3 @@ image::images/devon_guide_environment_setup_9_proxy_eclipse.png[,scaledwidth=80%
 1. You now have a working Devon environment.
 +
 You can find example projects inside `workspaces\examples`. In the next section you will learn how to run the devon example application.
-
