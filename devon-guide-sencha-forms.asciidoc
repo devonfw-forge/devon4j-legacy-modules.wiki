@@ -1,5 +1,5 @@
-toc:: macro
-:toc:
+:toc: macro
+toc::[]
 
 = Forms
 A Form Panel is nothing more than a basic Panel with form handling abilities added. Form Panels can be used throughout an Ext application wherever there is a need to collect data from the user.
