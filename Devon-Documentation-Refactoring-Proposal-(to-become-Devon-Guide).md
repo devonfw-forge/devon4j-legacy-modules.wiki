@@ -6,7 +6,7 @@
 
 - [Running sample application](https://github.com/devonfw/devon/wiki/devon-guide-running-sample-application)
 
-- [Explanation /understanding of Devon Dist structure](https://github.com/devonfw/devon/wiki/devon-guide-devon-structure) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-sample)]
+- [Explanation /understanding of Devon Dist structure](https://github.com/devonfw/devon/wiki/devon-guide-devon-structure)  [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-sample)]
 
 - [Create new OASP4J app](https://github.com/devonfw/devon/wiki/devon-guide-newapp) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-newapp)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/tutorial-newapp), [2](https://github.com/oasp/oasp4j/wiki/oasp-Deploy-&-Run-OASP-locally)]
 
@@ -16,33 +16,33 @@
 
 - [Configure database(s) (1 and multiple)](https://github.com/devonfw/devon/wiki/devon-guide-configure-database) [Devon = [1](https://github.com/devonfw/devon/wiki/Database-Configuration-Guide)] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
-- [Flyway & Creation & updating DB Schema](https://github.com/devonfw/devon/wiki/devon-guide-flyway) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
+- [Flyway & Creation & updating DB Schema](https://github.com/devonfw/devon/wiki/devon-guide-flyway) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-database-migration)]
 
 - [How to write unit tests (remainder of tutorial is TDD)](https://github.com/devonfw/devon/wiki/devon-guide-unit-test) (TODO) 
 
-- [Logging / Audit](https://github.com/devonfw/devon/wiki/devon-guide-logging-audit) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
+- [Logging / Audit](https://github.com/devonfw/devon/wiki/devon-guide-logging-audit) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-auditing), [2](https://github.com/oasp/oasp4j/wiki/guide-logging)]
 
-- [JPA, Hibernate & creation of JPA Entity](https://github.com/devonfw/devon/wiki/devon-guide-dataaccess-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer)]
+- [JPA, Hibernate & creation of JPA Entity](https://github.com/devonfw/devon/wiki/devon-guide-dataaccess-layer) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer)]
 
-- [Crud operations & DAO BDD: DAOs](https://github.com/devonfw/devon/wiki/devon-guide-crud) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-crud)] - [OASP = ]
+- [Crud operations & DAO BDD: DAOs](https://github.com/devonfw/devon/wiki/devon-guide-crud) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-crud)]
 
-- [ETOs & CTOs](https://github.com/devonfw/devon/wiki/devon-guide-transferobject) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
+- [ETOs & CTOs](https://github.com/devonfw/devon/wiki/devon-guide-transferobject) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-transferobject)]
 
-- [Manager Classes, Use cases, Business Logic](https://github.com/devonfw/devon/wiki/devon-guide-logic-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
+- [Manager Classes, Use cases, Business Logic](https://github.com/devonfw/devon/wiki/devon-guide-logic-layer) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-logic-layer)]
 
-- [Dozer](https://github.com/devonfw/devon/wiki/devon-guide-dozer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
+- [Dozer](https://github.com/devonfw/devon/wiki/devon-guide-dozer) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-beanmapping)]
 
-- [Creating Rest Service](https://github.com/devonfw/devon/wiki/devon-guide-creating-rest-service) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework), [2](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
+- [Creating Rest Service](https://github.com/devonfw/devon/wiki/devon-guide-creating-rest-service) [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework), [2](https://github.com/oasp/oasp4j/wiki/guide-service-layer)]
 
-- [Repeat 12-17 with Cobigen](https://github.com/devonfw/devon/wiki/devon-guide-cobigen) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)] - [OASP = ]
+- [Repeat 12-17 with Cobigen](https://github.com/devonfw/devon/wiki/devon-guide-cobigen) [Devon = [1](https://github.com/devonfw/devon/wiki/tutorial-devon-generator), [2](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)]
 
-- [Security: Login & roles, auth& authorisation](https://github.com/devonfw/devon/wiki/devon-guide-security) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
+- [Security: Login & roles, auth& authorisation](https://github.com/devonfw/devon/wiki/devon-guide-security) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-security)]
 
-- [ReST, client](https://github.com/devonfw/devon/wiki/devon-guide-rest-client) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer#rest)]
+- [ReST, client](https://github.com/devonfw/devon/wiki/devon-guide-rest-client) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-service-layer#rest)]
 
-- [WS*, client and server](https://github.com/devonfw/devon/wiki/devon-guide-ws-client-server) (TODO) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework)]
+- [WS*, client and server](https://github.com/devonfw/devon/wiki/devon-guide-ws-client-server) (TODO) [OASP = [1](https://github.com/oasp/oasp4j/wiki/decision-service-framework)]
 
-- [Batch](https://github.com/devonfw/devon/wiki/devon-guide-batch-layer) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
+- [Batch](https://github.com/devonfw/devon/wiki/devon-guide-batch-layer) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-batch-layer)]
 
 - [JMS](https://github.com/devonfw/devon/wiki/devon-guide-jms) (TODO) 
 
@@ -140,10 +140,10 @@
 
 # MAYBE to include
 
-- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-i18n) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
+- [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-i18n) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-i18n)]
 
 - [Responsabilities/legal](https://github.com/devonfw/devon/wiki/devon-guide-responsabilities) [Devon = [1](https://github.com/devonfw/devon/wiki/devon-responsibilities)] - [OASP = [1](http://oasp.github.io/terms-of-use.html)]
 
-- [BLOB](https://github.com/devonfw/devon/wiki/devon-guide-blob-support) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
+- [BLOB](https://github.com/devonfw/devon/wiki/devon-guide-blob-support) [OASP = [1](https://github.com/oasp/oasp4j/wiki/guide-BLOB-support)]
 
-- [Migration from older versions](https://github.com/devonfw/devon/wiki/devon-guide-migration-from-oasp4j-1.5.0-to-2.0.0) [Devon = ] - [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
+- [Migration from older versions](https://github.com/devonfw/devon/wiki/devon-guide-migration-from-oasp4j-1.5.0-to-2.0.0)  [OASP = [1](https://github.com/oasp/oasp4j/wiki/Migration-Guide-from-OASP4j-1.5.0-to-OASP4j-2.0.0)]
