@@ -1,8 +1,5 @@
 = REST
-REST is an inter-operable protocol that is more lightweight than SOAP.
-However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you.
-For a general introduction consult the http://en.wikipedia.org/wiki/Representational_State_Transfer[wikipedia].
-For CRUD operations in REST we distinguish between collection and element URIs:
+REST is an inter-operable protocol that is more lightweight than SOAP. However, it is no real standard and can cause confusion. Therefore we define best practices here to guide you. For a general introduction consult the http://en.wikipedia.org/wiki/Representational_State_Transfer[wikipedia]. For CRUD operations in REST we distinguish between collection and element URIs:
 
 * A collection URI is build from the rest service URI by appending the name of a collection. This is typically the name of an entity. Such URI identifies the entire collection of all elements of this type. Example: https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity
 * An element URI is build from a collection URI by appending an element ID. It identifies a single element (entity) within the collection. Example: https://mydomain.com/myapp/services/rest/mycomponent/v1/myentity/42
