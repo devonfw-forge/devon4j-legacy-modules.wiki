@@ -69,40 +69,40 @@ It is important to note that many of the template methods also have a correspond
 
 Below are the template methods that can be implemented by subclasses of Component:
 
-+ initComponent This method is invoked by the constructor. It is used to initialize data, set up configurations, and attach event handlers.
-+ beforeShow This method is invoked before the Component is shown.
-+ onShow Allows addition of behavior to the show operation. After calling the superclass’s onShow, the Component will be visible.
-+ afterShow This method is invoked after the Component is shown.
-+ onShowComplete This method is invoked after the afterShow method is complete
-+ onHide Allows addition of behavior to the hide operation. After calling the superclass’s onHide, the Component will be hidden.
-+ afterHide This method is invoked after the Component has been hidden
-+ onRender Allows addition of behavior to the rendering phase.
-+ afterRender Allows addition of behavior after rendering is complete. At this stage the Component’s Element will have been styled according to the configuration, will have had any configured CSS class names added, and will be in the configured visibility and the configured enable state.
-+ onEnable Allows addition of behavior to the enable operation. After calling the superclass’s onEnable, the Component will be enabled.
-+ onDisable Allows addition of behavior to the disable operation. After calling the superclass’s onDisable, the Component will be disabled.
-+ onAdded Allows addition of behavior when a Component is added to a Container. At this stage, the Component is in the parent Container’s collection of child items. After calling the superclass’s onAdded, the ownerCt reference will be present, and if configured with a ref, the refOwner will be set.
-+ onRemoved Allows addition of behavior when a Component is removed from its parent Container. At this stage, the Component has been removed from its parent Container’s collection of child items, but has not been destroyed (It will be destroyed if the parent Container’s autoDestroy is true, or if the remove call was passed a truthy second parameter). After calling the superclass’s onRemoved, the ownerCt and the refOwner will not be present.
-+ onResize Allows addition of behavior to the resize operation.
-+ onPosition Allows addition of behavior to the position operation.
-+ onDestroy Allows addition of behavior to the destroy operation. After calling the superclass’s onDestroy, the Component will be destroyed.
-+ beforeDestroy This method is invoked before the Component is destroyed.
-+ afterSetPosition This method is invoked after the Components position has been set.
-+ afterComponentLayout This method is invoked after the Component is laid out.
-+ beforeComponentLayout This method is invoked before the Component is laid out.
+- initComponent This method is invoked by the constructor. It is used to initialize data, set up configurations, and attach event handlers.
+- beforeShow This method is invoked before the Component is shown.
+- onShow Allows addition of behavior to the show operation. After calling the superclass’s onShow, the Component will be visible.
+- afterShow This method is invoked after the Component is shown.
+- onShowComplete This method is invoked after the afterShow method is complete
+- onHide Allows addition of behavior to the hide operation. After calling the superclass’s onHide, the Component will be hidden.
+- afterHide This method is invoked after the Component has been hidden
+- onRender Allows addition of behavior to the rendering phase.
+- afterRender Allows addition of behavior after rendering is complete. At this stage the Component’s Element will have been styled according to the configuration, will have had any configured CSS class names added, and will be in the configured visibility and the configured enable state.
+- onEnable Allows addition of behavior to the enable operation. After calling the superclass’s onEnable, the Component will be enabled.
+- onDisable Allows addition of behavior to the disable operation. After calling the superclass’s onDisable, the Component will be disabled.
+- onAdded Allows addition of behavior when a Component is added to a Container. At this stage, the Component is in the parent Container’s collection of child items. After calling the superclass’s onAdded, the ownerCt reference will be present, and if configured with a ref, the refOwner will be set.
+- onRemoved Allows addition of behavior when a Component is removed from its parent Container. At this stage, the Component has been removed from its parent Container’s collection of child items, but has not been destroyed (It will be destroyed if the parent Container’s autoDestroy is true, or if the remove call was passed a truthy second parameter). After calling the superclass’s onRemoved, the ownerCt and the refOwner will not be present.
+- onResize Allows addition of behavior to the resize operation.
+- onPosition Allows addition of behavior to the position operation.
+- onDestroy Allows addition of behavior to the destroy operation. After calling the superclass’s onDestroy, the Component will be destroyed.
+- beforeDestroy This method is invoked before the Component is destroyed.
+- afterSetPosition This method is invoked after the Components position has been set.
+- afterComponentLayout This method is invoked after the Component is laid out.
+- beforeComponentLayout This method is invoked before the Component is laid out.
 
 == Which Class To Extend
 Choosing the best class to extend is mainly a matter of efficiency, and which capabilities the base class must provide. There has been a tendency to always extend Ext.panel.Panel whenever any set of UI Components needs to be rendered and managed.
 
 The Panel class has many capabilities:
 
-+ Border
-+ Header
-+ Header tools
-+ Footer
-+ Footer buttons
-+ Top toolbar
-+ Bottom toolbar
-+ Containing and managing child Components
+- Border
+- Header
+- Header tools
+- Footer
+- Footer buttons
+- Top toolbar
+- Bottom toolbar
+- Containing and managing child Components
 
 If these are not needed, then using a Panel is a waste of resources.
 
@@ -175,11 +175,11 @@ If the required UI Component is to contain other Components, but does not need a
 
 Containers have the following additional template methods:
 
-+ onBeforeAdd This method is invoked before adding a new child Component. It is passed the new Component, and may be used to modify the Component, or prepare the Container in some way. Returning false aborts the add operation.
-+ onAdd This method is invoked after a new Component has been added. It is passed the Component which has been added. This method may be used to update any internal structure which may depend upon the state of the child items.
-+ onRemove This method is invoked after a new Component has been removed. It is passed the Component which has been removed. This method may be used to update any internal structure which may depend upon the state of the child items.
-+ beforeLayout This method is invoked before the Container has laid out (and rendered if necessary) its child Components.
-+ afterLayout This method is invoked after the Container has laid out (and rendered if necessary) its child Components.
+- onBeforeAdd This method is invoked before adding a new child Component. It is passed the new Component, and may be used -to modify the Component, or prepare the Container in some way. Returning false aborts the add operation.
+- onAdd This method is invoked after a new Component has been added. It is passed the Component which has been added. This method may be used to update any internal structure which may depend upon the state of the child items.
+- onRemove This method is invoked after a new Component has been removed. It is passed the Component which has been removed. This method may be used to update any internal structure which may depend upon the state of the child items.
+- beforeLayout This method is invoked before the Container has laid out (and rendered if necessary) its child Components.
+- afterLayout This method is invoked after the Container has laid out (and rendered if necessary) its child Components.
 
 == Panel
 
@@ -191,7 +191,7 @@ Classes which extend Ext.panel.Panel are usually highly application-specific and
 
 Panels have the following additional template methods:
 
-+ afterCollapse This method is invoked after the Panel is Collapsed.
-+ afterExpand This method is invoked after the Panel is expanded
-+ onDockedAdd This method is invoked after a docked item is added to the Panel
-+ onDockedRemove This method is invoked after a docked item is removed from the Panel
+- afterCollapse This method is invoked after the Panel is Collapsed.
+- afterExpand This method is invoked after the Panel is expanded
+- onDockedAdd This method is invoked after a docked item is added to the Panel
+- onDockedRemove This method is invoked after a docked item is removed from the Panel
