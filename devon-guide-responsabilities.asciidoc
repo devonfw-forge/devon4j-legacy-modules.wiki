@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Responsibilities
 
 For the work on devon and OASP we list the topics and assign a person responsible for it (both documentation and code):
