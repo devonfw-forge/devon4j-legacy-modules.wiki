@@ -33,3 +33,23 @@ sencha generate workspace /path/to/workspace
 sencha generate app -ext --starter StarterTemplate MyApp1 /path/to/workspace/MyApp1
 sencha generate app -ext --starter StarterTemplate MyApp2 /path/to/workspace/MyApp2
 ----
+
+== Sencha packages
+
+With http://docs.sencha.com/cmd/5.x/cmd_packages/cmd_packages.html[Sencha Cmd packages] we can share and distribute code between Sencha applications. For example, *devon4sencha* is distributed as a Sencha Cmd package that can be shared between applications.
+
+This code will be automatically added to the final application when building the application with Sencha Cmd.
+
+
+== Sencha reloading
+
+During application development, we can use the http://www.sencha.com/products/sencha-cmd/#overview[Sencha Cmd] *app watch* feature to compile and test the application in a browser. This command must be launched from the application root folder.
+
+
+[source]
+----
+$ sencha app watch
+
+----
+
+Any code changes to the application files will be detected by Sencha Cmd and it will update the application being served. It requires a manual refresh on the browser though to effectively see the changes.
