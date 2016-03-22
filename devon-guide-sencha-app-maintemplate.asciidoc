@@ -9,7 +9,7 @@ For each device there is an appropriate layout that is more suitable for big or 
 
 For desktop, the main layout of the application is as follows:
 
-image::images/maintemplate-image1.png[scaledwidth="60%",align="center"]
+image::images/devon_guide_maintemplate-image1.png[scaledwidth="60%",align="center"]
 
 Here we find:
 
