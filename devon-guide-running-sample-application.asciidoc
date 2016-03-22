@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Running the sample restaurant application
 
 Devon comes with a sample application, which showcases the most common features of Devon and its proposed best practices.
