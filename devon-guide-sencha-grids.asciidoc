@@ -7,3 +7,4 @@ Ext.grid.Panel is one of the centerpieces of Ext JS. It’s an incredibly versat
 
 image::images/devon_guide_sencha_grids_simple_grid.png[,scaledwidth=80%] 
 
+
