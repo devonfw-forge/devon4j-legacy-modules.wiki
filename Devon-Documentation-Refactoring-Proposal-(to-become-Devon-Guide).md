@@ -53,7 +53,7 @@
 
 # Client GUI Sencha
 
-- [Introduction devon4sencha](https://github.com/devonfw/devon/wiki/devon-guide-sencha-introduction)
+- [Introduction](https://github.com/devonfw/devon/wiki/devon-guide-sencha-introduction)
 
 - [Define/explain Sechna Workspace & Sencha Cmd](https://github.com/devonfw/devon/wiki/devon-guide-sencha-workspace-cmd)
 
