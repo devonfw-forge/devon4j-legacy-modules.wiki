@@ -182,7 +182,7 @@ In many cases, the imports are easily fixable by letting Eclipse auto-complete t
 
 Cobigen also works incrementally. Cobigen merges your changes and updates all classes based on the Entity class' fields. So you can use Cobigen to generate the structure and the different classes and then develop custom parts of your CRUD.
 
-== Creating user permissions with 
+== Creating user permissions
  
 Sometimes we need to include roles and permissions to our applications. CobiGen have a template to do this task. If you want to use this template follow the next steps:
 
