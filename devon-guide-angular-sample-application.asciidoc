@@ -1,0 +1,39 @@
+:toc: macro
+toc::[]
+
+== Running the sample restaurant application client
+
+=== Server
+
+In order to test the client, you need to run a server first. https://github.com/oasp/oasp4j/wiki/oasp-ide-setup[Here] is shown how to do that.
+
+=== Client
+
+Clone the oasp4js repository:
+
+-------
+git clone https://github.com/oasp/oasp4js.git
+-------
+
+Install the client part's dependencies:
+
+-------------
+cd oasp4js
+npm install
+-------------
+
+Hint about how to configure a different Tomcat's port to be used on the client side: If you did not want to change the Tomcat's port to 8081 as described here, then you have to change the default port which is configured in the client part of the application, in the +<oasp_dir>\oasp4js\config.json+ file. You have to set the correct port number in the following line of the aforementioned configuration file (replace '8888' with the port number which you configured for your Tomcat):
+
+-------------
+"proxy": "http://localhost:8888",
+-------------
+
+Start the application using Gulp:
+
+-------------
+gulp serve
+-------------
+
+The above Gulp's task opens the client part of the application in your default browser and watches for any changes in HTML/JavaScript/CSS files. Once you change one, the page is reloaded automatically!
+
+You can sign in using the following credentials: chief/chief, waiter/waiter or cook/cook.
