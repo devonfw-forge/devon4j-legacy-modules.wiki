@@ -186,7 +186,7 @@ Cobigen also works incrementally. Cobigen merges your changes and updates all cl
  
 Sometimes we need to include roles and permissions to our applications. CobiGen have a template to do this task. If you want to use this template follow the next steps:
 
-Step 1: Define the permissions and roles
+=== Step 1: Define the permissions and roles
 
 Open /oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml and define the permissions to the roles or group of roles like:
 
@@ -199,7 +199,7 @@ Open /oasp4j-sample-core/src/main/resources/config/app/security/access-control-s
     </permissions>
   </group>
 
-Step 2: Generate permissions
+=== Step 2: Generate permissions
 
 Right click on /oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml and select Cobigen > Generate... 
    
