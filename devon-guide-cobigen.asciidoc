@@ -221,6 +221,14 @@ Click in Advance Health Check
 image::images/devon_guide_cobigen_7_error.png[,scaledwidth=80%]
 
 Now upgrade the template to constants/security_permissions and press OK. You can use the security_permissions now.
+====
+ 
+This action opens a code generator wizard, like this:
+
+image::images/devon_guide_cobigen_8_permissions_template_selection.png[,scaledwidth=80%]
+
+In this case you have only an option. Select Permissions Constants and press Finish. You can see now the new Permissions in /oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java 
+
 
 [source,java]
 ----
@@ -230,16 +238,8 @@ public static final String SAVE_TABLE = "SaveTable";
 
 public static final String DELETE_TABLE = "DeleteTable";
 ----
-====
- 
-This action opens a code generator wizard, like this:
-
-image::images/devon_guide_cobigen_8_permissions_template_selection.png[,scaledwidth=80%]
-
-In this case you have only an option. Select Permissions Constants and press Finish. You can see now the new Permissions in /oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java 
 
 [NOTE]
 ====
 It is possible that you can't press Finish button in CobiGen. This happens because you are using an old version of CobiGen and the wizard can't merge the class PermissionConstants. To fix it you need to delete the class PermissionConstants.java and try again. 
 ====
-
