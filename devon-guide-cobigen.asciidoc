@@ -190,6 +190,8 @@ Sometimes we need to include roles and permissions to our applications. CobiGen 
 
 Open /oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml and define the permissions to the roles or group of roles like:
 
+[source,xml]
+----
 <group id="MasterData" type="group">
     <permissions>
     <!-- tableamanagement -->
@@ -198,6 +200,7 @@ Open /oasp4j-sample-core/src/main/resources/config/app/security/access-control-s
       <permission id="DeleteTable"/>
     </permissions>
   </group>
+----
 
 === Step 2: Generate permissions
 
@@ -218,6 +221,15 @@ Click in Advance Health Check
 image::images/devon_guide_cobigen_7_error.png[,scaledwidth=80%]
 
 Now upgrade the template to constants/security_permissions and press OK. You can use the security_permissions now.
+
+[source,java]
+----
+public static final String FIND_TABLE = "FindTable";
+
+public static final String SAVE_TABLE = "SaveTable";
+
+public static final String DELETE_TABLE = "DeleteTable";
+----
 ====
  
 This action opens a code generator wizard, like this:
