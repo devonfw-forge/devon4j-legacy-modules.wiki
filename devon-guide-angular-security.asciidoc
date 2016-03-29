@@ -12,7 +12,7 @@ toc::[]
 
 Let's go through an example. A user logs in to an application, goes to a dialog which allows him or her to search for orders. After finding some orders, he or she opens a modal dialog and edits one of the orders. After making a few changes to the order, the user decided to grab himself or herself a cup of coffee. In the meantime the session on the server expires... When the user comes back and pushes the _Save_ button, then the +OASP Security+ comes into play:
 
-image::imgages/devon-guide-angular-security-usage.png[width="70%"]
+image::images/devon-guide-angular-security-usage.png[width="70%"]
 
 The request for saving the order returns the HTTP 401 code indicating that the user is not authenticated. This error response is intercepted by the +OASP Security+ response interceptor which tries to handle the situation giving the user a chance to authenticate. A typical way to do it - without loosing the application context - is to show a pop-up dialog on which the user can enter his or her credentials. Let us assume, the user enters his or her credentials and pushes the _Log In_ button. The credentials are sent to the server and (assuming they are correct) the OK HTTP status code is returned. Now the +OASP Security+ response interceptor takes the original request including its payload (the order data the user entered) and retries to send it to the server. As the user is now authenticated, the server processes the request and responds with the OK HTTP status code. For the application code (here for the method called upon pushing the _Save_ button on the modal dialog) it looks as if the request for saving the order were successful (although a few things had happened as described earlier). So typically, the modal dialog is just closed.
 
@@ -21,7 +21,7 @@ The request for saving the order returns the HTTP 401 code indicating that the u
 
 After a user successfully logs in, his or her data which is to be kept in the client is requested from the server. Once the user data comes, +oasp-security+ lets your service (you can configure which one) know about the data. Complementary to this, when the user logs off, you'll be notified too, so that your application has a chance to invalidate the user data. This is shown on the picture below:
 
-image::imgages/devon-guide-angular-security-structure.png[width="70%"]
+image::images/devon-guide-angular-security-structure.png[width="70%"]
 
 The application is expected to provide the following services (marked in blue):
 
