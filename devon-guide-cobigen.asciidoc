@@ -184,7 +184,7 @@ Cobigen also works incrementally. Cobigen merges your changes and updates all cl
 
 == Creating user permissions
  
-Sometimes we need to include roles and permissions to our applications. CobiGen haS a template to do this task. If you want to use this template follow the next steps:
+Sometimes we need to include roles and permissions to our applications. CobiGen has a template to do this task. If you want to use this template follow the next steps:
 
 === Step 1: Define the permissions and roles
 
