@@ -115,7 +115,7 @@
 
 - [Modules](https://github.com/devonfw/devon/wiki/devon-guide-angular-modules) (TODO)
 
-- [Security](https://github.com/devonfw/devon/wiki/devon-guide-angular-security) (TODO)
+- [Security](https://github.com/devonfw/devon/wiki/devon-guide-angular-security)
  
 - [Internationalization](https://github.com/devonfw/devon/wiki/devon-guide-angular-i18n) (TODO)
 
