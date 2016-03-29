@@ -232,11 +232,11 @@ In this case you have only an option. Select Permissions Constants and press Fin
 
 [source,java]
 ----
-public static final String FIND_TABLE = "FindStaffMember";
+public static final String FIND_STAFFMEMBER = "FindStaffMember";
 
-public static final String SAVE_TABLE = "SaveStaffMember";
+public static final String SAVE_STAFFMEMBER = "SaveStaffMember";
 
-public static final String DELETE_TABLE = "DeleteStaffMember";
+public static final String DELETE_STAFFMEMBER = "DeleteStaffMember";
 ----
 
 [NOTE]
