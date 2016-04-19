@@ -13,4 +13,16 @@ For more information visit http://community.jaspersoft.com/project/jasperreports
 
 == Include Reporting in a Devon project
 
-The Reporting module provide you with a .. blablabla
+The Reporting module provide you with a report generation for your Devon applications. For implement the Reporting module in a Devon project you must follow these steps:
+
+=== Step 1: Adding the dependency
+
+Include the module dependency in your pom.xml
+[source,xml]
+----
+<dependency>
+  <groupId>com.capgemini.devonfw.modules</groupId>
+  <artifactId>devonfw-reporting</artifactId>
+  <version>1.1-SNAPSHOT</version>
+</dependency>
+----
