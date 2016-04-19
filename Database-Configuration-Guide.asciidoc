@@ -102,11 +102,10 @@ Once installed, the library must be added to the project pom.xml file. The depen
     <version>4.0</version>
   </dependency>
 
-Ultimately, the 
-
+Ultimately, the following configuration must be used in order to use the MSSQL server driver and database:
 
 [source]
-spring.jpa.database=mysql
+spring.jpa.database=sqlserver
 spring.datasource.url=jdbc:sqlserver://<servername>:<port>;databaseName=<databasename>
 spring.jpa.database-platform=org.hibernate.dialect.SQLServerDialect
 spring.datasource.username=root
