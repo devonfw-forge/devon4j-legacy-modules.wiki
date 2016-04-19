@@ -4,11 +4,12 @@ Active Directory (AD) is a directory service that Microsoft developed for Window
 
 For more information visit https://en.wikipedia.org/wiki/Active_Directory[wikipedia].
 
-== Include it in Devon project
+== Include Winauth in a Devon project
 
 If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
 
-=== Include winauth module in your pom.xml
+=== Include the dependency of the module in your pom.xml
+
 [source,xml]
 ----
 <dependency>
@@ -17,7 +18,9 @@ If you want to implement this kind of authentication in a Devon project you need
 <version>1.1-SNAPSHOT</version>
 </dependency>
 ----
+
 === Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
+
 @Inject
 private AuthenticationManagerAD authenticationManagerAD;
 
@@ -30,7 +33,8 @@ this.authenticationManagerBuilder.authenticationProvider(this.authenticationMana
 }
 ----
 
-=== Implement the class UserDetailsContextMapper to build the UserDetails with the dates of the user. 
+=== Implement the class UserDetailsContextMapper to build the UserDetails with the data of the user. 
+
 [source,java]
 ----
 @Named
@@ -53,10 +57,13 @@ public class UserDetailsContextMapperImpl extends AbstractBeanMapperSupport impl
 }
 ----
   
-This is a dummy implementation. You can build this User whatever you want. For example, you could use a query to Active Directory or a query to your own User database. 
+[NOTE]
+====
+This is a dummy implementation. You can build this User whatever you want. For e.g. you could use a query to Active Directory or a query to your own User database. 
 
 You can use the class GroupMapperAD of the module winauth to map the AD groups to your application.
-
+====
+ 
 === Now we need to configure the LDAP parameters in application.properties
 [source,xml]
 ----
