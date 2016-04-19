@@ -17,6 +17,8 @@ MySQL:
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
 
+*Note*: this driver should NOT be used in production environment because of license issues. See down for an alternative.
+
 == Create a Spring Profile
 
 Spring Profile provides a way to segregate parts of your application configuration and make it only available in certain environments. In our case, we're going to create a profile to your database configuration.
