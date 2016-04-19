@@ -17,7 +17,7 @@ MySQL:
  	<artifactId>mysql-connector-java</artifactId>
 </dependency>
 
-*Note*: this driver should NOT be used in production environment because of license issues. See down for an alternative.
+*Note*: this driver should NOT be used in a production environment because of license issues. See down for an alternative.
 
 == Create a Spring Profile
 
@@ -64,9 +64,9 @@ Here we can mention classpath or filesystems path.
 == Database configurations
 === MySQL
 
-The use of the MySQL is already being illustrated in the above examples. However, as mentioned, the GPL licensed, native, MySQL driver should *not* be used in a production environment. As an alternative, the free and liberally licensed "mariaDB" (a MySQL clone) should be used. 
+The use of the MySQL is already being illustrated in the above examples. However, as mentioned, the GPL licensed (native) MySQL driver should *not* be used in a production environment. As an alternative, the free and liberally licensed "mariaDB" (a MySQL clone) library should be used. 
 
-The dependency declaration is
+The dependency declaration consists of:
 
 [source]
 <dependency>
