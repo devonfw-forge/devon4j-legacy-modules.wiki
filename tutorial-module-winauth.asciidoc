@@ -1,0 +1,61 @@
+# The Winauth module - Authentication with Active Directory
+
+Kerberos is a computer network authentication protocol which works on the basis of 'tickets' to allow nodes communicating over a non-secure network to prove their identity to one another in a secure manner. Its designers aimed it primarily at a client–server model and it provides mutual authentication—both the user and the server verify each other's identity. Kerberos protocol messages are protected against eavesdropping and replay attacks.
+Kerberos builds on symmetric key cryptography and requires a trusted third party, and optionally may use public-key cryptography during certain phases of authentication. 
+
+== Include it in Devon project
+
+If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
+
+=== Include winauth module in your pom.xml
+
+<dependency>
+      <groupId>com.capgemini.devonfw.modules</groupId>
+      <artifactId>devonfw-winauth</artifactId>
+<version>1.1-SNAPSHOT</version>
+</dependency>
+
+=== Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
+@Inject
+private AuthenticationManagerAD authenticationManagerAD;
+
+=== Add the LDAP provider to the init() method. 
+@PostConstruct
+public void init() throws Exception {
+this.authenticationManagerBuilder.authenticationProvider(this.authenticationManagerAD.LdapAuthenticationProvider());
+}
+
+=== Implement the class UserDetailsContextMapper to build the UserDetails with the dates of the user. 
+@Named
+@Component
+public class UserDetailsContextMapperImpl extends AbstractBeanMapperSupport implements UserDetailsContextMapper {
+ 
+  @Override
+  public UserDetails mapUserFromContext(DirContextOperations ctx, String username,
+      Collection<? extends GrantedAuthority> authorities) {
+	
+    UserData userData = new UserData(username, "", authorities);
+	
+    return userData;
+  }
+
+  @Override
+  public void mapUserToContext(UserDetails user, DirContextAdapter ctx) {
+ 
+  }
+}
+  
+This is a dummy implementation. You can build this User whatever you want. For example, you could use a query to Active Directory or a query to your own User database. 
+
+You can use the class GroupMapperAD of the module winauth to map the AD groups to your application.
+
+=== Now we need to configure the LDAP parameters in application.properties
+
+#Server configuration
+devon.winauth.domain=ldap://mydomain.com/OU=Users,DC=MYDOMAIN,DC=COM
+
+devon.winauth.username=user
+devon.winauth.password=pass
+
+devon.winauth.userSearchFilter=(uid={0})
+devon.winauth.userSearchBase=
