@@ -58,19 +58,3 @@ We can set customized location for migration scripts. We need to add flyway.loca
 flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 Here we can mention classpath or filesystems path.
-
-== Update java class
-
-Devon doesn't work well with all database in some versions, because of this, we need to check the following java class to make sure if your framework is the last version.
-
-1. AbstractPersistenceEntity.java 
-
-In class AbstractPersistenceEntity.java, check for 
-
-[source]
-@GeneratedValue(strategy = GenerationType.SEQUENCE)
-
-Here GenerationType is SEQUENCE. But some database do not support it. So we need to change it to AUTO.
-
-[source]
-@GeneratedValue(strategy = GenerationType.AUTO)
