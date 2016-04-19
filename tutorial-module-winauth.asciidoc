@@ -68,4 +68,4 @@ devon.winauth.password=pass
 
 devon.winauth.userSearchFilter=(uid={0})
 devon.winauth.userSearchBase=
----
+----
