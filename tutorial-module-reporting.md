@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-# The Reporting module - Authentication with Active Directory
+# The Reporting module - Report generation with JasperReports
 
 "...Reporting is a fundamental part of the larger movement towards improved business intelligence and knowledge management. Often implementation involves extract, transform, and load (ETL) procedures in coordination with a data warehouse and then using one or more reporting tools..."
 
