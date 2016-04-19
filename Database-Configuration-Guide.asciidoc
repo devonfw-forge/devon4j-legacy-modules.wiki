@@ -58,3 +58,62 @@ We can set customized location for migration scripts. We need to add flyway.loca
 flyway.locations=classpath:db/migration,classpath:db/migration/mysql
 
 Here we can mention classpath or filesystems path.
+
+== Database configurations
+=== MySQL
+
+The use of the MySQL is already being illustrated in the above examples. However, as mentioned, the GPL licensed, native, MySQL driver should *not* be used in a production environment. As an alternative, the free and liberally licensed "mariaDB" (a MySQL clone) should be used. 
+
+The dependency declaration is
+
+[source]
+<dependency>
+    <groupId>org.mariadb.jdbc</groupId>
+    <artifactId>mariadb-java-client</artifactId>
+    <version>1.2.3</version>
+</dependency> 
+
+And the library can be used like MySQL but with a slight change to the configuration:
+
+[source]
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+
+=== PostgreSQL 
+
+TODO pom dependency
+
+TODO app.properties config
+
+=== Microsoft MSSQL Server
+
+The Microsoft JDBC drivers are *not* available on Maven Central; http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774[ they need to be downloaded from the Microsoft site.]
+ 
+Once downloaded they should be installed in the local Maven repository (.m2 folder on the local machine). That can be done with the command:
+
+[source]
+mvn install:install-file -DgroupId=com.microsoft.sqlserver -DartifactId=sqljdbc4 -Dversion=<version> -Dpackaging=jar -DgeneratePom=true -Dfile=<driver JAR file>
+
+Once installed, the library must be added to the project pom.xml file. The dependency declaration is
+
+[source]
+ <dependency>
+    <groupId>com.microsoft.sqlserver</groupId>
+    <artifactId>sqljdbc4</artifactId>
+    <version>4.0</version>
+  </dependency>
+
+Ultimately, the 
+
+
+[source]
+spring.jpa.database=mysql
+spring.datasource.url=jdbc:sqlserver://<servername>:<port>;databaseName=<databasename>
+spring.jpa.database-platform=org.hibernate.dialect.SQLServerDialect
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+
+(replace "root" with your actual username / password)
+
+For further information see: https://wiki.jasig.org/pages/viewpage.action?pageId=57578731[MS SQL Server and MS JDBC Driver ]
