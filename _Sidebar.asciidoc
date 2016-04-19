@@ -5,6 +5,7 @@
 * link:tutorial-devon-documentation[Provided documentation]
 * link:tutorial-devon-modules[Devon modules]
 * link:tutorial-module-winauth[Winauth module]
+* link:tutorial-module-reporting[Reporting module]
 * link:tutorial-devon-jspackaging[Packaging the JavaScript application]
 
 === Devon Tutorial
