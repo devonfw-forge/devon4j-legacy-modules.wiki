@@ -38,18 +38,25 @@ devon.reporting.txtConfig.PageWidthInChars=80
 devon.reporting.txtConfig.PageHeightInChars=47
 ----
 
-=== Step 3: Basic implementation
-Following example shows a basic implementation of the creation of a report. 
+== Basic implementation
+Following example shows a basic implementation for the creation of a report. 
 [source,java]
 ----
-  public void createReportingTxt() throws IOException {
+  public void createPdfReport() throws IOException {
 
-    File file = File.createTempFile("checkReporting_", ".txt", new File("C:/Temp"));
+    File file = File.createTempFile("checkReporting_", ".pdf", new File("C:/Temp"));
     String templatePath = "C:\\Temp\\reportingtest.jrxml";
     HashMap<String, Object> params = new HashMap<>();
     params.put("ReportTitle", "Report from app");
-    params.put("ReportDescription", "This report has been generated using the Devon Reporting module");
+    params.put("ReportDescription", "Report generated using the Devon Reporting module");
 
-    this.report.generateReport(getMockData(), templatePath, params, file, ReportFormat.Text);
+    this.reportManager.generateReport(getMockData(), templatePath, params, file, ReportFormat.Pdf);
+
 ----
-As can be seen the 
+As can be seen the report generation needs
+- a report manager (basically is a instance of the ReportingJasperImpl class). 
+- the data for the report (that must be provided as a collection of HashMap).
+- a template in *.jrxml* format (for more information about the Jasper Report templates and how to generate them please visit the http://community.jaspersoft.com/project/jasperreports-library[JasperReports site]
+- a HashMap to define the optional parameters that the template may need to define.
+- a file to *write* the report results.
+- a format for the report (you can choose between pdf, xls, xlsx, doc, docx, txt, html, Pptx and several more).
