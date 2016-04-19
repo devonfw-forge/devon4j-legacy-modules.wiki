@@ -8,7 +8,9 @@ For more information visit https://en.wikipedia.org/wiki/Active_Directory[wikipe
 
 If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
 
-=== Include the dependency of the module in your pom.xml
+=== Step 1: Add the dependency
+
+Include the dependency of the module in your pom.xml
 
 [source,xml]
 ----
@@ -19,12 +21,17 @@ If you want to implement this kind of authentication in a Devon project you need
 </dependency>
 ----
 
-=== Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
+=== Step 2: Configure the security 
+
+Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
 
 @Inject
 private AuthenticationManagerAD authenticationManagerAD;
 
-=== Add the LDAP provider to the init() method. 
+=== Step 3: Define the provider
+
+Add the LDAP provider to the AuthenticationManagerBuilder in the init() method. 
+
 [source,java]
 ----
 @PostConstruct
@@ -33,7 +40,9 @@ this.authenticationManagerBuilder.authenticationProvider(this.authenticationMana
 }
 ----
 
-=== Implement the class UserDetailsContextMapper to build the UserDetails with the data of the user. 
+=== Step 4: Implement the UserDetailsContextMapper
+
+Implement the class UserDetailsContextMapper to build the UserDetails with the data of the user. 
 
 [source,java]
 ----
@@ -56,7 +65,7 @@ public class UserDetailsContextMapperImpl extends AbstractBeanMapperSupport impl
   }
 }
 ----
-  
+
 [NOTE]
 ====
 This is a dummy implementation. You can build this User whatever you want. For e.g. you could use a query to Active Directory or a query to your own User database. 
@@ -64,7 +73,10 @@ This is a dummy implementation. You can build this User whatever you want. For e
 You can use the class GroupMapperAD of the module winauth to map the AD groups to your application.
 ====
  
-=== Now we need to configure the LDAP parameters in application.properties
+=== Step 5: Configure the winauth module
+
+Now we need to configure the LDAP parameters in application.properties
+
 [source,xml]
 ----
 #Server configuration
