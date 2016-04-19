@@ -26,3 +26,30 @@ Include the module dependency in your pom.xml
   <version>1.1-SNAPSHOT</version>
 </dependency>
 ----
+
+=== Step 2: Properties configuration
+In order to use the Reporting module for creating txt reports is necessary to define some parameters in the application.properties file related to the size of the elements
+[source,xml]
+----
+# Reporting module params
+devon.reporting.txtConfig.CharWidth=7
+devon.reporting.txtConfig.CharHeight=13.9
+devon.reporting.txtConfig.PageWidthInChars=80
+devon.reporting.txtConfig.PageHeightInChars=47
+----
+
+=== Step 3: Basic implementation
+Following example shows a basic implementation of the creation of a report. 
+[source,java]
+----
+  public void createReportingTxt() throws IOException {
+
+    File file = File.createTempFile("checkReporting_", ".txt", new File("C:/Temp"));
+    String templatePath = "C:\\Temp\\reportingtest.jrxml";
+    HashMap<String, Object> params = new HashMap<>();
+    params.put("ReportTitle", "Report from app");
+    params.put("ReportDescription", "This report has been generated using the Devon Reporting module");
+
+    this.report.generateReport(getMockData(), templatePath, params, file, ReportFormat.Text);
+----
+As can be seen the 
