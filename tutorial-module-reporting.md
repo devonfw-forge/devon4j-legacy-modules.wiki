@@ -12,7 +12,8 @@ JasperReports is an open source Java reporting tool that can write to a variety 
 It can be used in Java-enabled applications, including Java EE or web applications, to generate dynamic content. It reads its instructions from an XML or .jasper file.
 ..."
 
-For more information visit http://community.jaspersoft.com/project/jasperreports-library[JasperReports].
+For more information visit http://community.jaspersoft.com/project/jasperreports-library
+
 
 == Include Reporting in a Devon project
 
