@@ -82,9 +82,23 @@ spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
 
 === PostgreSQL 
 
-TODO pom dependency
+The dependency declaration consists of:
 
-TODO app.properties config
+ <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+     <version>9.4-1206-jdbc41</version>
+  </dependency>
+
+[source]
+
+spring.jpa.database=postgresql
+spring.datasource.url=jdbc:postgresql://localhost:5432/<db name>
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.datasource.username=postgres
+spring.datasource.password=<password set at time of installation>
+spring.datasource.driver-class-name=org.postgresql.Driver
+flyway.locations=classpath:db/migration,classpath:db/migration/postgres
 
 === Microsoft MSSQL Server
 
