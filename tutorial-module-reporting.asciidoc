@@ -28,7 +28,7 @@ Include the module dependency in your pom.xml
 ----
 
 === Step 2: Properties configuration
-In order to use the Reporting module for creating txt reports is necessary to define some parameters in the application.properties file related to the size of the elements
+In order to use the Reporting module for creating txt reports is necessary to define some parameters related to the size of the elements in the application.properties file of the project.
 [source,xml]
 ----
 # Reporting module params
@@ -57,7 +57,7 @@ As can be seen the report generation needs:
 
 * a report manager (basically is a instance of the ReportingJasperImpl class). 
 * the data for the report (that must be provided as a collection of HashMap).
-* the location of a template in *.jrxml* format (for more information about the Jasper Report templates and how to generate them please visit the http://community.jaspersoft.com/project/jasperreports-library[JasperReports site]).
+* the location of a template in _.jrxml_ format (for more information about the Jasper Report templates and how to generate them please visit the http://community.jaspersoft.com/project/jasperreports-library[JasperReports site]).
 * a HashMap to define the optional parameters that the template may need.
-* a file to *write* the report results.
+* a file to _write_ the report results.
 * a format for the report (you can choose between pdf, xls, xlsx, doc, docx, txt, html, Pptx and several more).
