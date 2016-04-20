@@ -44,10 +44,10 @@ Following example shows a basic implementation for the creation of a report.
 ----
   public void createPdfReport() throws IOException {
 
-    File file = File.createTempFile("checkReporting_", ".pdf", new File("C:/Temp"));
-    String templatePath = "C:\\Temp\\reportingtest.jrxml";
+    File file = File.createTempFile("foo_", ".pdf", new File("path\for\the\file"));
+    String templatePath = "path\to\the\template\reportTemplate.jrxml";
     HashMap<String, Object> params = new HashMap<>();
-    params.put("ReportTitle", "Report from app");
+    params.put("ReportTitle", "Foo");
     params.put("ReportDescription", "Report generated using the Devon Reporting module");
 
     this.reportManager.generateReport(getMockData(), templatePath, params, file, ReportFormat.Pdf);
