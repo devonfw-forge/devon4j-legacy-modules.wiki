@@ -90,6 +90,8 @@ The dependency declaration consists of:
      <version>9.4-1206-jdbc41</version>
   </dependency>
 
+
+Ultimately, the following configuration must be used in order to use the postgresql driver and database:
 [source]
 
 spring.jpa.database=postgresql
