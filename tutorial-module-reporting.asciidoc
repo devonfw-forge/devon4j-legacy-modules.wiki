@@ -55,9 +55,9 @@ Following example shows a basic implementation for the creation of a report.
 ----
 As can be seen the report generation needs:
 
-* A report manager (basically is a instance of the ReportingJasperImpl class). 
+* a report manager (basically is a instance of the ReportingJasperImpl class). 
 * the data for the report (that must be provided as a collection of HashMap).
-* a template in *.jrxml* format (for more information about the Jasper Report templates and how to generate them please visit the http://community.jaspersoft.com/project/jasperreports-library[JasperReports site]).
-* a HashMap to define the optional parameters that the template may need to define.
+* the location of a template in *.jrxml* format (for more information about the Jasper Report templates and how to generate them please visit the http://community.jaspersoft.com/project/jasperreports-library[JasperReports site]).
+* a HashMap to define the optional parameters that the template may need.
 * a file to *write* the report results.
 * a format for the report (you can choose between pdf, xls, xlsx, doc, docx, txt, html, Pptx and several more).
