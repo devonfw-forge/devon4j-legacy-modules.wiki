@@ -49,31 +49,128 @@ Implement the class UserDetailsContextMapper to build the UserDetails with the d
 
 [source,java]
 ----
+import com.capgemini.devonfw.module.winauth.common.api.AuthenticationSource;
+import com.capgemini.devonfw.module.winauth.common.api.UserData;
+import com.capgemini.devonfw.module.winauth.common.impl.security.GroupMapperAD;
+import com.capgemini.devonfw.module.winauth.common.impl.security.PrincipalProfileImpl;
+
 @Named
 @Component
-public class UserDetailsContextMapperImpl extends AbstractBeanMapperSupport implements UserDetailsContextMapper {
- 
+public class UserDetailsContextMapperImpl implements UserDetailsContextMapper {
+
+  private static final Logger LOG = LoggerFactory.getLogger(UserDetailsContextMapperImpl.class);
+
+  @Inject
+  private AuthenticationSource authenticationSource;
+
+  @Inject
+  private GroupMapperAD groupMapperAD;
+
+  @Inject
+  private AccessControlProvider accessControlProvider;
+
+  /**
+   * @return authenticationSource
+   */
+  public AuthenticationSource getAuthenticationSource() {
+
+    return this.authenticationSource;
+  }
+
+  /**
+   * @param authenticationSource new value of authenticationSource.
+   */
+  public void setAuthenticationSource(AuthenticationSource authenticationSource) {
+
+    this.authenticationSource = authenticationSource;
+  }
+
+  /**
+   * @param accessControlProvider new value of accessControlProvider.
+   */
+  public void setAccessControlProvider(AccessControlProvider accessControlProvider) {
+
+    this.accessControlProvider = accessControlProvider;
+  }
+
+  /**
+   * @return groupMapperAD
+   */
+  public GroupMapperAD getGroupMapperAD() {
+
+    return this.groupMapperAD;
+  }
+
+  /**
+   * @param groupMapperAD new value of groupMapperAD.
+   */
+  public void setGroupMapperAD(GroupMapperAD groupMapperAD) {
+
+    this.groupMapperAD = groupMapperAD;
+  }
+
   @Override
   public UserDetails mapUserFromContext(DirContextOperations ctx, String username,
       Collection<? extends GrantedAuthority> authorities) {
-	
-    UserData userData = new UserData(username, "", authorities);
-	
-    return userData;
+
+    UserData user = new UserData(username, "", authorities);
+
+    try {
+      Attributes attributes = this.authenticationSource.searchUserByUsername(username);
+
+      String cn = attributes.get("cn").toString().substring(4);// Username
+      String givenname = attributes.get("givenname").toString().substring(11); // FirstName
+      String sn = attributes.get("sn").toString().substring(4);// LastName
+      String memberOf = attributes.get("memberof").toString().substring(10); // Groups
+
+      PrincipalProfileImpl userProfile = new PrincipalProfileImpl();
+      userProfile.setName(cn);
+      userProfile.setFirstName(givenname);
+      userProfile.setLastName(sn);
+      userProfile.setId(cn);
+      ArrayList<String> groups = this.groupMapperAD.groupsMapping(memberOf);
+
+      userProfile.setGroups(groups);
+
+      // determine granted authorities for spring-security...
+      Set<GrantedAuthority> authoritiesAD = new HashSet<>();
+      Collection<String> accessControlIds = groups;
+      Set<AccessControl> accessControlSet = new HashSet<>();
+      for (String id : accessControlIds) {
+        boolean success = this.accessControlProvider.collectAccessControls(id, accessControlSet);
+        if (!success) {
+          LOG.warn("Undefined access control {}.", id);
+          // authorities.add(new SimpleGrantedAuthority(id));
+        }
+      }
+      for (AccessControl accessControl : accessControlSet) {
+        authoritiesAD.add(new AccessControlGrantedAuthority(accessControl));
+      }
+
+      user = new UserData(username, "", authoritiesAD);
+      user.setUserProfile(userProfile);
+    } catch (Exception e) {
+      e.printStackTrace();
+      UsernameNotFoundException exception = new UsernameNotFoundException("Authentication failed.", e);
+      LOG.warn("Failed com.capgemini.devonfw.module.winauth.common.impl.security get user {} in Active Directory."
+          + username + exception);
+      throw exception;
+    }
+    return user;
   }
 
   @Override
   public void mapUserToContext(UserDetails user, DirContextAdapter ctx) {
- 
+
   }
 }
 ----
 
 [NOTE]
 ====
-This is a dummy implementation. You can build this User whatever you want. For e.g. you could use a query to Active Directory or a query to your own User database. 
+As you can see in the code, you build the user with the Active Directive information. And the map of the groups in the configuration.
 
-You can use the class GroupMapperAD of the module winauth to map the AD groups to your application. Or just no implement the UserDetailsContextMapperImpl and leave the default class include in winauth module.
+You can build this User whatever you want. For e.g. you could use a query to Active Directory (like the example) or a query to your own User database.  
 ====
  
 === Step 5: Configure the winauth module
