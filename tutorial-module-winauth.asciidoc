@@ -207,6 +207,11 @@ devon.winauth.groups.TESTGROUP=testGroup
 
 Now you can run your application and show the login form with the Active Directory authentication.
 
+[NOTE]
+====
+As you can see the property password is encrypt. You can see some information about it https://github.com/devonfw/devon/wiki/encrypting-properties[here].
+==== 
+
 == Using the UserDetailsContextMapper with AD
 As is mentioned above you can implement your own UserDetailsContextMapper or use the UserDetailsContextMapper give in this wiki. If you use the last one, you need to keep in a count the next points.
 
