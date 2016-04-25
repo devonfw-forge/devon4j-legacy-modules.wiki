@@ -193,8 +193,8 @@ devon.winauth.userSearchBase=
 
 Now you can run your application and show the login form with the Active Directory authentication.
 
-== Using the UserDetailsContextMapper by default
-As is mentioned above you can implement your own UserDetailsContextMapper or use the UserDetailsContextMapper by default. If you use the last one, you need to keep in a count the next points.
+== Using the UserDetailsContextMapper with AD
+As is mentioned above you can implement your own UserDetailsContextMapper or use the UserDetailsContextMapper give in this wiki. If you use the last one, you need to keep in a count the next points.
 
 === Roler/Groups mapper
 
