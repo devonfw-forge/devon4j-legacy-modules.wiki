@@ -179,16 +179,30 @@ Now we need to configure the LDAP parameters in application.properties
 
 [source,xml]
 ----
-#Server configuration
-devon.winauth.domain=ldap://mydomain.com/
-devon.winauth.rolePrefix=^(.*)CN=([^,]*),.*,DC=MYDOMAIN,DC=COM$
-devon.winauth.url=ldap://mydomain.com/OU=Users,DC=MYDOMAIN,DC=COM
+#Server configuration 
+#LDAP
+devon.winauth.ldap.url=ldap://mydomain.com/
+devon.winauth.ldap.password=ENC(...)
+devon.winauth.ldap.userDn=cn=user,DC=mydomain,DC=com
+devon.winauth.ldap.patterns=ou=Users
+devon.winauth.ldap.userSearchFilter=(sAMAccountName={0})
+devon.winauth.ldap.userSearchBase=
 
-devon.winauth.username=user
-devon.winauth.password=pass
+#AD
+devon.winauth.ad.url=ldap://mydomain.com/OU=Users,DC=MYDOMAIN,DC=COM
+devon.winauth.ad.domain=mydomain.com
+devon.winauth.ad.username=user
+devon.winauth.ad.password=ENC(...)
+devon.winauth.ad.userSearchFilter=(uid={0})
+devon.winauth.ad.userSearchBase=
+devon.winauth.ad.searchBy=sAMAccountName
+devon.winauth.ad.rolePrefix=^(.*)CN=([^,]*),.*,DC=MYDOMAIN,DC=COM$
 
-devon.winauth.userSearchFilter=(uid={0})
-devon.winauth.userSearchBase=
+#Roles mapping
+devon.winauth.groups.Chief=S-ESPLAN
+devon.winauth.groups.Waiter=S-ECOMU7
+devon.winauth.groups.Cook=dlescapgemini.grado-a
+devon.winauth.groups.TESTGROUP=testGroup
 ----
 
 Now you can run your application and show the login form with the Active Directory authentication.
