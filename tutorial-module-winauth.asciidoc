@@ -28,8 +28,11 @@ Include the dependency of the module in your pom.xml
 
 Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
 
+[source,java]
+----
 @Inject
 private AuthenticationManagerAD authenticationManagerAD;
+----
 
 === Step 3: Define the provider
 
