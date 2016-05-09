@@ -19,6 +19,3 @@
 * link:tutorial-components[Using business components]
 * link:tutorial-security[Securing the application]
 * link:tutorial-packaging[Packaging the application]
-
-=== Organizational
-* link:devon-responsibilities[Responsibilities]
