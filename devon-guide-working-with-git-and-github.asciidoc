@@ -59,19 +59,21 @@ git clone https://github.com/<your_git_user>/oasp4j
 
 Now we have a local copy of the repository.
 
-=== Step 3 - Define the repositories URLs
+=== Step 3 - Define the repository URL
 
 To avoid problems with the Git URLs repositories we are going to redefine the label used by git as a shortcut for the repository´s URL. The standard label "origin" will be replaced by our GitHub username.
 
 To do this we need to open the console and go to the local repository and then execute the next command lines.
 
 Define the Devon URL
+
 [source,console]
 ----
 git remote add devon https://github.com/devonfw/devon
 ----
 
-Define the OASP4J URL
+Or if you want to define OASP4J URL
+ 
 [source,console]
 ----
 git remote add oasp https://github.com/oasp/oasp4j
@@ -84,12 +86,22 @@ Now you can see the remote repositories with the command line
 git remote -v
 ----
 
-You will see something like this
+If you are defining Devon URL you will see something like this
+
 [source]
 ----
 $ git remote -v
 devon   https://github.com/devonfw/devon (fetch)
-devon   https://github.com/devonfw/devon (push)
+devon   https://github.com/devonfw/devon (push) 
+origin  https://github.com/<your_git_user>/devon (fetch)
+origin  https://github.com/<your_git_user>/devon (push)
+----
+
+If you are adding OASP4j
+
+[source]
+----
+$ git remote -v 
 oasp    https://github.com/oasp/oasp4j (fetch)
 oasp    https://github.com/oasp/oasp4j (push)
 origin  https://github.com/<your_git_user>/devon (fetch)
