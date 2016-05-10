@@ -15,33 +15,35 @@ Git originates from the Linux kernel development and was founded in 2005 by Linu
 
 The core of Git was originally written in the programming language C, but Git has also been re-implemented in other languages, e.g., Java, Ruby and Python.
 
+You can use on Windows by installing, among others, https://git-for-windows.github.io/[Git for Windows].
+
 GitHub is a web-based Git repository hosting service. It offers all of the distributed revision control and source code management (SCM) functionality of Git as well as adding its own features.
 
 Both the Open Source as well as the IP parts of Devon are hosted on Github. The workflow is based on the default workflow as being supported by Github. 
 
 == Git Devon/OASP4J Workflow
 
-When you work with Git on a https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] project you need to take into acccount that you are always working with a local copy of the remote repository. 
+When you work with Git on a https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] project you need to take into account that you are always working with a local copy of the remote repository. 
 
-The next image can help you to have a wider view about the way to work with Git in a https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] project.
+The next image can help you to have a clear view about the way to work with Git in a https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] project.
 
 image::images/devon-guide-working-with-git-diagram.PNG[,scaledwidth=80%]
 
 === Step 1 - Create a new Fork
 
-To avoid problems with the repositories we need to create our own copy of the remote repository and then we can work with this repository without problems.
+To avoid problems with OASP/Devon repositories we need to create our own copy (a "fork") of the repository.
 
-To create the repository we need to go to the GitHub repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] and then click in the option Fork.
+To create the repository we need to go to the GitHub repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] and then click on the option Fork.
 
 image::images/devon-guide-working-with-git-fork.PNG[,scaledwidth=80%]
 
 A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project.
 
-Most commonly, forks are used to either propose changes to someone else's project or to use someone else's project as a starting point for your own idea.
+Most commonly, forks are used to either propose changes to someone else's project or to use someone else's project as a starting point for your own ideas.
 
 === Step 1 - Clone the repository 
 
-Now we are going to clone in our machine the repository that we created in the last step. To do this we need to open a GitBash and then include the next command lines in the directory where we want to create the local copy of the remote repository.
+Now we are going to copy to our machine the repository that we created in the last step. This is called "making a clone". To do this we need to open a console window (for example: GitBash) and then include the next command lines in the directory where we want to create the local copy of the remote repository.
 
 Devon
 [source,console]
@@ -59,7 +61,7 @@ Now we have a local copy of the repository.
 
 === Step 3 - Define the repositories URLs
 
-To avoid problems with the Git URLs repositories we are going to define the URLs as a variables, and change the branch called "origin" to our GitHub username.
+To avoid problems with the Git URLs repositories we are going to redefine the label used by git as a shortcut for the repository´s URL. The standard label "origin" will be replaced by our GitHub username.
 
 To do this we need to open the console and go to the local repository and then execute the next command lines.
 
@@ -123,7 +125,7 @@ To see the actual branch you can use the next command line
 git branch 
 ----
 
-To see all branches you can use the next command line. Also you can use this command to see the actual branch because is showed with an asterisk.
+To see all branches you can use the next command line. Also you can use this command to see the actual branch because it is shown with an asterisk.
 
 [source,console]
 ----
@@ -148,7 +150,7 @@ To commit your changes you need to use the next command line.
 git commit -m "Commit message"
 ----
 
-With this line git are store the current contents of the index in a new commit along with a log message from the user describing the changes.
+With this line git stores the current contents of the index in a new commit along with a log message from the user describing the changes.
 
 In several cases you will see a message like this
 
@@ -166,7 +168,7 @@ Untracked files:
 no changes added to commit 
 ----
 
-As you can see git are telling us the changes we have in the branch and we need to add the file "New Text Document.txt". There are several way to add a new file on git.
+As you can see git tells us the changes we have in the branch and we need to add the file "New Text Document.txt". There are several way to add a new file on git.
 
 You can add file by file with the command
 
