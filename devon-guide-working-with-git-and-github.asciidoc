@@ -1,3 +1,6 @@
+:toc: macro
+toc::[]
+
 = Working with Git and Github
 
 == What is a version control system?
