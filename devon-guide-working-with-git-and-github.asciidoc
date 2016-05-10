@@ -65,14 +65,13 @@ To avoid problems with the Git URLs repositories we are going to redefine the la
 
 To do this we need to open the console and go to the local repository and then execute the next command lines.
 
-Define the Devon URL
 
 [source,console]
 ----
 git remote add devon https://github.com/devonfw/devon
 ----
 
-Or if you want to define OASP4J URL
+Or
  
 [source,console]
 ----
