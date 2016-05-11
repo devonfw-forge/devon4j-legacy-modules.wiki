@@ -285,8 +285,6 @@ Another way to commit without problems is to commit and add the files at the sam
 git commit -am "Commit message"
 ----
 
-You need to keep in count the .gitignore file in this case too.
-
 === Step 6 - Push to remote repository
 
 After committing the changes to the local repository we might want to to include these changes in our remote repository as well. To do this we need to "push" our local topic branch to a remote branch. 
@@ -300,7 +298,7 @@ As you can see the <remote_repository> can be the URL of the GitHub repository o
 
 === Step 7 - Pull request
 
-At this point we have the modifications stored in our remote repository, so now we need to create a "pull request" to the remote https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] repository. To do this we need to go to our fork repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J], open the branch we want to merge with the orginal repository and then press the button "New pull request".
+At this point we have the modifications stored in our remote repository, so now we need to create a "pull request" to the remote https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] repository. To do this we need to go to our fork repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J], open the branch we want to merge with the original repository and then press the button "New pull request".
 
 image::images/devon-guide-working-with-git-new-pull-request.PNG[,scaledwidth=80%]
 
@@ -308,9 +306,9 @@ First of all, GitHub will check if the branch is correct and is available to do 
 
 image::images/devon-guide-working-with-git-available-to-pull.PNG[,scaledwidth=80%]
 
-As you can see the branch is available to do the new pull request, also you can check down in the page the changes with respect to the original repository. 
+As you can see the branch is available to do the new pull request. It is possible to check down in the page all the changes with respect to the original repository. 
 
-When we check that all is correct we can press the button "Create pull request" and create the new pull request. Then we can see a little form with a name of the New pull request and a little description that we need to complete. 
+When we´ ve verified that all is correct we can press the button "Create pull request". Then we can see a little form with a name of the New pull request and a little description that we need to complete. 
 
 image::images/devon-guide-working-with-git-new-pull-request-description.PNG[,scaledwidth=80%]
 
@@ -332,9 +330,9 @@ Now we need to pull the original https://github.com/devonfw/devon[Devon] / https
 git pull devon/oasp develop:develop
 ----
 
-As you can see we can use the define variables with the url of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] (Step 3) or just the URL of the repository.
+As you can see we can use the defined variables with the url of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] (Step 3) or just the URL of the repository.
 
-When you have the local repository synchronized you need to push the local develop branch to your remote develop branch
+When you have synchronized the local repository with the remote one, you need to push the local develop branch to your remote develop branch
 
 [source,console]
 ----
