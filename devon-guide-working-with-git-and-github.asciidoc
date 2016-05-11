@@ -31,7 +31,7 @@ image::images/devon-guide-working-with-git-diagram.PNG[,scaledwidth=80%]
 
 === Getting Started 
 
-The first thing to do before to start to working is configure Git in our system. We need to indicate our full name and our email, these information help us when we are working with a big team because is a great way to know who is the the responsible of the commits in a project.
+The first thing to do before to start to work is configure Git on our system. We need to indicate our full name and our email address as this information is used to identify who is responsible for a particular commit. This especially helps us when we are working with a big team. 
 
 Name 
 [source,console]
@@ -45,7 +45,7 @@ Email
 git config --global user.email my_email@example.com
 ----
 
-If you are using a proxy in your local network, you need to configure it on Git too.  
+If you are using a proxy on your local network, you need to configure it with Git too.  
  
 Proxy
 [source,console]
@@ -53,7 +53,7 @@ Proxy
 git config --global http.proxy http://proxy_user:proxy_password@proxy.server.com:8080
 ----
 
-To see the full configuration values you can use the next command line
+To see all configuration values you can use the next command line
 
 [source,console]
 ----
@@ -66,7 +66,7 @@ Now we are ready to work with Git and GitHub!
 
 To avoid problems with OASP/Devon repositories we need to create our own copy (a "fork") of the repository.
 
-To create the repository we need to go to the GitHub repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] and then click on the option Fork.
+To create the repository we need to go to the GitHub repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] and then click on the option "Fork".
 
 image::images/devon-guide-working-with-git-fork.PNG[,scaledwidth=80%]
 
@@ -76,7 +76,7 @@ Most commonly, forks are used to either propose changes to someone else's projec
 
 === Step 1 - Clone the repository 
 
-Now we are going to copy to our machine the repository that we created in the last step. This is called "making a clone". To do this we need to open a console window (for example: GitBash) and then include the next command lines in the directory where we want to create the local copy of the remote repository.
+Now we are going to copy the repository that we created in the previous step to our machine. This is called "making a clone". To do this we need to open a console window (for example: GitBash) and then execute the next command line in the directory where we want to create the local copy of the remote repository.
 
 Devon
 [source,console]
@@ -237,9 +237,9 @@ Another way to add the files is the next
 git add .
 ----
 
-This command line add all untracked files in the local repository, this is a little bit dangerous because in some cases we don't want to add some files like for example Ecplise configuration files.
+This command line adds all untracked files in the local repository, this is a little bit dangerous because in some cases we don't want to add some files like for example Ecplise configuration files.
 
-In this case we need a way to exclude or ignore some files. Git have a file called .gitignore where you can put the files to ignore. The competent of the file is something like this
+In this case we need a way to exclude or ignore some files. Git used a file called .gitignore where you can put the files to ignore. The content of the file can be something like this
 
 [source]
 ----
@@ -263,11 +263,11 @@ eclipse-target/
 hs_err_pid*
 ----
 
-As you can see there are many extensions and folders that Git will ignore if you use the command "git add .".
+As you can see there are many file extensions and folder names that Git will ignore if you use the command "git add .".
 
 [NOTE]
 ==== 
-Windows does't permit us to create a file with the name ".gitignore so to create a new .gitignore file you can use the next command line
+Windows doesn't permit us to create a file with the name ".gitignore" so to create a new .gitignore file you can use the next command line
 
 [source,console]
 ----
@@ -275,10 +275,10 @@ echo "" > .gitignore
 git add .gitignore
 ----
 
-The we can open the file we just to create with a text editor and include whatever ignore we want.
+The we can open the file we just made with a text editor like Notepad++ and include whatever file pattern we would like to.
 ==== 
 
-Another way to commit without problems is commit and add the files at the same time, you can do this with the command
+Another way to commit without problems is to commit and add the files at the same time, you can do this with the command
 
 [source,console]
 ----
@@ -289,18 +289,18 @@ You need to keep in count the .gitignore file in this case too.
 
 === Step 6 - Push to remote repository
 
-When we have the changes we want to include in the repository we need to include this changes in our remote repository. To do this we need to push our local topic branch in remote branch. 
+After committing the changes to the local repository we might want to to include these changes in our remote repository as well. To do this we need to "push" our local topic branch to a remote branch. 
 
 [source,console]
 ----
 git push <remote_repository> <topic_branch_origin>:<topic_branch_destiny>
 ----
 
-As you can see the <remote_repository> can be the URL of the GitHub repository or the name that we define in the step 3.
+As you can see the <remote_repository> can be the URL of the GitHub repository or the name that we defined in step 3.
 
 === Step 7 - Pull request
 
-At this point we have the modifications in our remote repository, so we need to have now a pull request to the remote https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] repository. To do this we need to go to our fork repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J], open the branch we want to pull and then press the button "New pull request".
+At this point we have the modifications stored in our remote repository, so now we need to create a "pull request" to the remote https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] repository. To do this we need to go to our fork repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J], open the branch we want to merge with the orginal repository and then press the button "New pull request".
 
 image::images/devon-guide-working-with-git-new-pull-request.PNG[,scaledwidth=80%]
 
