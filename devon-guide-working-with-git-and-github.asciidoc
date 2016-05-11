@@ -194,7 +194,7 @@ To commit your changes you need to use the next command line.
 git commit -m "Commit message"
 ----
 
-With this line git stores the current contents of the index in a new commit along with a log message from the user describing the changes.
+With this line, git stores the current contents of the index in a new commit along with a log message from the user describing the changes.
 
 In several cases you will see a message like this
 
@@ -212,7 +212,7 @@ Untracked files:
 no changes added to commit 
 ----
 
-As you can see git tells us the changes we have in the branch and we need to add the file "New Text Document.txt". There are several way to add a new file on git.
+As you can see git tells us the changes we have in the branch and we that we would need to add the file "New Text Document.txt". There are several way to add a new file on git.
 
 You can add file by file with the command
 
@@ -223,21 +223,21 @@ git add <file_name>
 
 [NOTE]
 ==== 
-You need to keep in count that if you have some space in the name of the file you need to add the name like 
+You need to take into account that if you have one or more spaces in the name of the file, you need to add the name like 
 [source,console]
 ----
 git add File\ With\ Spaces.txt
 ---- 
 ====
 
-Another way to add the files is the next
+Another way to add the files is the next command
 
 [source,console]
 ----
 git add .
 ----
 
-This command line adds all untracked files in the local repository, this is a little bit dangerous because in some cases we don't want to add some files like for example Ecplise configuration files.
+This command line adds all untracked files in the local repository. However this can be a bit dangerous because in some cases we don't want to add some files like, for example, Ecplise configuration files.
 
 In this case we need a way to exclude or ignore some files. Git used a file called .gitignore where you can put the files to ignore. The content of the file can be something like this
 
@@ -275,7 +275,7 @@ echo "" > .gitignore
 git add .gitignore
 ----
 
-The we can open the file we just made with a text editor like Notepad++ and include whatever file pattern we would like to.
+We can open the file we just made with a text editor like Notepad++ and include whatever file pattern we would like to.
 ==== 
 
 Another way to commit without problems is to commit and add the files at the same time, you can do this with the command
