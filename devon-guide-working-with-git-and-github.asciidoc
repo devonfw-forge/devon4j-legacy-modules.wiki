@@ -31,7 +31,7 @@ image::images/devon-guide-working-with-git-diagram.PNG[,scaledwidth=80%]
 
 === Getting Started 
 
-The first thing to do before to start is configure Git in our system. We need to indicate our full name and our email, these information help us when we are working with a big team because is a great way to know who is the the responsible of the commits in a project.
+The first thing to do before to start to working is configure Git in our system. We need to indicate our full name and our email, these information help us when we are working with a big team because is a great way to know who is the the responsible of the commits in a project.
 
 Name 
 [source,console]
