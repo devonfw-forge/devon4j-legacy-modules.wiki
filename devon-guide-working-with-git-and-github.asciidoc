@@ -60,7 +60,7 @@ To see the full configuration values you can use the next command line
 git config --list
 ----
 
-Now we are ready to work with Git and GitHub.
+Now we are ready to work with Git and GitHub!
 
 === Step 1 - Create a new Fork
 
