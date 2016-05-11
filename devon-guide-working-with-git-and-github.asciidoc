@@ -33,7 +33,7 @@ image::images/devon-guide-working-with-git-diagram.PNG[,scaledwidth=80%]
 
 The first thing to do before to start is configure Git in our system. We need to indicate our full name and our email, these information help us when we are working with a big team because is a great way to know who is the the responsible of the commits in a project.
 
-Configure the name 
+Name 
 [source,console]
 ----
 git config --global user.name "First_name Last_Name"
@@ -47,6 +47,7 @@ git config --global user.email my_email@example.com
 
 If you are using a proxy in your local network, you need to configure it on Git too.  
  
+Proxy
 [source,console]
 ----
 git config --global http.proxy http://proxy_user:proxy_password@proxy.server.com:8080
