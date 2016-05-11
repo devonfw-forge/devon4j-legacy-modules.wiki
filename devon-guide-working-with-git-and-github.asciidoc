@@ -29,6 +29,38 @@ The next image can help you to have a clear view about the way to work with Git 
 
 image::images/devon-guide-working-with-git-diagram.PNG[,scaledwidth=80%]
 
+=== Getting Started 
+
+The first thing to do before to start is configure Git in our system. We need to indicate our full name and our email, these information help us when we are working with a big team because is a great way to know who is the the responsible of the commits in a project.
+
+Configure the name 
+[source,console]
+----
+git config --global user.name "First_name Last_Name"
+----
+
+Email
+[source,console]
+----
+git config --global user.email my_email@example.com
+----
+
+If you are using a proxy in your local network, you need to configure it on Git too.  
+ 
+[source,console]
+----
+git config --global http.proxy http://proxy_user:proxy_password@proxy.server.com:8080
+----
+
+To see the full configuration values you can use the next command line
+
+[source,console]
+----
+git config --list
+----
+
+Now we are ready to work with Git and GitHub.
+
 === Step 1 - Create a new Fork
 
 To avoid problems with OASP/Devon repositories we need to create our own copy (a "fork") of the repository.
