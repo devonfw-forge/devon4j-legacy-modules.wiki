@@ -265,6 +265,8 @@ You need to import the classes UserData and UserDetailsClientToAD of the winauth
 
 Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in with a single ID and password to gain access to a connected system or systems without using different usernames or passwords, or in some configurations seamlessly sign on at each system.
 
+For more information visit https://en.wikipedia.org/wiki/Single_sign-on[wikipedia].
+
 == Include Winauth SSO in a Devon project
 
 Winauth module provide you a simple SSO authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
