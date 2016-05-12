@@ -260,3 +260,213 @@ If you use the basic UserDetailsContextMapper that winauth implements, you need 
 ====
 You need to import the classes UserData and UserDetailsClientToAD of the winauth module.
 ====
+
+== Single Sign On
+
+Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in with a single ID and password to gain access to a connected system or systems without using different usernames or passwords, or in some configurations seamlessly sign on at each system.
+
+== Include Winauth SSO in a Devon project
+
+Winauth module provide you a simple SSO authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
+
+=== Step 1: Add the dependency
+
+Include the dependency of the module in your pom.xml
+
+[source,xml]
+----
+<dependency>
+      <groupId>com.capgemini.devonfw.modules</groupId>
+      <artifactId>devonfw-winauth</artifactId>
+      <version>1.1-SNAPSHOT</version>
+</dependency>
+----
+
+=== Step 2: Configure the security 
+
+Create a variable of the class WinauthSSO in general/configuration/WebSecurityConfig.java
+
+[source,java]
+---- 
+private WinauthSSO sso;
+
+/**
+   * @return sso
+   */
+  public WinauthSSO getSso() {
+
+    return this.sso;
+  }
+
+  /**
+   * @param sso new value of {@link #getsso}.
+   */
+  @Inject
+  public void setSso(WinauthSSO sso) {
+
+    this.sso = new WinauthSSO();
+  }
+----
+
+=== Step 3: Define the security entry point and filter
+
+Add the winauth SSO configuration down in the void configure(HttpSecurity) method
+
+[source,java]
+----
+@Override
+public void configure(HttpSecurity http) throws Exception {
+...
+//Winauth SSO configuration
+ http.addFilterAfter(this.sso.getWaffleNegotiateSecurityFilter(), BasicAuthenticationFilter.class)
+        .exceptionHandling().authenticationEntryPoint(this.sso.getNegotiateSecurityFilterEntryPoint());
+}
+----
+
+And that's all, now you have a simple SSO Authentication.
+
+[NOTE]
+====
+We need to be carefully with the service currentuser because SSO by default is not compatible with the information of the class UserDetailsClientTo. You need to adapt this class or use a customized SSO User Details (next chapter in the wiki). 
+====
+
+== Customized Winauth SSO User Details
+
+As you can see with the last steps you have a very simple authentication and authorization with Windows credentials. In the normal scenario you want to implements your own User Details. The simple Devon project is build with a very simple dummy implementation, so we are going to implement a simple User Details for our SSO authentication.
+
+=== Step 1 - Create customized filter
+
+The idea is rebuild the default filter NegotiateSecurityFilter, we can create a complete new filter or, like this example, just modify some methods. In this example we are going to modify boolean setAuthentication(...), this method is called by the method void doFilter(...) (we can modify this method as we want too) when the authentication is successfully, so we are going to build here our UserDetails.
+
+[source,java]
+----
+/**
+ * This is a dummy implementation of a customized NegotiateSecurityFilter.
+ *
+ * @author jhcore
+ */
+public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
+  /** The Constant LOGGER. */
+  private static final Logger LOGGER = LoggerFactory.getLogger(NegotiateSecurityFilterCustomized.class);
+
+  private Usermanagement usermanagement = new UsermanagementDummyImpl();
+
+  private AccessControlProvider accessControlProvider;
+
+  /**
+   * The constructor.
+   *
+   * @param accessControlProvider is the provider that help us to get the permissions
+   */
+  public NegotiateSecurityFilterCustomized(AccessControlProvider accessControlProvider) {
+    super();
+    this.accessControlProvider = accessControlProvider;
+  }
+
+  /**
+   * The constructor.
+   */
+  public NegotiateSecurityFilterCustomized() {
+    super();
+  }
+
+  @Override
+  public void doFilter(final ServletRequest req, final ServletResponse res, final FilterChain chain)
+      throws IOException, ServletException {
+
+    // Here you can customize your own filer functionality
+    super.doFilter(req, res, chain);
+  }
+
+  @Override
+  protected boolean setAuthentication(final HttpServletRequest request, final HttpServletResponse response,
+      final Authentication authentication) {
+
+    try {
+      String principal[] = authentication.getPrincipal().toString().split("\\\\", 2);
+
+      String username = principal[1];
+
+      UserProfile profile = this.usermanagement.findUserProfileByLogin(username);
+
+      UsernamePasswordAuthenticationToken auth =
+          new UsernamePasswordAuthenticationToken(profile, getAutoritiesByProfile(profile));
+
+      SecurityContextHolder.getContext().setAuthentication(auth);
+    } catch (Exception e) {
+      NegotiateSecurityFilterCustomized.LOGGER.warn("error authenticating user");
+      NegotiateSecurityFilterCustomized.LOGGER.trace("", e);
+    }
+
+    return true;
+  }
+
+  private Object getAutoritiesByProfile(UserProfile profile) {
+
+    Set<GrantedAuthority> authorities = new HashSet<>();
+    Collection<String> accessControlIds = new ArrayList<>();
+    accessControlIds.add(profile.getRole().getName());
+    Set<AccessControl> accessControlSet = new HashSet<>();
+    for (String id : accessControlIds) {
+      boolean success = this.accessControlProvider.collectAccessControls(id, accessControlSet);
+      if (!success) {
+        // authorities.add(new SimpleGrantedAuthority(id));
+      }
+    }
+    for (AccessControl accessControl : accessControlSet) {
+      authorities.add(new AccessControlGrantedAuthority(accessControl));
+    }
+    return authorities;
+  }
+}
+---
+
+=== Step 2 - Create and configure WinauthSSO
+
+Now we are going to create a WinauthSSO variable and configure the filter
+
+[source,java]
+----
+private WinauthSSO sso;
+
+  /**
+   * @return sso
+   */
+  public WinauthSSO getSso() {
+
+    return this.sso;
+  }
+
+  /**
+   * @param sso new value of {@link getsso}.
+   */
+  @Inject
+  public void setSso(WinauthSSO sso) { 
+    this.sso = new WinauthSSO(new NegotiateSecurityFilterCustomized(accessControlProvider()));
+  }
+
+  @Bean
+  public AccessControlProvider accessControlProvider() {
+
+    return new AccessControlProviderImpl();
+  }
+----
+
+As you can see the Filter that we are using needs a AccessControlProvider, we have one configure in the WebSecurityConfig so we just need to pass it to the filter by param.
+
+=== Step 3: Define the security entry point and filter
+
+Add the winauth SSO configuration down in the void configure(HttpSecurity) method
+
+[source,java]
+----
+@Override
+public void configure(HttpSecurity http) throws Exception {
+...
+//Winauth SSO configuration
+ http.addFilterAfter(this.sso.getWaffleNegotiateSecurityFilter(), BasicAuthenticationFilter.class)
+        .exceptionHandling().authenticationEntryPoint(this.sso.getNegotiateSecurityFilterEntryPoint());
+}
+----
+
+And that's all, now we have a simple SSO Authentication with a custom UserDetails and we can use the server current user by default without problems.
