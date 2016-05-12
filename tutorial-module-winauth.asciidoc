@@ -178,7 +178,7 @@ You can build this User whatever you want. For e.g. you could use a query to Act
  
 === Step 5: Configure the winauth module
 
-Now we need to configure the LDAP parameters in application.properties
+Now we need to configure the LDAP parameters in application.properties. By default the winauth module work with a LDAP Authentication and a query to AD to have the authorization, so we need to define all these properties. If you are using a customized UserDetails without AD query you don't need to define the AD properties. The same happen if you don't use the Role Mapping class.
 
 [source,xml]
 ----
