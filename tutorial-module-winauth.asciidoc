@@ -261,7 +261,7 @@ If you use the basic UserDetailsContextMapper that winauth implements, you need 
 You need to import the classes UserData and UserDetailsClientToAD of the winauth module.
 ====
 
-== Single Sign On
+# Single Sign On
 
 Single sign-on (SSO) is a property of access control of multiple related, but independent software systems. With this property a user logs in with a single ID and password to gain access to a connected system or systems without using different usernames or passwords, or in some configurations seamlessly sign on at each system.
 
