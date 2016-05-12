@@ -421,6 +421,8 @@ public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
 }
 ----
 
+As you can see this example use the UsermanagementDummyImpl that is created when you create a new Devon application, feel free to customize your own filter just use the above class with a customized Usermanagement.
+
 === Step 2 - Create and configure WinauthSSO
 
 Now we are going to create a WinauthSSO variable and configure the filter
