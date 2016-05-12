@@ -185,6 +185,8 @@ Now we need to configure the LDAP parameters in application.properties
 #Server configuration 
 #LDAP
 devon.winauth.ldap.url=ldap://mydomain.com/
+devon.winauth.ldap.encrypt=true
+devon.winauth.ldap.keyPass=keyPass
 devon.winauth.ldap.password=ENC(...)
 devon.winauth.ldap.userDn=cn=user,DC=mydomain,DC=com
 devon.winauth.ldap.patterns=ou=Users
@@ -195,6 +197,8 @@ devon.winauth.ldap.userSearchBase=
 devon.winauth.ad.url=ldap://mydomain.com/OU=Users,DC=MYDOMAIN,DC=COM
 devon.winauth.ad.domain=mydomain.com
 devon.winauth.ad.username=user
+devon.winauth.ad.encrypt=true
+devon.winauth.ad.keyPass=keyPass
 devon.winauth.ad.password=ENC(...)
 devon.winauth.ad.userSearchFilter=(uid={0})
 devon.winauth.ad.userSearchBase=
@@ -212,7 +216,7 @@ Now you can run your application and show the login form with the Active Directo
 
 [NOTE]
 ====
-As you can see the property password is encrypt. You can see some information about it https://github.com/devonfw/devon/wiki/encrypting-properties[here].
+As you can see the property password is encrypt. You can see some information about it https://github.com/devonfw/devon/wiki/encrypting-properties[here]. Also you can put the password without encrypt by default.
 ==== 
 
 == Using the UserDetailsContextMapper with AD
