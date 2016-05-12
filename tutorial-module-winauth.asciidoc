@@ -419,7 +419,7 @@ public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
     return authorities;
   }
 }
----
+----
 
 === Step 2 - Create and configure WinauthSSO
 
