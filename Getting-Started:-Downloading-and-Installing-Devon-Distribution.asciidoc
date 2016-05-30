@@ -1,9 +1,9 @@
 :toc: macro
 toc::[]
 
-= Preparing the environment
+= Environment Setup
 
-In this section you will learn how to setup the Devon environment, so you have everything setup to start working on your first project based on Devon.
+In this section, you will learn how to setup the Devon environment and straight away start working on your first project based on Devon.
 
 The Devon environment contains all software and tools necessary to develop applications with Devon.
 
@@ -13,15 +13,19 @@ In order to setup your environment, you need the following pre-requisites:
 
 * Internet connection (including details of your proxy configuration, if necessary)
 * 2GB of free disk space
-* The ZIP containing the latest Devon distribution. You can download it from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[our Teamforge site].
+
+== Download
+
+The latest Devon distributioncan can be downloaded from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[our Teamforge site].
 
 == Prepare the workspace
 
-1. Unzip the Devon distribution into a directory of your choosing. The path to the directory should contain no spaces, to prevent problems with some of the tools.
+1. Unzip the Devon distribution into a directory of your choice. The path to the directory should contain no spaces, to prevent problems with some of the tools.
 
 1. Run the batch file "create-or-update-workspace.bat".
 + 
 image::images/devon_guide_environment_setup_1_create_workspace.png[,scaledwidth=80%] 
+
 +
 This will configure the included tools like Eclipse with the default settings of the Devon distribution.
 +
@@ -80,3 +84,7 @@ image::images/devon_guide_environment_setup_9_proxy_eclipse.png[,scaledwidth=80%
 1. You now have a working Devon environment.
 +
 You can find example projects inside `workspaces\examples`. In the next section you will learn how to run the devon example application.
+
+== Coding Tools
+
+== Documentation Structure
