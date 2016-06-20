@@ -40,7 +40,8 @@ To get access to the +BeanMapper+ we use this dependency in our POM:
       <artifactId>oasp4j-beanmapping</artifactId>
     </dependency>
 ----
-So,  (oasp4j-beanmapping) uses dozer as dependency in its pom.xml file.
+So,  (oasp4j-beanmapping) uses dozer as dependency in its pom.xml file as shown below.
+image::images/devon-guide-dozer/dozer1.png[,scalewidth=80%]
 
 == Bean-Mapper Usage
 Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
