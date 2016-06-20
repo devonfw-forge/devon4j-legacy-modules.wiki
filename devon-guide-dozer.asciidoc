@@ -10,7 +10,7 @@ A generic mapping framework solves these problems. Dozer(which is configured and
 
 For decoupling you sometimes need to create separate objects (beans) for a different view. E.g. for an external service you will use a link:guide-transferobject[transfer-object] instead of the link:guide-dataaccess-layer#entity[persistence entity] so internal changes to the entity do not implicitly change or break the service.. 
 
-Therefore you have the need to map similar objects what creates a copy. This also has the benefit that modifications to the copy have no side-effect on the original source object. However, to implement such mapping code by hand is very tedious and error-prone (if new properties are added to beans bot not to mapping code):
+Therefore you have the need to map similar objects what creates a copy. This also has the benefit that modifications to the copy have no side-effect on the original source object. However, to implement such mapping code by hand is very tedious and error-prone as shown below (if new properties are added to beans bot not to mapping code):
 
 [source,java]
 ----
@@ -35,6 +35,7 @@ To get access to the +BeanMapper+ we use this dependency in our POM:
       <artifactId>oasp4j-beanmapping</artifactId>
     </dependency>
 ----
+So, as seen in above piece of code, oasp4j-beanmapping uses dozer as dependency in its pom.xml file.
 
 == Bean-Mapper Usage
 Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
@@ -45,7 +46,7 @@ PersonEntity person = ...;
 ...
 return getBeanMapper().map(person, PersonTo.class);
 ----
-
+So, in the above piece of code, getBeanMapper() method provides an mapper(dozer) instance , and when map () method is called, it maps PErsonEntity to PersonTo.
 There is also additional support for mapping entire collections.
 
-Dozer has been configured as Spring bean in the file +src/main/resources/config/app/common/beans-dozer.xml+.
+Dozer has been configured as Spring bean in devonfw.
