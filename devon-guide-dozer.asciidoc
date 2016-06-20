@@ -32,7 +32,7 @@ Therefore we are using a +BeanMapper+ for this purpose that makes our lives a lo
 
 == Bean-Mapper Dependency
 To get access to the +BeanMapper+ we use this dependency in our POM:
-
+ 
 [source,xml]
 ----
     <dependency>
