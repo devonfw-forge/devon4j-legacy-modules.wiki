@@ -40,7 +40,7 @@ To get access to the +BeanMapper+ we use this dependency in our POM:
       <artifactId>oasp4j-beanmapping</artifactId>
     </dependency>
 ----
-So, as seen in above piece of code, oasp4j-beanmapping uses dozer as dependency in its pom.xml file.
+So,  (oasp4j-beanmapping) uses dozer as dependency in its pom.xml file.
 
 == Bean-Mapper Usage
 Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
@@ -55,3 +55,4 @@ So, in the above piece of code, getBeanMapper() method provides an mapper(dozer)
 There is also additional support for mapping entire collections.
 
 Dozer has been configured as Spring bean in devonfw.
+For more info on dozer, refer http://dozer.sourceforge.net/documentation/usage.html[here].
