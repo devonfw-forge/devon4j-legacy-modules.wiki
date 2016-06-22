@@ -1,9 +1,42 @@
 = What are Webservices?
 
 A Web Service is can be defined by following ways:
+
 * is a client server application or application component for communication.
 * method of communication between two devices over network.
 * is a software system for interoperable machine to machine communication.
 * is a collection of standards or protocols for exchanging information between two devices or application.
 
-As you can see in the figure, java, .net or PHP applications can communicate with other applications through web service over the network. For example, java application can interact with Java, .Net and PHP applications. So web service is a language independent way of communication
+
+image::images/webservices(Jax-WS)/webservices.png[,scaledwidth=80%]
+
+
+
+As you can see in the figure, java, .net or PHP applications can communicate with other applications through web service over the network. For example, java application can interact with Java, .Net and PHP applications. So web service is a language independent way of communication.
+
+There are mainly two types of web services.
+1.SOAP web services.
+2.RESTful web services.
+
+Here, we will describe more about SOAP based webServices.
+
+
+= Why use WebServices?
+
+*Exposing the Existing Function on the network*
+
+A web service is a unit of managed code that can be remotely invoked using HTTP, that is, it can be activated using HTTP requests. Web services allows you to expose the functionality of your existing code over the network. Once it is exposed on the network, other application can use the functionality of your program.
+
+*Interoperability*
+
+Web services allow various applications to talk to each other and share data and services among themselves. Other applications can also use the web services. For example, a VB or .NET application can talk to Java web services and vice versa. Web services are used to make the application platform and technology independent.
+
+*Standardized Protocol*
+
+Web services use standardized industry standard protocol for the communication. All the four layers (Service Transport, XML Messaging, Service Description, and Service Discovery layers) use well-defined protocols in the web services protocol stack. This standardization of protocol stack gives the business many advantages such as a wide range of choices, reduction in the cost due to competition, and increase in the quality.
+
+*Low Cost of Communication*
+
+Web services use SOAP over HTTP protocol, so you can use your existing low-cost internet for implementing web services. This solution is much less costly compared to proprietary solutions like EDI/B2B. Besides SOAP over HTTP, web services can also be implemented on other reliable transport mechanisms like FTP.
+
+
