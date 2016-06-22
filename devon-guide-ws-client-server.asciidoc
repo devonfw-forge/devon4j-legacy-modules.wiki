@@ -1,0 +1,9 @@
+= What are Webservices?
+
+A Web Service is can be defined by following ways:
+* is a client server application or application component for communication.
+* method of communication between two devices over network.
+* is a software system for interoperable machine to machine communication.
+* is a collection of standards or protocols for exchanging information between two devices or application.
+
+As you can see in the figure, java, .net or PHP applications can communicate with other applications through web service over the network. For example, java application can interact with Java, .Net and PHP applications. So web service is a language independent way of communication
