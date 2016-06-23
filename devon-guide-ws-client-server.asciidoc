@@ -1,3 +1,7 @@
+:toc: macro
+toc::[]
+
+
 = WebServices (JAX WS)
 
 
