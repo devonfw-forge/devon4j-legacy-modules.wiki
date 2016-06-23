@@ -1,4 +1,7 @@
-= What are Webservices?
+= WebServices (JAX WS)
+
+
+== What are Webservices?
 
 A Web Service can be defined by following ways:
 
@@ -21,7 +24,7 @@ There are mainly two types of web services.
 Here, we will describe more about JAX-WS (SOAP based) webServices.
 
 
-= Why use WebServices?
+== Why use WebServices?
 
 *Exposing the Existing Function on the network*
 
@@ -39,7 +42,7 @@ Web services use standardized industry standard protocol for the communication. 
 
 Web services use SOAP over HTTP protocol, so you can use your existing low-cost internet for implementing web services. This solution is much less costly compared to proprietary solutions like EDI/B2B. Besides SOAP over HTTP, web services can also be implemented on other reliable transport mechanisms like FTP.
 
-= Characteristics of WebServices
+== Characteristics of WebServices
 
 *XML-Based*
 
@@ -61,7 +64,7 @@ Synchronicity refers to the binding of the client to the execution of the servic
 
 Asynchronous clients retrieve their result at a later point in time, while synchronous clients receive their result when the service has completed. Asynchronous capability is a key factor in enabling loosely coupled systems.
 
-= Components of SOAP based WebService:
+== Components of SOAP based WebService:
 
 There are three major web service components.
 . SOAP
@@ -97,7 +100,82 @@ UDDI is an acronym for Universal Description, Discovery and Integration.
 
 UDDI is a XML based framework for describing, discovering and integrating web services.
 
-UDDI is a directory of web service interfaces described by WSDL, containing information about web services. 
+UDDI is a directory of web service interfaces described by WSDL, containing information about web services.
+
+
+== Apache CXF and JAX WS 
+
+
+CXF implements the JAX-WS APIs which make building web services easy. JAX-WS encompasses many different areas:
+* Generating WSDL from Java classes and generating Java classes from WSDL
+* Provider API which allows you to create simple messaging receiving server endpoints
+* Dispatch API which allows you to send raw XML messages to server endpoints.
+* Spring integration.
+* It supports Restful services too.
+
+In devonfw , we use Apache CXF implementation of JAX WS.
+
+
+== How webservice is created and used with apache cxf.
+
+*Developing the service*
+
+This can be done in two ways Code first and contract first. We will be using the code first approach.
+
+Here is an example in case you define a code-first service.
+We define a regular interface to define the API of the service and annotate it with JAX-WS annotations:
+[source,java]
+--------
+@WebService
+public interface TablemanagmentWebService {
+
+  @WebMethod
+  @WebResult(name = "message")
+  TableEto getTable(@WebParam(name = "id") String id);
+
+}
+--------
+And here is a simple implementation of the service:
+[source,java]
+--------
+@Named("TablemanagementWebService")
+@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
+public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
+
+  private Tablemanagement tableManagement;
+
+  @Override
+  public TableEto getTable(String id) {
+
+    return this.tableManagement.findTable(id);
+  }
+--------
+If you look at the above interface you can tell that it is a normal java interface with exception of two annotation
+•@WebService – This is an annotation JAXWS library. It turns a normal POJO into a webservice. In our case the annotation is placed right above the interface definition and it notifies that TablemanagmentWebService is not a normal interface rather an webservice interface or SEI. 
+•@WebMethod – This annotation is optional and is mainly used to provide a name attribute to the public method in wsdl.
+
+
+
+The @WebService annotation on the implementation class lets CXF know which interface to use when creating WSDL. In this case its simply our TablemanagmentWebService interface.
+Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
+[source,xml]
+--------
+  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
+--------
+
+The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
