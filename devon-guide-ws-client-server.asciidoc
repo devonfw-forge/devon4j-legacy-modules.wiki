@@ -1,6 +1,6 @@
 = What are Webservices?
 
-A Web Service is can be defined by following ways:
+A Web Service can be defined by following ways:
 
 * is a client server application or application component for communication.
 * method of communication between two devices over network.
@@ -18,7 +18,7 @@ There are mainly two types of web services.
 1.SOAP web services.
 2.RESTful web services.
 
-Here, we will describe more about SOAP based webServices.
+Here, we will describe more about JAX-WS (SOAP based) webServices.
 
 
 = Why use WebServices?
@@ -60,6 +60,48 @@ Businesses and the interfaces that they expose should be coarse-grained. Web ser
 Synchronicity refers to the binding of the client to the execution of the service. In synchronous invocations, the client blocks and waits for the service to complete its operation before continuing. Asynchronous operations allow a client to invoke a service and then execute other functions.
 
 Asynchronous clients retrieve their result at a later point in time, while synchronous clients receive their result when the service has completed. Asynchronous capability is a key factor in enabling loosely coupled systems.
+
+= Components of SOAP based WebService:
+
+There are three major web service components.
+. SOAP
+. WSDL
+. UDDI
+
+
+*SOAP*
+
+SOAP is an acronym for Simple Object Access Protocol.
+
+SOAP is a XML-based protocol for accessing web services.
+
+SOAP is a W3C recommendation for communication between applications.
+
+SOAP is XML based, so it is platform independent and language independent. In other words, it can be used with Java, .Net or PHP language on any platform.
+
+
+*WSDL*
+
+WSDL is an acronym for Web Services Description Language.
+
+WSDL is a xml document containing information about web services such as method name, method parameter and how to access it.
+
+WSDL is a part of UDDI. It acts as a interface between web service applications.
+
+WSDL is pronounced as “wiz-dull”.
+
+
+*UDDI*
+
+UDDI is an acronym for Universal Description, Discovery and Integration.
+
+UDDI is a XML based framework for describing, discovering and integrating web services.
+
+UDDI is a directory of web service interfaces described by WSDL, containing information about web services. 
+
+
+
+
 
 
 
