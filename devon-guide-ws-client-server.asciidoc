@@ -203,7 +203,7 @@ If you now fire up application, with SpringBoot, a browser should show our Table
 
 == Soap Custom Mapping
 
-In order to map custom https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
+In order to map custom https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB https://github.com/oasp/oasp4j/wiki/guide-xml[XML]).
 
 == SOAP Testing
 
