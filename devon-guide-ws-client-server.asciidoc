@@ -151,8 +151,9 @@ public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
   }
 --------
 If you look at the above interface you can tell that it is a normal java interface with exception of two annotation
-•@WebService – This is an annotation JAXWS library. It turns a normal POJO into a webservice. In our case the annotation is placed right above the interface definition and it notifies that TablemanagmentWebService is not a normal interface rather an webservice interface or SEI. 
-•@WebMethod – This annotation is optional and is mainly used to provide a name attribute to the public method in wsdl.
+* @WebService – This is an annotation JAXWS library. It turns a normal POJO into a webservice. In our case the annotation is placed right above the interface definition and it notifies that TablemanagmentWebService is not a normal interface rather an webservice interface or SEI. 
+* @WebMethod – This annotation is optional and is mainly used to provide a name attribute to the public method in wsdl.
+* @WebResult - The @WebResult annotation allows you to specify the properties of the generated wsdl:part that is generated for the method's return value.
 
 
 
