@@ -158,11 +158,39 @@ If you look at the above interface you can tell that it is a normal java interfa
 
 
 The @WebService annotation on the implementation class lets CXF know which interface to use when creating WSDL. In this case its simply our TablemanagmentWebService interface.
-Finally we have to register our service implementation in the spring configuration file +beans-service.xml+:
-[source,xml]
+Finally we have to register our service implementation in the spring in our  @Configuration-annotated Class. There we´ll initialize CXF and our end point. SO this, @Configuration-annotated Class that is ServiceConfiguration.java can be found in src/general/configuration of xxx-core project.
+[source,java]
 --------
-  <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
---------
+@Configuration
+@EnableWs
+@ImportResource({ "classpath:META-INF/cxf/cxf.xml" /* , "classpath:META-INF/cxf/cxf-servlet.xml" */ })
+public class ServiceConfiguration extends WsConfigurerAdapter {
+@Bean(name = "cxf")
+  public SpringBus springBus() {
+
+    return new SpringBus();
+  }
+
+   @Bean
+  public ServletRegistrationBean servletRegistrationBean() {
+
+    CXFServlet cxfServlet = new CXFServlet();
+    ServletRegistrationBean servletRegistration = new ServletRegistrationBean(cxfServlet, URL_PATH_SERVICES + "/*");
+    return servletRegistration;
+  }
+
+    // BEGIN ARCHETYPE SKIP
+  @Bean
+  public Endpoint tableManagement() {
+
+    // Bus bus = (Bus) this.applicationContext.getBean(Bus.DEFAULT_BUS_ID);
+    EndpointImpl endpoint = new EndpointImpl(springBus(), new TablemanagementWebServiceImpl());
+    endpoint.publish("/TablemanagementWebService");
+    return endpoint;
+  }
+  // END ARCHETYPE SKIP
+}
+ --------
 
 The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
 
