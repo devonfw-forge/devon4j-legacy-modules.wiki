@@ -160,6 +160,7 @@ If you look at the above interface you can tell that it is a normal java interfa
 
 The @WebService annotation on the implementation class lets CXF know which interface to use when creating WSDL. In this case its simply our TablemanagmentWebService interface.
 Finally we have to register our service implementation in the spring in our  @Configuration-annotated Class. There we´ll initialize CXF and our end point. SO this, @Configuration-annotated Class that is ServiceConfiguration.java can be found in src/general/configuration of xxx-core project.
+
 [source,java]
 --------
 @Configuration
@@ -179,19 +180,19 @@ public class ServiceConfiguration extends WsConfigurerAdapter {
     ServletRegistrationBean servletRegistration = new ServletRegistrationBean(cxfServlet, URL_PATH_SERVICES + "/*");
     return servletRegistration;
   }
-
     // BEGIN ARCHETYPE SKIP
   @Bean
   public Endpoint tableManagement() {
 
-    // Bus bus = (Bus) this.applicationContext.getBean(Bus.DEFAULT_BUS_ID);
     EndpointImpl endpoint = new EndpointImpl(springBus(), new TablemanagementWebServiceImpl());
     endpoint.publish("/TablemanagementWebService");
     return endpoint;
   }
   // END ARCHETYPE SKIP
 }
- ----------
+--------
+
+
 
 We see the beans SpringBus and ServletRegistrationBean inside our @Configuration-Class.
 Configure it to return an instance of org.apache.cxf.jaxws.EndpointImpl, which we forward to the SpringBus and our implementor via constructor-arg:
