@@ -195,7 +195,7 @@ public class ServiceConfiguration extends WsConfigurerAdapter {
 
 
 We see the beans SpringBus and ServletRegistrationBean inside our @Configuration-Class.
-Configure it to return an instance of org.apache.cxf.jaxws.EndpointImpl, which we forward to the SpringBus and our implementor via constructor-arg:
+We need to Configure it to return an instance of org.apache.cxf.jaxws.EndpointImpl, which we forward to the SpringBus and our implementor via constructor-arg:
 
 Furthermore we have to use the .publish-Method of our org.apache.cxf.jaxws.EndpointImpl to define the last part of our WebService-URI.
 
