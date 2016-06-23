@@ -202,6 +202,18 @@ Furthermore we have to use the .publish-Method of our org.apache.cxf.jaxws.Endpo
 If you now fire up application, with SpringBoot, a browser should show our TablemanagementWebService beneath “Available SOAP services”, when we point it to url, where webservice is hosted, say in this case  (http://localhost:8081/oasp4j-sample-server/services/) – including all  available web service methods.
 
 
+== SOAP Custom Mapping
+
+
+In order to map custom datatypes or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see XML).
+
+
+== SOAP Testing
+
+For testing SOAP services manually we strongly recommend SoapUI.
+
+
+
 
 
 
