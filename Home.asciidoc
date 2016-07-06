@@ -1,6 +1,6 @@
 # Devonfw Guide
 
-## Getting Started
+## Getting Started with the Service Layer 
 
 - link:getting-started-introduction-to-devonfw[Introduction to Devonfw]
 
@@ -45,7 +45,12 @@
 - link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)] 
 
 
-## Cookbook 
+## OASP4J Cookbook 
+
+- link:cookbook-reporting-module[Devon reporting module]
+
+- link:cookbook-winauth-module[Devon Windows Auth module]
+
 - link:cookbook-security-layer[Security: Authentication and Authorization]
 
 - link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
@@ -54,12 +59,6 @@
 
 - link:cookbook-websocket[WebSocket]
 
-- Devon4Sencha Best Practices
-
-* link:Client-GUI-Sencha-devon4Sencha-bad-practices[Bad Practices]
-* link:Client-GUI-Sencha-devon4Sencha-tools[Tools]
-* link:Client-GUI-Sencha-devon4Sencha-code-review[Code Review]
-* link:Client-GUI-Sencha-devon4Sencha-test[Test]
 
 ## The Presentation Layer: Getting Started with Devon4Sencha
 
@@ -106,3 +105,12 @@
 - link:Client-GUI-Sencha-error-processing[Error processing] 
 
 - link:Client-GUI-Sencha-i18n[Internationalization] 
+
+## Devon4Sencha Cookbook
+
+- Best Practices
+
+* link:Client-GUI-Sencha-devon4Sencha-bad-practices[Bad Practices]
+* link:Client-GUI-Sencha-devon4Sencha-tools[Tools]
+* link:Client-GUI-Sencha-devon4Sencha-code-review[Code Review]
+* link:Client-GUI-Sencha-devon4Sencha-test[Test]
