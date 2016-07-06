@@ -1,3 +1,0 @@
-TODO
-
-http://docs.sencha.com/extjs/4.2.1/#!/guide/testing[Unit Testing with Jasmine]

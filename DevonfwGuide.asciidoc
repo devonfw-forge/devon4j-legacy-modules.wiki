@@ -1,0 +1,247 @@
+= Devonfw Guide 
+Jhonatan Core <jhcore@capgemini.com>
+v2.0.0
+
+:imagesdir: ./images
+:footnote: test footnote from asciidoc
+:productname: test productname from asciidoc
+
+[preface]
+== Document Description
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
+It massively speeds up development, reduces risks and helps you to deliver better results.
+
+This document contains the complete compendium of the https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_]. From this link you will also find the latest release or nightly snapshot of this documentation.
+
+**Current versions:**
+
+* https://coconet.capgemini.com/sf/frs/do/downloadFile/projects.apps2_devon/frs.devon_distribution.1_0_0/frs43015?dl=1[Devonfw Tutorial - v1.0.0] 
+* Devonfw - v2.0.0
+
+**Authors:**
+  
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] Team, Capgemini  
+
+:leveloffset: 1
+[preface]
+include::getting-started-Introduction-to-devonfw[]
+
+:leveloffset: 0
+:toc:
+
+:leveloffset: 1
+include::devcon-user-guide[]
+
+:leveloffset: 0
+:toc:
+
+== Getting Started 
+:leveloffset: 2
+
+include::getting-started-download-and-install[]
+
+<<<<
+ 
+include::getting-started-the-devon-ide[]
+
+<<<<
+ 
+include::getting-started-running-sample-application[]
+ 
+<<<<
+ 
+include::getting-started-distribution-structure[]
+
+<<<<
+
+include::getting-started-creating-new-devonfw-application[]
+
+<<<<
+ 
+include::getting-started-oasp-app-structure[]
+
+<<<<
+
+include::getting-started-understanding-oasp4j-spring-boot-config[]
+
+<<<<
+
+include::getting-started-database-configuration[]
+
+<<<<
+
+include::getting-started-flyway-database-migration[]
+
+<<<<
+
+include::getting-started-writing-unittest-cases[]
+
+<<<<
+
+include::getting-started-logging-and-auditing[]
+
+<<<<
+
+include::getting-started-Data-Access-Layer[]
+
+<<<<
+
+include::getting-started-crud-operations[]
+
+<<<<
+
+include::getting-started-Cobigen[]
+
+<<<<
+
+include::getting-started-transfer-objects[]
+
+<<<<
+
+include::getting-started-logic-layer[]
+
+<<<<
+
+include::getting-started-bean-mapping-using-dozer[]
+
+<<<<
+
+include::getting-started-Creating-Rest-Service[]
+
+<<<<
+
+include::getting-started-deployment-on-tomcat[]
+
+:leveloffset: 0 
+
+== CookBook 
+
+:leveloffset: 2
+
+include::cookbook-security-layer[]
+
+<<<<
+
+include::cookbook-JAX-WS-WebServices[]
+
+<<<<
+
+include::cookbook-batch-layer[]
+
+<<<<
+
+include::cookbook-websocket[] 
+
+:leveloffset: 0 
+
+== The Presentation Layer: Getting started with Devon4Sencha 
+
+:leveloffset: 2
+
+include::Client-GUI-Sencha-Introduction-to-Devon4sencha[]
+
+<<<<
+
+include::Client-GUI-Sencha-Workspace-and-Sencha-Cmd[]
+
+<<<<
+
+include::Client-GUI-Sencha-Anatomy-of-a-Devon4sencha-application[] 
+
+<<<<
+
+include::Client-GUI-Sencha-running-sample-application[] 
+
+<<<<
+
+include::Client-GUI-Sencha-create-new-application[]
+
+<<<<
+
+include::Client-GUI-Sencha-devon4sencha-application-structure[] 
+
+<<<<
+
+include::Client-GUI-Sencha-code-conventions[]
+
+<<<<
+
+include::Client-GUI-Sencha-create-new-page[]
+
+<<<<
+
+include::Client-GUI-Sencha-create-a-CRUD-page[]
+
+<<<<
+
+include::Client-GUI-Sencha-completing-CRUD-example[]
+
+<<<<
+
+include::Client-GUI-Sencha-define-ext-component[]
+
+<<<<
+
+include::Client-GUI-Sencha-calling-web-service[]
+
+<<<<
+
+include::Client-GUI-Sencha-models-stores-proxies[] 
+
+<<<<
+
+include::Client-GUI-Sencha-panels-windows[]
+
+<<<<
+
+include::Client-GUI-Sencha-layouts-positioning[] 
+
+<<<<
+
+include::Client-GUI-Sencha-Grids[]
+
+<<<<
+
+include::Client-GUI-Sencha-Forms[]
+
+<<<<
+
+include::Client-GUI-Sencha-cors[] 
+
+<<<<
+
+include::Client-GUI-Sencha-security[]
+
+<<<<
+
+include::Client-GUI-Sencha-theming[] 
+
+<<<<
+
+include::Client-GUI-Sencha-error-processing[] 
+
+<<<<
+
+include::Client-GUI-Sencha-i18n[] 
+
+<<<<
+
+:leveloffset: 0 
+
+== Devon4Sencha Best Practices 
+
+:leveloffset: 2
+
+include::Client-GUI-Sencha-devon4Sencha-bad-practices[]
+
+<<<<
+
+include::Client-GUI-Sencha-devon4Sencha-tools[]
+
+<<<<
+
+include::Client-GUI-Sencha-devon4Sencha-code-review[]
+
+<<<<
+
+include::Client-GUI-Sencha-devon4Sencha-test[]

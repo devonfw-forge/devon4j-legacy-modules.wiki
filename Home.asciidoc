@@ -1,1 +1,108 @@
-Welcome to the devon wiki!
+# Devonfw Guide
+
+## Getting Started
+
+- link:getting-started-introduction-to-devonfw[Introduction to Devonfw]
+
+- link:devcon-user-guide[Devcon - User Guide]
+
+- link:getting-started-download-and-install[Download and Install Devonfw]
+
+- link:getting-started-the-devon-ide[The Devon IDE]
+
+- link:getting-started-running-sample-application[Running Sample Application]
+
+- link:getting-started-distribution-structure[Devonfw Distribution Structure]
+
+- link:getting-started-creating-new-devonfw-application[Create New Application]
+
+- link:getting-started-oasp-app-structure[OASP4J Application Structure]
+
+- link:getting-started-understanding-oasp4j-spring-boot-config[Understanding the OASP4J & Spring Boot Configuration]
+
+- link:getting-started-database-configuration[Database Configuration]
+
+- link:getting-started-flyway-database-migration[Setting up and maintaining database schemas with Flyway]
+
+- link:getting-started-bean-mapping-using-dozer[Bean Mapping using Dozer]
+
+- link:getting-started-writing-unittest-cases[Writing Unit Test Cases]
+
+- link:getting-started-logging-and-auditing[Logging and Auditing]
+
+- link:getting-started-Data-Access-Layer[Data Access Layer]
+
+- link:getting-started-crud-operations[CRUD operations and DAO Implementation]
+
+- link:getting-started-Cobigen[Generating code with Cobigen]
+
+- link:getting-started-transfer-objects[Transfer Objects : ETOs and CTOs]
+
+- link:getting-started-logic-layer[Logic Layer]
+
+- link:getting-started-Creating-Rest-Service[Creating Rest Service]
+
+- link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)] 
+
+
+## Cookbook 
+- link:cookbook-security-layer[Security: Authentication and Authorization]
+
+- link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
+
+- link:cookbook-batch-layer[Batch Layer]
+
+- link:cookbook-websocket[WebSocket]
+
+- Devon4Sencha Best Practices
+
+* link:Client-GUI-Sencha-devon4Sencha-bad-practices[Bad Practices]
+* link:Client-GUI-Sencha-devon4Sencha-tools[Tools]
+* link:Client-GUI-Sencha-devon4Sencha-code-review[Code Review]
+* link:Client-GUI-Sencha-devon4Sencha-test[Test]
+
+## The Presentation Layer: Getting Started with Devon4Sencha
+
+- link:Client-GUI-Sencha-Introduction-to-Devon4sencha[Introduction to Devon4sencha]
+
+- link:Client-GUI-Sencha-Workspace-and-Sencha-Cmd[Sencha Workspace & Sencha Cmd]
+
+- link:Client-GUI-Sencha-Anatomy-of-a-Devon4sencha-application[Anatomy of a Devon4sencha application]
+
+- link:Client-GUI-Sencha-running-sample-application[Running Sample Application]
+
+- link:Client-GUI-Sencha-create-new-application[Create New Devon4sencha Application]
+
+- link:Client-GUI-Sencha-devon4sencha-application-structure[Devon4sencha application structure]
+
+- link:Client-GUI-Sencha-code-conventions[Code conventions]
+
+- link:Client-GUI-Sencha-create-new-page[Create a new page]
+
+- link:Client-GUI-Sencha-create-a-CRUD-page[Create a new CRUD page]
+
+- link:Client-GUI-Sencha-completing-CRUD-example[Completing CRUD example (Create, Read, Update and Delete)]
+
+- link:Client-GUI-Sencha-define-ext-component[Defining an Ext component]
+
+- link:Client-GUI-Sencha-calling-web-service[Calling web services]
+
+- link:Client-GUI-Sencha-models-stores-proxies[Models, Stores and Proxies]
+
+- link:Client-GUI-Sencha-panels-windows[Panels & Windows]
+
+- link:Client-GUI-Sencha-layouts-positioning[Layouts & positioning]
+
+- link:Client-GUI-Sencha-Grids[Grids]
+
+- link:Client-GUI-Sencha-Forms[Forms]
+
+- link:Client-GUI-Sencha-cors[CORS & protection against Cross Site Scription (XSS)]
+
+- link:Client-GUI-Sencha-security[Security]
+
+- link:Client-GUI-Sencha-theming[Sencha Theming] 
+
+- link:Client-GUI-Sencha-error-processing[Error processing] 
+
+- link:Client-GUI-Sencha-i18n[Internationalization] 
