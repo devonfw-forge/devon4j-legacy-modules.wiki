@@ -50,7 +50,6 @@ devon.reporting.txtConfig.PageHeightInChars=47
 ----
 
 === Step 4: Artifactory authentication
-(* _this part will not be functional until the next Devon release_).
 
 The IP modules (Winauth, Reporting, Internationalization etc) are located in an Artifactory repository and to obtain them an authentication credentials are required. To do so the _settings.xml_ file located within the _conf\.m2_ directory needs to be edited like the following:
 
