@@ -38,7 +38,7 @@ In the SpringBoot main class we must add the following annotations
 public class MyBootApp {
 ----
 
-=== Step 2: Properties configuration
+=== Step 3: Properties configuration
 In order to use the Reporting module for creating txt reports is necessary to define some parameters related to the size of the elements in the application.properties file of the project.
 [source,xml]
 ----
@@ -49,7 +49,7 @@ devon.reporting.txtConfig.PageWidthInChars=80
 devon.reporting.txtConfig.PageHeightInChars=47
 ----
 
-=== Step 3: Artifactory authentication
+=== Step 4: Artifactory authentication
 (* _this part will not be functional until the next Devon release_).
 
 The IP modules (Winauth, Reporting, Internationalization etc) are located in an Artifactory repository and to obtain them an authentication credentials are required. To do so the _settings.xml_ file located within the _conf\.m2_ directory needs to be edited like the following:
