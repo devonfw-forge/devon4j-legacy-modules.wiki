@@ -27,6 +27,17 @@ Include the module dependency in your pom.xml
 </dependency>
 ----
 
+=== Step 2: Adding the scanner for dependency injection
+
+In the SpringBoot main class we must add the following annotations
+[source,java]
+----
+@Configuration
+@ComponentScan(basePackages = { "com.capgemini.devonfw.module.reporting" })
+@EnableAutoConfiguration
+public class MyBootApp {
+----
+
 === Step 2: Properties configuration
 In order to use the Reporting module for creating txt reports is necessary to define some parameters related to the size of the elements in the application.properties file of the project.
 [source,xml]
