@@ -15,41 +15,7 @@ For more information visit http://community.jaspersoft.com/project/jasperreports
 
 The Reporting module provide you with a report generation for your Devon applications. For implement the Reporting module in a Devon project you must follow these steps:
 
-=== Step 1: Adding the dependency
-
-Include the module dependency in your pom.xml
-[source,xml]
-----
-<dependency>
-  <groupId>com.capgemini.devonfw.modules</groupId>
-  <artifactId>devonfw-reporting</artifactId>
-  <version>2.0.0</version>
-</dependency>
-----
-
-=== Step 2: Adding the scanner for dependency injection
-
-In the SpringBoot main class we must add the following annotations
-[source,java]
-----
-@Configuration
-@ComponentScan(basePackages = { "com.capgemini.devonfw.module.reporting" })
-@EnableAutoConfiguration
-public class MyBootApp {
-----
-
-=== Step 3: Properties configuration
-In order to use the Reporting module for creating txt reports is necessary to define some parameters related to the size of the elements in the application.properties file of the project.
-[source,xml]
-----
-# Reporting module params
-devon.reporting.txtConfig.CharWidth=7
-devon.reporting.txtConfig.CharHeight=13.9
-devon.reporting.txtConfig.PageWidthInChars=80
-devon.reporting.txtConfig.PageHeightInChars=47
-----
-
-=== Step 4: Artifactory authentication
+=== Step 1: Artifactory authentication
 
 The IP modules (Winauth, Reporting, Internationalization etc) are located in an Artifactory repository and to obtain them an authentication credentials are required. To do so the _settings.xml_ file located within the _conf\.m2_ directory needs to be edited like the following:
 
@@ -82,9 +48,57 @@ Finally you must activate the previous profile adding the following tag within t
 ----
 <activeProfile>s2</activeProfile> 
 ---- 
+
+=== Step 2: Adding the dependency in our project
+
+Include the module dependency in your pom.xml
+[source,xml]
+----
+<dependency>
+  <groupId>com.capgemini.devonfw.modules</groupId>
+  <artifactId>devonfw-reporting</artifactId>
+  <version>2.0.0</version>
+</dependency>
+----
+
+=== Step 3: Properties configuration (only if you are going to generate _.txt_ reports)
+In order to use the Reporting module for creating txt reports is necessary to define some parameters related to the size of the elements in the application.properties file of the project.
+[source,xml]
+----
+# Reporting module params
+devon.reporting.txtConfig.CharWidth=7
+devon.reporting.txtConfig.CharHeight=13.9
+devon.reporting.txtConfig.PageWidthInChars=80
+devon.reporting.txtConfig.PageHeightInChars=47
+----
  
 == Basic implementation
-The first step will be define a _Report_ object to encapsulate all the report related data.
+
+First of all we will need to add the scanner for dependency injection. To do so, in the _SpringBoot_ main class, we must add the following annotations
+[source,java]
+----
+@Configuration
+@ComponentScan(basePackages = { "com.capgemini.devonfw.module.reporting" })
+@EnableAutoConfiguration
+public class MyBootApp {
+----
+
+As you can see the _basePackages_ of the _@ComponentScan_ points to the Reporting module package so now we can start using the module.
+
+To access to the module's functionalities we need to inject the module in a private property, we will do this using the _@Inject_ annotation
+
+[source,java]
+----
+public class MyClass {
+
+    @Inject
+    private Reporting<Map> reportManager;
+
+    [...]
+
+----
+
+Then we will need to define a _Report_ object to encapsulate all the report related data.
 [source,java]
 ----
 Report myReport = new Report();
