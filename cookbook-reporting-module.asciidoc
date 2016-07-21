@@ -49,6 +49,19 @@ Finally you must activate the previous profile adding the following tag within t
 <activeProfile>s2</activeProfile> 
 ---- 
 
+In case you don't have access to the Artifactory repository you can get the IP modules from the devonfw site on Github (as the Github repository of Devonfw is private you will need a user with permissions over the repository to do this). Access to https://github.com/devonfw/devon[devon repository] and clone it to your Devonfw distribution, you can see how to do it link:devon-guide-working-with-git-and-github#step-2-clone-the-repository[here]
+
+Then you would need to create the resources in your local repository. To do this you need to use the Devonfw console (launching the _console.bat_ script), go to the Reporting module of the Devon repository you just cloned and use the command
+
+[source,batch]
+----
+D:\devon-distribution\...\devon\modules\reporting>mvn install
+----
+
+After that you should see the Reporting module resources in the local repository of your distribution in `conf\.m2\repository\com\capgemini\devonfw\modules\devonfw-reporting\2.1.0-SNAPSHOT`
+
+So now you should be abe to resolve the dependency described in the Step 1 using _Maven_ or _Eclipse_. 
+
 === Step 2: Adding the dependency in our project
 
 Include the module dependency in your pom.xml
