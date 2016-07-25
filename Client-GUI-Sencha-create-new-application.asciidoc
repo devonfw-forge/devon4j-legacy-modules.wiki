@@ -12,6 +12,11 @@ Then we are set to automate the application creation with the help of Sencha Cmd
 sencha generate app -ext --starter StarterTemplate <NAME OF YOUR APP> <DIRECTORY FOR YOUR APP>
 ----
 
+[NOTE]
+=====
+We need to take into account that the name of the application will be used as the name of the class that define the application. So, we can't include forbidden characters, spaces, etc. we need to follow the naming roles of JavaScript
+=====
+
 This will generate the structure of the project with the basic setup of a devon4sencha application.
 
 In our case, for this guide purpose, the name of the app will be **demo** and the directory for the app will be **demo** as well.
