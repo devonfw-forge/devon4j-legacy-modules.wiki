@@ -22,7 +22,6 @@
 * link:getting-started-logic-layer[Logic Layer]
 * link:getting-started-Creating-Rest-Service[Creating Rest Service]
 * link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)]
-* link:Dockerization[Dockerization]
 
 == Cookbook
 
@@ -32,6 +31,7 @@
 * link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
 * link:cookbook-batch-layer[Batch Layer]
 * link:cookbook-websocket[WebSocket]
+* link:Dockerization[Dockerization]
 * link:Client-GUI-Sencha-devon4Sencha-bad-practices[Devon4Sencha-Bad Practices]
 * link:Client-GUI-Sencha-devon4Sencha-tools[Devon4Sencha-Tools]
 * link:Client-GUI-Sencha-devon4Sencha-code-review[Devon4Sencha-Code Review]
