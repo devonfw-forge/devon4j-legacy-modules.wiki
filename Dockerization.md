@@ -1,3 +1,7 @@
+:toc: macro
+toc::[]
+
+
 = Docker
 
 Introduction
