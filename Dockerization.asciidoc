@@ -25,14 +25,24 @@ As docker (boot2docker) runs on a virtualized machine you may need to share fold
 Now you can either start the VM out of Oracle VM VirtualBox or again start the Docker Quickstart Terminal. I prefer the second option as you keep your keyboard layout in the language of the host machine. If you have chosen to start the Quickstart Terminal ssh into the VM with `docker-machine ssh default`. From within the Linux VM you can execute docker commands as docker is installed on that distribution.
 Now create a folder which contains the shared files and mount the share folder:
 
+....
 sudo mkdir /dockershare
 sudo mount -t vboxsf dockershare /dockershare
 cd /dockershare/
+....
 
-Now if there are files inside this folder on your Windows host, you can see them with `ls`. To manually create a container with the sample application, copy a bootable `oasp4j-sample-server.war` into the shared folder. Docker uses `Dockerfile`s to create images which can be started as containers. So in your shared folder create a file called `Dockerfile` (no ending) with the following content:
+Now if there are files inside this folder on your Windows host, you can see them with `ls`. To manually create a container with the sample application, copy a bootable `oasp4j-sample-server.war` into the shared folder. Docker uses `Dockerfile` s to create images which can be started as containers. So in your shared folder create a file called `Dockerfile` (no ending) with the following content:
 
+....
 FROM java:openjdk-7-jre
 COPY /oasp4j-sample-server.war ../oasp4j-sample-server.war
 EXPOSE 8080
+....
 
-This will use a java 7 as a base which gets downloaded from the public Docker repository and copy the application into the root folder of the VM. When the container is started, Docker exposes the port 8080 towards the VM. Now go back to the Quickstart Terminal. In the shared folder you can type `docker build –t java7 .` (don't forget the full stop) to build an image with the above `Dockerfile`. You can now run the container with `docker run -v /dev/urandom:/dev/random –p 8080:8080 java7 java –jar oasp-sample-server.war`. The `–p 8080:8080` maps the port of the _boot2docker_ to the port 8080 of the VM. The command `-v /dev/urandom:/dev/random` specifies where to get random numbers. Utilizing urandom drastically speeds up the boot process of a container in a docker environment. When the application is started you can connect with the IP of the VM (you can see this after start up of the Quickstart Terminal). In my case this is 192.168.99.100, so I can access the sample app in a browser of the Windows host with 192.168.99.100:8080.
+This will use a java 7 image as a base which gets downloaded from the public Docker repository and copy the application into the root folder of the VM. When the container is started, Docker exposes the port 8080 towards the VM. Now go back to the Quickstart Terminal. In the shared folder you can type `docker build –t java7 .` (don't forget the full stop) to build an image with the above `Dockerfile`. You can now run the container with `docker run -v /dev/urandom:/dev/random –p 8080:8080 java7 java –jar oasp-sample-server.war`. The `–p 8080:8080` maps the port of the _boot2docker_ to the port 8080 of the VM. The command `-v /dev/urandom:/dev/random` specifies where to get random numbers. Utilizing urandom drastically speeds up the boot process of a container in a docker environment. When the application is started you can connect with the IP of the VM. You can find out the IP of the VM by typing `docker-machine ip` in a console of your host machine.
+
+In my case this is 192.168.99.100, so I can access the sample app in a browser of the Windows host with 192.168.99.100:8080. To list all running containers type `docker ps`. In order to stop a running container one can use `docker stop nameOfContainer`.
+
+== Fabric8io
+
+TODO
