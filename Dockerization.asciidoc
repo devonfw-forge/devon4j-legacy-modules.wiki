@@ -46,4 +46,13 @@ In my case this is 192.168.99.100, so I can access the sample app in a browser o
 
 == Fabric8io plugin
 
-TODO
+Various maven plugins enable dockerziation within the process of building the application. In the devon sample server this is shown using the https://github.com/fabric8io/docker-maven-plugin[fabric8io/docker-maven-plugin] integrated as an extra profile called _docker_. Executing `mvn -Pdocker install`
+
+- executes the build process,
+- grabs the bootable war file,
+- builds an image based on the configuration in the `server/pom.xml` and the `server/src/main/docker/assembly.xml`,
+- deploys the image depending on the environment variables e.g. to a local instance of docker,
+- starts the application, tests if it is reachable through an URL and finally 
+- stops the container.
+
+In detail, if you want to test this on your local machine you need to have docker installed as mentioned above. In a console type `docker-machine env` to see the IP and other properties of your VM. To set the environment variables so that the plugin deploys the application into your local docker instance type the last line of that output (something like `eval $("C:\Program Files\Docker Toolbox\docker-machine.exe" env)`). Now navigate to your workspace where the project is located. In the `devon/sample` folder you can now execute `mvn -Pdocker install` and see how the process starts. If you only want to build the container, you can navigate into `/devon/sample/server` and execute `mvn -Pdocker package docker:build` or start the container with `mvn -Pdocker docker:start`.
