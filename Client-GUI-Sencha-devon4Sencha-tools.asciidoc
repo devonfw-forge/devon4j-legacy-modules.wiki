@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-# Devon4Sencha Tools.
+# Devon4Sencha Tools
 
 ## Code Analysis Tools
 
@@ -27,6 +27,10 @@ strict as JSLint.
 
 - Every time when you run a sencha app build or sencha
 app build testing on the command-line, it will validate your JavaScript code.Lint errors will show up as parse warnings in your console.
+
+.*Using devcon*
+[NOTE]
+You can also use the build option using devcon with the `devon sencha build` command link:devcon-command-reference#sencha-build[learn more here]
 
 - Not only it checks your JavaScript errors, it will also check your Sass stylesheet for errors, before compiling it to production ready CSS.
 

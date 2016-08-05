@@ -6,7 +6,7 @@ toc::[]
 https://flywaydb.org/documentation/[Flyway]  is an open-source database migration tool. It strongly favors simplicity and convention over configuration.
 
 == Why we use flyway?
-Lets say we have our application(a piece of software) and our database.Great. And this could very well all you need. 
+Lets say we have our application(a piece of software) and our database. Great. And this could very well all you need. 
 
 But on most projects, this simple view of the world very quickly translates into this
 
@@ -93,7 +93,7 @@ If you want to use Flyway set the following property in any case to prevent Hibe
 
 [source, properties]
 ----
-  database.hibernate.hbm2ddl.auto=validate
+  spring.jpa.hibernate.ddl-auto=validate
 ----
 
 If you want flyway to clear the database before applying the migrations (all data will be deleted), set the following property (default is false):

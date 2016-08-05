@@ -1,5 +1,7 @@
 # Devonfw Guide
 
+*version 2.0.1* 
+
 ## Getting Started with the Service Layer 
 
 - link:getting-started-introduction-to-devonfw[Introduction to Devonfw]
@@ -59,6 +61,8 @@
 
 - link:cookbook-websocket[WebSocket]
 
+- link:cookbook-dockerization[Devon on Docker]
+
 
 ## The Presentation Layer: Getting Started with Devon4Sencha
 
@@ -108,9 +112,19 @@
 
 ## Devon4Sencha Cookbook
 
-- Best Practices
+- link:Client-GUI-Sencha-Simlets-Simulate-Server-Responses[Mocks with Simlets: simulating server responses]
 
-* link:Client-GUI-Sencha-devon4Sencha-bad-practices[Bad Practices]
-* link:Client-GUI-Sencha-devon4Sencha-tools[Tools]
-* link:Client-GUI-Sencha-devon4Sencha-code-review[Code Review]
-* link:Client-GUI-Sencha-devon4Sencha-test[Test]
+- link:Client-GUI-Sencha-devon4Sencha-best-practices[Best Practices developing Devon4Sencha apps]
+
+- link:Client-GUI-Sencha-devon4Sencha-tools[Javascript Code Analysis Tools]
+
+- link:Client-GUI-Sencha-devon4Sencha-code-review[How to do effective Devon4Sencha Code Reviews]
+
+- link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
+
+## Appendix
+
+* link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
+* link:devon-guide-working-with-git-and-github[Working with Git and Github]
+* link:devon-guide-devonfw-dist-developers-guide[Devonfw Dist (IDE) Developers Guide]
+* link:devcon-command-reference[Devcon Command Reference]

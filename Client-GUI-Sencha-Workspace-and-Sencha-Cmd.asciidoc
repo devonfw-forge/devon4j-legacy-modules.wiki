@@ -19,7 +19,13 @@ Sencha Cmd is not a must for Devon4sencha development application, but using it 
 
 With http://docs.sencha.com/cmd/5.x/workspaces.html[Sencha Cmd Workspaces] we can share code and packages between Sencha applications. This is useful because Sencha distribution files occupy quite a bit of disk space.
 
-The easiest way to create a Sencha CMD workspace for your application is simply copying the example workspace of devon4sencha (copy the complete directory at `workspaces\examples\devon4sencha` into `workspaces\main\<NAME OF YOUR PROJECT>` and delete the example application's directory called `ExtSample`.
+
+image::images/devconlogo_imgonly.png[,width="50"]
+.*Using devcon*
+[NOTE]
+You can create a new Sencha workspace using devcon with the `devon sencha workspace` command link:devcon-command-reference#sencha-workspace[learn more here]
+
+The easiest way to manually create a Sencha CMD workspace for your application is simply copying the example workspace of devon4sencha (copy the complete directory at `workspaces\examples\devon4sencha` into `workspaces\main\<NAME OF YOUR PROJECT>` and delete the example application's directory called `ExtSample`.
 
 You can also create a workspace from scratch:
 

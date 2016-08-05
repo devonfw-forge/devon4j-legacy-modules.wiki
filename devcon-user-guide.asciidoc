@@ -1,13 +1,38 @@
 :toc: macro
 toc::[]
 
-
-
 = Devcon User Guide
 
-The Devon Console, Devcon, is a cross-platform command line tool running on the JVM that provides many automated tasks around the full life-cycle of Devon applications, from installing the basic working environment and generating a new project, to running a test server and deploying an application to production.
+image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="https://github.com/devonfw/devon-guide/wiki/images/devconlogo_full.png"]
+
+The Devon Console, *Devcon*, is a cross-platform command line tool running on the JVM that provides many automated tasks around the full life-cycle of Devon applications, from installing the basic working environment and generating a new project, to running a test server and deploying an application to production.
 
 Devcon is the easiest way to use Devonfw. With a focus on project automation, easy command execution and declarative configuration, it gets out of your way and lets you focus on your code.
+
+== Requirements
+
+You will need to have a Java JDK 1.7 or 1.8 installed on your system. It is *not* necessary to use the Devonfw Distribution as Devcon can be used independently from that environment. You might even want to use Devcon itself to download & extract the Devon Distribution zip file to and on your system! (see down...) 
+
+== Getting started: download Devcon
+
+To get started with Devcon you will need to http://devonfw.github.io/download/devcon/devcon.jar[*download the Devoncon jar from the devonfw repository*]. After downloading, enter a console/commandline (on Windows: CMD or Powershell), navigate ("cd") to the folder where you´ve downloaded the jar file and execute the following command:
+
+[source,bash]
+----
+java -jar decvon.jar system install 
+----
+
+This will install the devcon binaries to a folder _'.devcon'_ in your _'%HOME%'_ directory. Devcon is now added to the _'%PATH%'_ environment variable on you system, allowing to execute it directly from the console. However, after installation on Windows you´ll need to close the console and open it again in order for this to work (only the first time, of course).
+
+After installation, you have two commands available. Try either one, or both of
+
+[source,bash]
+----
+devon  doc userguide
+devcon doc userguide
+----
+
+to open up the Devcon user guide in your default system web browser. The commands 'devon' and 'devcon' can be used interchangeably. 
 
 == Devcon structure
 
@@ -69,6 +94,7 @@ where:
 As we mentioned before from the point of view of the commands we have two types of parameters: the mandatory parameters and the optional parameters. 
 The mandatory parameters must be provided by the user specifying the parameter identifier and the value in the command line. The optional parameters must be also provided to the app but, if the user do not specify it, devcon will try to find the parameter value in a related configuration file. In case the parameter is not defined either the command line or in the configuration file devcon will prompt the user for the parameter value.
 
+//////////////////////////////////////////
 ==== Optional parameters in _devon.json_ file
 
 In the case of the optional parameters if we don't specify the value when launching the command devcon will search for a _devon.json_ file in order to find the value of the optional parameter. Devcon will start searching from the directory from which the command has been launched and will climb the directory tree until the config file is found.
@@ -129,6 +155,7 @@ Finally if the signature parameter is not defined in the _devon.json_ file or th
 c:\MyProject\test>devon foo saySomething -message hello
 Please introduce the value for missing parameter signature:|
 ----
+//////////////////////////////////////////
 
 === Global parameters
 
@@ -211,7 +238,7 @@ This is a simple option that returns the devcon running version and is defined w
 D:\>devon -v
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
-devcon v.0.1.0
+devcon v.1.0.0
 ----
 
 [source,batch]
@@ -219,7 +246,7 @@ devcon v.0.1.0
 D:\>devon foo saySomething -message hello -signature John -v
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
-devcon v.0.1.0
+devcon v.1.0.0
 ----
 
 == First steps with devcon
@@ -298,285 +325,6 @@ D:\>devon dist install -user john -password 1234 -path D:\Temp\MyDistribution -t
 
 Regarding the order of the command parameters, devcon will order them internally so we don't have to concern about that point and we can specify them in the order we want, the only requirement is that all mandatory parameters are provided.
 
+==  Devon Command Reference
 
-== Modules
-
-In the introduction of this guide we mentioned that Devcon is a tool based on modules that group commands so the different functionalities are stored in these modules that act as utilities containers.
-The first version of devcon has been released with the following modules
-
-- dist
-
-- doc
-
-- github
-
-- help
-
-- sencha
-
-- workspace
-
-but in your current Devcon version more modules may have been included. You can list them using the option 
-
-[source,batch]
-----
-devon -h 
-----
-
-=== dist
-
-The _dist_ module is responsible for the tasks related with the distribution which means all the functionalities surrounding the configuration of the Devon distribution, including the obtention of the distribution itself.
-The module _dist_ consists of two parameters: _install_ and _s2_.
-
-==== dist install
-
-The _install_ command downloads a distribution from a Team Forge repository and after that extracts the file in a location defined by the user.
-
-===== _dist install_ requirements
-
-A user with permissions to download files from Team Forge repository.
-
-===== _dist install_ parameters
-
-The _install_ parameter needs four parameters to work properly:
-
-- *user*: a Team Forge user with permissions to download files from the repository at least.
-
-- *password*: the Team Forge user password.
-
-- *path*: the path where the distribution must be downloaded.
-
-- *type*: the type of distribution. The options are _'oaspide'_ to download a oasp4j based distribution or _'devondist'_ to download a Devon based distribution.
-
-===== _dist install_ example of usage
-A simple example of usage for this command would be the following
-
-[source,batch]
----
-D:\>devon dist install -user john -password 1234 -path D:\Temp\MyDistribution -type devondist
-Hello, this is Devcon!
-Copyright (c) 2016 Capgemini
-[INFO] installing distribution...
-[INFO] Downloading Devon-dist_2.0.0.7z (876,16MB). It may take a few minutes.
-[==========] 100% downloaded
-[INFO] File downloaded successfully.
-[...]
-[INFO] extracting file...
-[INFO] File successfully extracted.
-[INFO] The command INSTALL has finished successfully
-----
-
-You must have in mind that this process can take a while, specially depending on your connection to the internet.
-
-==== dist s2
-
-The _s2_ command has been developed to automate the configuration process to use Devon as a Shared Service. This configuration is based on launching two scripts included in the Devon distributions, the _s2-init.bat_ and the _s2-create.bat_.
-The _*s2-init.bat*_ is responsible for configuring the _settings.xml_ file (located in the _conf/.m2_ directory). Basically enables the connection of _Maven_ with the _Artifactory_ repository, where the Devon IP modules are stored, and adds the user credentials for this connection.
-
-The _*s2-create.bat*_ creates a new project in the workspace of the distribution, and does a checkout of a Subversion repository inside this new project. Finally the script creates a Eclipse _.bat_ starter related to the new project.
-
-===== _dist s2_ requirements
-
-An _Artifactory_ user with permissions to download files from the repository.
-
-A Subversion user with permissions to do the checkout of the project specified in the _url_ parameter.
-
-The command can be launched from any directory within a Devon distribution. The Devon distribution is defined by having a _settings.json_ file located in the _conf_ directory. This file is a JSON object that defines parameters like the version of the distribution or the type which should be _devon-dist_ as is showed below.
-
-[source,json]
-----
-{"version": "2.0.0","type": "devon-dist"}
-----
-
-The command will search for this file to get the root directory where the scripts are located so is necessary to have this file in its correct location.
-
-Apart from this the _settings.xml_ file needs to be compatible with the Shared Services autoconfiguration script (_s2-init.bat_).
- 
-===== _dist s2_ parameters
-
-So the _s2_ command needs six parameters to be able to complete the two phases:
-
-- *artuser*: an Artifactory user with permissions to download files at least.
-
-- *artencpass*: the encrypted password of the Artifactory user (can be obtained from the Artifactory user profile).
-
-- *projectname*: the name for the new project.
-
-- *svnuser*: a user with permissions in the Subversion repository.
-
-- *svnpass*: the password of the Subversion user.
-
-- *svnurl*: the url of the project in the Subversion repository 
-
-===== _dist s2_ example of usage
-
-A simple example of usage for this command would be the following
-
-[source,batch]
-----
-D:\devon-alpha\workspaces>devon dist s2 -projectname TestProject -artuser john -artencpass ZMF4AgyhQ5X6Sr9Bd1ohjWcFjL -svnurl https://coconet...Project/ -svnuser john_svn -svnpass 12345
-Hello, this is Devcon!
-Copyright (c) 2016 Capgemini
-[...]
-[INFO] The checkout has been done successfully.
-[INFO] Creating and updating workspace...
-[...]
-INFO: Completed
-Eclipse preferences for workspace: "TestProject" have been created/updated
-Created eclipse-TestProject.bat
-Finished creating/updating workspace: "TestProject"
-----
-
-After this a new _TestProject_ directory must have been created in the _workspaces_ directory and in the distribution root a new _eclipse-testproject.bat_ script must have been created too.
-
-
-=== doc
-
-With this module we can access in a straightforward way to the documentation to get started with Devon framework. The commands of this module show information related with different components of Devon even opening in the default browser the sites related with them.
-
-- `doc devon`: Opens the Devon site in the default web browser.
-
-- `doc devonguide`: Opens the Devon Guide in the default web browser.
-
-- `doc getstarted`: Opens the 'Getting started' guide of Devon framework.
-
-- `doc links`: Shows a brief description of Devon framework and lists a set of links related to it like the public site, introduction videos, the Yammer group and so forth.
-
-- `doc oasp4jguide`: Opens the OASP4J guide.
-
-- `doc sencha`: Opens the Sencha Ext JS 6 documentation site.  
-
-=== github
-
-This module is implemented to facilitate getting the Github code from OASP4J and Devon repositories. It has only two commands, one to get the OAPS4J code and other to get the Devon code.
-
-==== github oasp4j
-
-This command clones the oasp4j repository to the path that the user specifies in the parameters.
-
-===== _github oasp4j_ parameters
-
-The oasp4j command needs only one parameter:
-
-- *path*: the location where the repository should be cloned.
-
-===== _github oasp4j_ example of usage
-
-A simple example of usage for this command would be the following
-
-[source,batch]
-----
-D:\>devon github oasp4j -path C:\Projects\oasp4j
-----
-
-==== github devoncode
-
-This command clones the Devon repository to the path specified in the path parameter.
-
-===== _github devoncode_ requirements
-
-A github user with download permissions over the Devon repository.
-
-===== _github devoncode_ parameters
-
-The _devoncode_ command needs three parameters:
-
-- *path*: the location where the repository must be cloned.
-
-- *username*: the github user (with permission to download).
-
-- *password*: the password of the github user.
-
-===== _github devoncode_ example of usage
-
-A simple example of usage for this command would be the following
-
-[source,batch]
-----
-D:\>devon github devoncode -path C:\Projects\devon -user John_g -pass 12345
-----
-
-=== help
-
-The help module is responsible for showing the help info to facilitate the user the knowledge to use the tool. It has only one command, the _guide_ command, that doesn't need any parameter and that basically prints a summary of the devcon general usage with a list of the global options and a list with the available modules
-
-==== _help_ example of usage
-
-[source,batch]
-----
-D:\>devon help guide
-Hello, this is Devcon!
-Copyright (c) 2016 Capgemini
-usage: devon <<module>> <<command>> [parameters...]
-Devcon is a command line tool that provides many automated tasks around
-the full life-cycle of Devon applications.
- -h,--help        show help info for each module/command
- -v,--version     show devcon version
-List of available modules:
-> help: This module shows help info about devcon
-> sencha: Sencha related commands
-> dist: Module with general tasks related to the distribution itself
-> doc: Module with tasks related with obtaining specific documentation
-> github: Module to create a new workspace with all default configuration
-> workspace: Module to create a new workspace with all default configuration
-----
-
-If you have follow this guide you can realize that the result is the same that is shown with other options as ```devon``` or ```devon -h```. This is because these options internally are using this module _help_.
-
-=== sencha
-
-_Sencha_ is a pure JavaScript application framework for building interactive cross platform web applications and is the view layer for web applications developed with Devon Framework. This module encapsulates the _Sencha Cmd_ functionality that is a command line tool to automate tasks around _Sencha_ apps.
-
-==== sencha run
-
-This command compiles in DEBUG mode and then runs the internal Sencha web server. Is the equivalent to the _Sencha Cmd_'s ```sencha app watch``` and does not need any parameter.
-
-===== _sencha run_ requirements
-
-We should launch the command from a Devon4Sencha project which is defined by a _devon.json_ file with parameter 'type' setted to 'Devon4Sencha'
-
-[source,json]
-----
-{ "version": "2.0.0",
-  "type":"Devon4Sencha"}
-----
-
-===== _sencha run_ example of usage
-
-A simple example of usage for this command would be the following
-
-[source,batch]
-----
-D:\devon-dist\workspaces\senchaProject>devon sencha run
-----
-
-=== workspace
-
-This module handles all tasks related to distribution workspaces.
-
-==== workspace create
-
-This command automates the creation of new workspaces within the distribution with the default configuration including a new Eclipse _.bat_ starter related to the new project.
-
-===== _workspace create_ parameters
-
-The create command needs two parameters:
-
-- *devonpath*: the path where the devon distribution is located.
-
-- *foldername*: the name for the new workspace.
-
-===== _workspace create_ example of usage
-
-A simple example of usage for this command would be the following
-
-[source,batch]
-----
-D:\>devon workspace create -devonpath C:\MyFolder\devon-dist -foldername newproject
-Hello, this is Devcon!
-Copyright (c) 2016 Capgemini
-[INFO] creating workspace at path D:\devon2-alpha\workspaces\newproject
-[...]
-----
- 
-As a result of that a new folder _newproject_ with the default project configuration should be created in the _C:\MyFolder\devon-dist\workspaces_ directory alongside an _eclipse-newproject.bat_ starter script in the root of the distribution. 
+For a full reference of all available commands in Devcon, see the link:devcon-command-reference[Devcon Command Reference]
