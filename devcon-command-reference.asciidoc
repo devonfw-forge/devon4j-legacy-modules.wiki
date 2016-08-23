@@ -38,7 +38,6 @@ devon -h
 === dist
 
 The _dist_ module is responsible for the tasks related with the distribution which means all the functionalities surrounding the configuration of the Devon distribution, including the obtention of the distribution itself.
-The module _dist_ consists of two parameters: _install_ and _s2_.
 
 ==== dist install
 
@@ -101,20 +100,20 @@ The _init_ parameter needs one parameter to work properly:
 The _s2_ command has been developed to automate the configuration process to use Devon as a Shared Service. This configuration is based on launching two scripts included in the Devon distributions, the _s2-init.bat_ and the _s2-create.bat_.
 The _*s2-init.bat*_ is responsible for configuring the _settings.xml_ file (located in the _conf/.m2_ directory). Basically enables the connection of _Maven_ with the _Artifactory_ repository, where the Devon IP modules are stored, and adds the user credentials for this connection.
 
-The _*s2-create.bat*_ creates a new project in the workspace of the distribution, and does a checkout of a Subversion repository inside this new project. Finally the script creates a Eclipse _.bat_ starter related to the new project.
+The _*s2-create.bat*_ creates a new project in the workspace of the distribution, and optionally does a checkout of a Subversion repository inside this new project. Finally the script creates a Eclipse _.bat_ starter related to the new project.
 
 ===== _dist s2_ requirements
 
-An _Artifactory_ user with permissions to download files from the repository.
-
-A Subversion user with permissions to do the checkout of the project specified in the _url_ parameter.
-
-The command can be launched from any directory within a Devon distribution. The Devon distribution is defined by having a _settings.json_ file located in the _conf_ directory. This file is a JSON object that defines parameters like the version of the distribution or the type which should be _devon-dist_ as is showed below.
+- The command can be launched from any directory within a Devon distribution version 2.0.1 or higher. The Devon distribution is defined by having a _settings.json_ file located in the _conf_ directory. This file is a JSON object that defines parameters like the version of the distribution or the type which should be _devon-dist_ as is showed below.
 
 [source,json]
 ----
-{"version": "2.0.0","type": "devon-dist"}
+{"version": "2.0.1","type": "devon-dist"}
 ----
+
+- An _Artifactory_ user with permissions to download files from the repository.
+
+- In case the optional checkout A Subversion user with permissions to do the checkout of the project specified in the _url_ parameter.
 
 The command will search for this file to get the root directory where the scripts are located so is necessary to have this file in its correct location.
 
@@ -124,25 +123,53 @@ Apart from this the _settings.xml_ file needs to be compatible with the Shared S
 
 So the _s2_ command needs six parameters to be able to complete the two phases:
 
-- *artuser*: an Artifactory user with permissions to download files at least.
+- *user*: the userId for Artifactory provided by S2 for the project.
 
-- *artencpass*: the encrypted password of the Artifactory user (can be obtained from the Artifactory user profile).
+- *pass*: the password for Artifactory.
+
+- *engagementname*: the name of the repository for the engagement.
+
+- *ciaas*: if the settings.xml must be configured for CIaaS user must set this as TRUE. Is an optional parameter with FALSE as default value.
 
 - *projectname*: the name for the new project.
 
-- *svnuser*: a user with permissions in the Subversion repository.
+- *svnuser*: the user for the SVN.
 
-- *svnpass*: the password of the Subversion user.
+- *svnpass*: the password for the SVN.
 
-- *svnurl*: the url of the project in the Subversion repository 
+- *svnurl*: the url for the SVN provided by S2.
 
 ===== _dist s2_ example of usage
 
-A simple example of usage for this command would be the following
+A simple example of usage for this command would be the followings:
+
+If we only want to configure the _settigs.xml_ file without using the svn option the simplest usage would be
 
 [source,batch]
 ----
-D:\devon-alpha\workspaces>devon dist s2 -projectname TestProject -artuser john -artencpass ZMF4AgyhQ5X6Sr9Bd1ohjWcFjL -svnurl https://coconet...Project/ -svnuser john_svn -svnpass 12345
+D:\devon-dist\workspaces>devon dist s2 -user john -pass ZMF4AgyhQ5X6Sr9Bd1ohjWcFjL -engagementname myEngagement -projectname TestProject
+Hello, this is Devcon!
+Copyright (c) 2016 Capgemini
+[...]
+INFO: Completed
+Eclipse preferences for workspace: "TestProject" have been created/updated
+Created eclipse-TestProject.bat
+Finished creating/updating workspace: "TestProject"
+----
+
+After this the `conf/.m2/settings.xml` file should have been configured and a new (and empty) _TestProject_ directory must have been created in the _workspaces_ directory and in the distribution root a new _eclipse-testproject.bat_ script must have been created too.
+
+We also can get the same result and configure the _settings.xml_ for CIaaS using the _ciaas_ parameter
+[source,batch]
+----
+D:\devon-dist\workspaces>devon dist s2 -user john -pass ZMF4AgyhQ5X6Sr9Bd1ohjWcFjL -engagementname myEngagement -projectname TestProject -ciaas true
+----
+
+Using the svn option to automate the check out from the repository the usage would be
+
+[source,batch]
+----
+D:\devon-dist\workspaces>devon dist s2 -user john -pass ZMF4AgyhQ5X6Sr9Bd1ohjWcFjL -engagementname myEngagement -projectname TestProject -svnurl https://coconet...Project/ -svnuser john_svn -svnpass 12345
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 [...]
@@ -155,7 +182,7 @@ Created eclipse-TestProject.bat
 Finished creating/updating workspace: "TestProject"
 ----
 
-After this a new _TestProject_ directory must have been created in the _workspaces_ directory and in the distribution root a new _eclipse-testproject.bat_ script must have been created too.
+After this the `conf/.m2/settings.xml` file should have been configured and a new _TestProject_ directory must have been created in the _workspaces_ directory with all the files checked out from the svn repository and in the distribution root a new _eclipse-testproject.bat_ script must have been created too.
 
 
 === doc
@@ -188,22 +215,43 @@ The oasp4j command needs only one parameter:
 
 - *path*: the location where the repository should be cloned.
 
+- *proxyHost*: Host parameter for optional Proxy configuration.
+
+- *proxyPort*: Port parameter for optional Proxy configuration.
+
+
 ===== _github oasp4j_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
+D:\Projects\oasp4j>devon github oasp4j
+----
+
+Or using the *-path* parameter
+[source,batch]
+----
 D:\>devon github oasp4j -path C:\Projects\oasp4j
 ----
+
+Also we can define, if necessary, a proxy configuration. The following example shows how configure the connection for Capgemini's proxy in Europe
+
+[source, bath]
+----
+D:\Projects\oasp4j>devon github oasp4j -proxyHost 1.0.5.10 -proxyPort 8080
+----
+
 
 ==== github devoncode
 
 This command clones the Devon repository to the path specified in the path parameter.
 
+
 ===== _github devoncode_ requirements
 
 A github user with download permissions over the Devon repository.
+
 
 ===== _github devoncode_ parameters
 
@@ -215,6 +263,11 @@ The _devoncode_ command needs three parameters:
 
 - *password*: the password of the github user.
 
+- *proxyHost*: Host parameter for optional Proxy configuration.
+
+- *proxyPort*: Port parameter for optional Proxy configuration.
+
+
 ===== _github devoncode_ example of usage
 
 A simple example of usage for this command would be the followingdevon
@@ -222,6 +275,13 @@ A simple example of usage for this command would be the followingdevon
 [source,batch]
 ----
 D:\>devon github devoncode -path C:\Projects\devon -user John_g -pass 12345
+----
+
+Also we can define, if necessary, a proxy configuration. The following example shows how configure the connection for Capgemini's proxy in Europe
+
+[source, bath]
+----
+D:\>devon github devoncode -path C:\Projects\devon -user John_g -pass 12345 -proxyHost 1.0.5.10 -proxyPort 8080
 ----
 
 === help
@@ -315,19 +375,7 @@ With this command the user can run a server project application from the embedde
 
 ===== _oasp4j run_ requirements
 
-The _pom.xml_ of the core project of the server app must be configured with the _spring-boot-maven-plugin_.
-
-[source,xml]
-----
-<plugin>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-maven-plugin</artifactId>
-    <configuration>
-        <executable>true</executable>
-        <mainClass>io.devon.application.MyApp.SpringBootApp</mainClass>
-    </configuration>
-</plugin>
-----
+The command can be launched within a Devon distribution version 2.0.1 or higher. Also verify that your _oasp4j_ application has the devon.json file well configured.
 
 ===== _oasp4j run_ parameters
 
@@ -572,7 +620,7 @@ D:\devon-dist>devon oasp4js run -clientpath D:\devon-dist\workspaces\MyOasp4jsAp
 
 In both cases after launching the command a browser should be opened and will show the welcome page of the _oasp4js_ app.
 
-//////////////////////////////////////////
+
 === project
 
 The _project_ module groups the funcionalities related to the combined server + client projects.
@@ -599,7 +647,7 @@ Basically this command needs the same paremeters as the 'subcommands' that is us
 
 - *clientpath*: the path to locate the client app. Current directory if not provided.
 
-- *gituser* and * gitpassword*: only required if the clienttype is _devon4sencha_. These are the credentials to download the _devon4sencha_ repository from github. You can get more details in the 'sencha workspace' command reference in this document.
+- *createsenchaws*: is an optional parameter that indicates if the Sencha workspace needs to be created (by default its value is FALSE).
 
 ===== _project create_ example of usage
 
@@ -657,9 +705,23 @@ As you can see the 'projects' property points to the 'subprojects' created. In c
 ----
 {"version": "2.0.1",
 "type":"COMBINED",
-"projects":["myServerApp", "D:\devon-dist\otherDirectory\myClientApp"]
+"projects":["myServerApp", "D:\\devon-dist\\otherDirectory\\myClientApp"]
 }
 ----
+
+Other possible usages
+
+- `D:\devon-dist\TEST>devon project create -servername sss -groupid com.cap -packagename com.cap.sss -version 1.0 -clientname ccc -clienttype devon4sencha -clientpath D:\devon-dist\TESTB`
+
+  Will create a server app (sss) in current directory and a Sencha app in the TESTB directory (that must be a Sencha workspace)
+
+- `D:\devon-dist\TEST>devon project create -servername sss -groupid com.cap -packagename com.cap.sss -version 1.0 -clientname ccc -clienttype devon4sencha -clientpath D:\devon-dist\TESTB -createsenchaws true`
+
+  Will create a server app (sss) in current directory and a Sencha workspace with a Sencha app inside in the TESTB directory.
+
+- `D:\devon-dist\TEST>devon project create -servername sss -groupid com.cap -packagename com.cap.sss -version 1.0 -clientname ccc -clienttype devon4sencha`
+
+  Will create a server app (sss) and a Sencha workspace with a Sencha app inside, all in current directory.
 
 ==== project build
 
@@ -775,13 +837,17 @@ D:\devon-dist>devon project deploy -path D:\devon-dist\workspaces\MyCombinedProj
 
 ==== project run
 
-This command  runs the server & client project(unified build) in debug mode that is separate client and spring boot server. 
+This command  runs the server & client project(unified build) in debug mode that is separate client and spring boot server.
+
+==== _project run_ requirements
+
+Please verify the _oasp4j run_ and _oasp4js run_ or _sencha run_ requirements. 
 
 ==== _project run_ parameters
 
 - *clienttype* : This parameter shows which type of client is integrated with server i.e oasp4js or sencha and its a mandatory parameter
 
-- *clientport* : user can provide configured port if client type is Sencha.
+- *clienttype* : the type of the client app ('oasp4js' or 'devon4sencha').
 
 - *clientpath* : Location of the oasp4js app.
 
@@ -810,7 +876,7 @@ Starting application
 
 After launching the command, a browser should be opened and will show the welcome page of the oasp4js app.
 
-//////////////////////////////////////////
+
 
 === sencha
 
@@ -851,15 +917,15 @@ We will need a Github user with permissions to clone the _devon4sencha_ reposito
 
 The _sencha workspace_ command needs five parameters and four of them are mandatory.
 
-- *workspacename*: the name for the Sencha workspace.
-
-- *workspacepath*: the location where the workspace should be created. This parameter is optional and if the user does not provide it devcon will take the current directory as the location for the Sencha workspace.
+- *path*: the location where the workspace should be created. This parameter is optional and if the user does not provide it devcon will take the current directory as the location for the Sencha workspace.
 
 - *username*: the github user with permission to download the _devon4sencha_ repository.
 
 - *password*: the password of the github user.
 
-- *gitFolder*: the GIT BIN/CMD folder in the user's machine where the git executable is present.
+- *proxyHost*: Host parameter for optional Proxy configuration.
+
+- *proxyPort*: Port parameter for optional Proxy configuration.
 
 ===== _sencha workspace_ example of usage
 
@@ -867,14 +933,21 @@ A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\>devon sencha workspace -projectname MySenchaWorkspace -workspacepath D:\MyProject -username john -password 1234 -gitFolder "C:\Program Files\Git\mingw64\libexec\git-core"
+D:\>devon sencha workspace -path D:\MyProject -username john -password 1234
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 Cloning into 'D:\MyProject\MySenchaWorkspace'...
 Having repository: D:\MyProject\MySenchaWorkspace\.git
 ----
 
-So after that we will have a sencha workspace called _MySenchaWorkspace_ located in the _D:\MyProject_ directory.
+So after that we will have a sencha workspace located in the _D:\MyProject_ directory.
+
+Also we can define, if necessary, a proxy configuration. The following example shows how to configure the connection for Capgemini's proxy in Europe
+
+[source,batch]
+----
+D:\>devon sencha workspace -path D:\MyProject -username john -password 1234 -proxyHost 1.0.5.10 -proxyPort 8080
+----
 
 ==== sencha copyworkspace
 
@@ -1021,7 +1094,37 @@ This module contains system wide commands related to devcon.
 
 This command installs devcon on user's HOME directory or at an alternative path provided by user.
 
+It should be used as a very first step to install Devcon, link:devcon-user-guide#getting-started-download-devcon[see more here]
 
+[source,batch]
+----
+> java -jar devcon.jar system install
+----
 
+If you are behind a proxy you must configure the connection using the optional parameters *-proxyHost* and *-proxyPort*. In following example we show how to use the _system install_ command for Capgemini's proxy in Europe
 
+[source,batch]
+----
+> java -jar devcon.jar system install -proxyHost 1.0.5.10 -proxyPort 8080 
+----
+
+==== system update
+
+Launching this command the user can update the Devcon version installed to the last version available.
+
+===== _system update_ example of usage
+
+A simple example of usage for this command would be the following
+
+[source,batch]
+----
+D:\>devon system update
+----
+
+As occurs with the _system install_ command, if you are behind a proxy you will need to use the optional parameters *-proxyHost* and *-proxyPort* to configure the connection. The following example shows how to configure the _system update_ with the Capgemini's proxy in Europe
+
+[source,batch]
+----
+D:\>devon system update -proxyHost 1.0.5.10 -proxyPort 8080
+----
 
