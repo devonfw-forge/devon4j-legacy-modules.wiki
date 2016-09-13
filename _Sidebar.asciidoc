@@ -72,3 +72,4 @@
 * link:devon-guide-working-with-git-and-github[Working with Git and Github]
 * link:devon-guide-devonfw-dist-developers-guide[Devonfw Dist (IDE) Developers Guide]
 * link:devcon-command-reference[Devcon Command Reference]
+* link:https://github.com/devonfw/devon/wiki/Porting-IDE-to-Eclipse-Neon-Version[Porting to Eclipse
