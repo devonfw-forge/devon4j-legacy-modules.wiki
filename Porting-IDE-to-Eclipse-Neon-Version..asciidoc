@@ -3,8 +3,11 @@ toc::[]
 
 = Porting of Eclipse to Eclipse Neon Version.
 
+* Download the last stable version of IDE from https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here].
+
 * Download eclipse from http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/neonr[here] according to OS.
 
 * Once installer is downloaded , double click it and click run.
 
-* 
+* Please follow the steps as shown in below images.
+
