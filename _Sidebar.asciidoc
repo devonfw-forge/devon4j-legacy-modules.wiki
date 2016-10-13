@@ -54,8 +54,8 @@
 * link:Client-GUI-Sencha-Forms[Forms]
 * link:Client-GUI-Sencha-cors[CORS & protection against Cross Site Scription (XSS)]
 * link:Client-GUI-Sencha-security[Security]
-* link:Client-GUI-Sencha-theming[Sencha Theming]
-* link:Client-GUI-Sencha-error-processing[Error processing]
+* link:Client-GUI-Sencha-theming[Sencha Theming] 
+* link:Client-GUI-Sencha-error-processing[Error processing] 
 * link:Client-GUI-Sencha-i18n[Internationalization]
 
 == Devon4Sencha Cookbook
@@ -66,10 +66,32 @@
 * link:Client-GUI-Sencha-devon4Sencha-code-review[How to do effective Devon4Sencha Code Reviews]
 * link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
 
+== Client GUI Angular
+
+* link:Client-GUI-Angular-Introduction-to-oasp4js[Introduction to OASP4JS]
+
+* link:Client-GUI-Angular-Application-Template-Structure[OASP4JS Application Template Structure]
+
+* link:Client-GUI-Angular-Adding-Business-Module[Adding Business Module]
+
+* link:Client-GUI-Angular-ngmodules[OASP4JS ng-modules]
+
+* link:Client-GUI-Angular-Create-New-oasp4js-Application[Create New OASP4JS Application]
+
+* link:Client-GUI-Angular-Implementing-CRUD[Implementing a CRUD]
+
+== OASP4JS Cookbook
+
+* link:Client-GUI-Angular-Code-Conventions[OASP4JS Code Conventions]
+
+* link:Client-GUI-Angular-Providing-Accessibility[Providing Accessibility]
+
+* link:Client-GUI-Angular-Gulp-Tasks[Gulp Tasks]
+
 == Appendix
 
 * link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
 * link:devon-guide-working-with-git-and-github[Working with Git and Github]
 * link:devon-guide-devonfw-dist-developers-guide[Devonfw Dist (IDE) Developers Guide]
 * link:devcon-command-reference[Devcon Command Reference]
-* link:Porting-IDE-to-Eclipse-Neon-Version[Porting to Eclipse Neon]
+* link:components-list[Components list]

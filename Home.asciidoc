@@ -1,6 +1,6 @@
 # Devonfw Guide
 
-*version 2.0.3* 
+*version 2.0.5* 
 
 ## Getting Started with the Service Layer 
 
@@ -122,9 +122,32 @@
 
 - link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
 
+## The Presentation Layer: Getting Started with OASP4JS
+
+- link:Client-GUI-Angular-Introduction-to-oasp4js[Introduction to OASP4JS]
+
+- link:Client-GUI-Angular-Application-Template-Structure[OASP4JS Application Template Structure]
+
+- link:Client-GUI-Angular-Adding-Business-Module[Adding Business Module]
+
+- link:Client-GUI-Angular-ngmodules[OASP4JS ng-modules]
+
+- link:Client-GUI-Angular-Create-New-oasp4js-Application[Create New OASP4JS Application]
+
+- link:Client-GUI-Angular-Implementing-CRUD[Implementing a CRUD]
+
+## OASP4JS Cookbook
+
+- link:Client-GUI-Angular-Code-Conventions[OASP4JS Code Conventions]
+
+- link:Client-GUI-Angular-Providing-Accessibility[Providing Accessibility]
+
+- link:Client-GUI-Angular-Gulp-Tasks[Gulp Tasks]
+
 ## Appendix
 
 * link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
 * link:devon-guide-working-with-git-and-github[Working with Git and Github]
 * link:devon-guide-devonfw-dist-developers-guide[Devonfw Dist (IDE) Developers Guide]
 * link:devcon-command-reference[Devcon Command Reference]
+* link:components-list[Components List]
