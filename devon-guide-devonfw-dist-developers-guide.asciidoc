@@ -269,6 +269,10 @@ Download it from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.a
 Once you download it, extract it and then skip *Adding plugins* step, and directly follow step *Adding sample apps* .
 If there are any modifications in scripts etc, put new scripts at appropriate directory and then follow step from *Addition of changeLOG file* till *Upload to Teamforge*.
 
+== Creation of Devon distribution for Linux.
+
+
+
 
 
 
