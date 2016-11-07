@@ -275,19 +275,19 @@ For creation of distribution, you need to have a linux box, where we can downloa
 
 For creating, Linux Devon distribution, we will follow same directory structure as is there for Windows OS.
 
-*1.Download the last oasp IDE*
+==1.Download the last oasp IDE
 
 To create, the new Devon distribution we are going to start from the last OASP-IDE distribution that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here]
 Now we have an OASP .zip file so the next step is to extract the file in a folder of our local machine. After extracting the oasp4j-ide-all.zip we rename it to fit to our new devon version.
 
 
-*2.Download of Scripts*
+==2.Download of Scripts
 
 Just delete, the _scripts_ folder present in downloaded and extracted oasp4j.zip in step 1.
 Now download, linux version of scripts from https://github.com/oasp/oasp4j-ide/tree/master/oasp4j-ide-scripts-linux/src/main/resources[here] .
 
 
-*3.Download of softwares*
+==3.Download of softwares
 
 Delete all contents of _software_ folder present in extracted zip in step 1.
 
