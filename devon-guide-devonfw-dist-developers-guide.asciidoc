@@ -304,6 +304,8 @@ The software package has the following structure:
 ** tomcat
 ** sencha
 ** ant
+** nodejs
+** jasypt
 
 
 So for each software(tool) you have a simple folder inside the +software+ folder that is named after the tool by convention in lowercase. If a tool folder contains a +bin+ folder the +devon distribution+ will automatically add it to the beginning of your +PATH+ variable (in the shell and not in your operating system). The entire concept implies that the tools are portable and do not require a real installation into the operating system . This way you can have multiple instances of the +ide+ "installed" on the same machine for different projects with different versions of the same tools that do not interfere with each other.
