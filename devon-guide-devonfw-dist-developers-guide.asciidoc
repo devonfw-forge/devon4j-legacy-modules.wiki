@@ -325,6 +325,14 @@ The +ide+ requires settings to configure the arbitrary tools. These settings sha
 Please refer this https://github.com/oasp/oasp4j-ide/wiki/guide-settings[page] for more details.
 
 === Creation of Workspace folder
+workspace folder has following layout:
+
+** examples
+** main
+
+_main_ folder contains a folder named _development_ inside it, and development folder conatains _settings_ folder, which is same as one created above.
+
+For the content of examples folder 
 
 
 
