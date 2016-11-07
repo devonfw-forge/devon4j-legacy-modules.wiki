@@ -283,11 +283,36 @@ Now we have an OASP .zip file so the next step is to extract the file in a folde
 
 *2.Download of Scripts*
 
-Just delete, all the scripts present in downloaded and extracted oasp4j.zip in step 1.
-Now download, linux version of scripts from https://github.com/oasp/oasp4j-ide/tree/master/oasp4j-ide-scripts-linux/src/main/resources/scripts[here] and put it in _scripts_ folder.
+Just delete, the _scripts_ folder present in downloaded and extracted oasp4j.zip in step 1.
+Now download, linux version of scripts from https://github.com/oasp/oasp4j-ide/tree/master/oasp4j-ide-scripts-linux/src/main/resources[here] .
 
 
-*3.Download of other scripts in the root folder of distribution*
+*3.Download of softwares*
+
+Delete all contents of _software_ folder present in extracted zip in step 1.
+
+The +distribution+ requires a software package. This section explains how to build one yourself.
+
+== Layout
+The software package has the following structure:
+
+* software
+** eclipse
+** java
+** maven
+** tomcat
+** ...
+
+So for each software(tool) you have a simple folder inside the +software+ folder that is named after the tool by convention in lowercase. If a tool folder contains a +bin+ folder the +devon distribution+ will automatically add it to the beginning of your +PATH+ variable (in the shell and not in your operating system). The entire concept implies that the tools are portable and do not require a real installation into the operating system (e.g. via Windows Registry settings). This way you can have multiple instances of the +ide+ "installed" on the same machine for different projects with different versions of the same tools that do not interfere with each other.
+
+By intension the tool folders do not contain the version of the tool as configurations may refer to tools via their path and the idea is that the software package can be updated easy and smooth.
+
+== Customization of environment
+
+If a tool needs extra initialization, you can create a sh file named "ide-config" inside the tool directory. This file will be called during environment initialization , and allows you to do additional init work, without changing the main  script files.
+
+== Tools
+For most of the tools you just download the official release and add the content to the folder in the layout above (resulting in e.g. +software/maven/bin/mvn+ and NOT +software/maven/apache-maven-3.2.0/bin/mvn+).
 
 
 
