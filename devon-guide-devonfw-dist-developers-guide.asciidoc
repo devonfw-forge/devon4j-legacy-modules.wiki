@@ -301,11 +301,13 @@ The software package has the following structure:
 ** java
 ** maven
 ** tomcat
-** ...
+** sencha
+** ant
 
-So for each software(tool) you have a simple folder inside the +software+ folder that is named after the tool by convention in lowercase. If a tool folder contains a +bin+ folder the +devon distribution+ will automatically add it to the beginning of your +PATH+ variable (in the shell and not in your operating system). The entire concept implies that the tools are portable and do not require a real installation into the operating system (e.g. via Windows Registry settings). This way you can have multiple instances of the +ide+ "installed" on the same machine for different projects with different versions of the same tools that do not interfere with each other.
 
-By intension the tool folders do not contain the version of the tool as configurations may refer to tools via their path and the idea is that the software package can be updated easy and smooth.
+So for each software(tool) you have a simple folder inside the +software+ folder that is named after the tool by convention in lowercase. If a tool folder contains a +bin+ folder the +devon distribution+ will automatically add it to the beginning of your +PATH+ variable (in the shell and not in your operating system). The entire concept implies that the tools are portable and do not require a real installation into the operating system . This way you can have multiple instances of the +ide+ "installed" on the same machine for different projects with different versions of the same tools that do not interfere with each other.
+
+By intention the tool folders do not contain the version of the tool as configurations may refer to tools via their path and the idea is that the software package can be updated easy and smooth.
 
 === Customization of environment
 
@@ -313,6 +315,10 @@ If a tool needs extra initialization, you can create a sh file named "ide-config
 
 === Tools
 For most of the tools you just download the official release and add the content to the folder in the layout above (resulting in e.g. +software/maven/bin/mvn+ and NOT +software/maven/apache-maven-3.2.0/bin/mvn+).
+Download all the softwares mentioned above, from official website of each and put it in software folder.
+
+
+
 
 
 
