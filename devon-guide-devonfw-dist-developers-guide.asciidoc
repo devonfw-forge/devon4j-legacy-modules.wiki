@@ -271,6 +271,15 @@ If there are any modifications in scripts etc, put new scripts at appropriate di
 
 == Creation of Devon distribution for Linux.
 
+For creation of distribution, you need to have a linux box, where we can download and install softwares for linux version and test.
+
+For creating, Linux Devon distribution, we will follow same directory structure as is there for Windows OS.
+
+*1. Download the last oasp IDE *
+
+To create, the new Devon distribution we are going to start from the last OASP-IDE distribution that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here]
+Now we have an OASP .zip file so the next step is to extract the file in a folder of our local machine. After extracting the oasp4j-ide-all.zip we rename it to fit to our new devon version.
+
 
 
 
