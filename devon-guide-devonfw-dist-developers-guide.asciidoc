@@ -293,7 +293,7 @@ Delete all contents of _software_ folder present in extracted zip in step 1.
 
 The +distribution+ requires a software package. This section explains how to build one yourself.
 
-==== Layout
+*Layout*
 The software package has the following structure:
 
 * software
