@@ -332,7 +332,7 @@ workspace folder has following layout:
 
 _main_ folder contains a folder named _development_ inside it, and development folder conatains _settings_ folder, which is same as one created above.
 
-For the content of examples folder , please follow the above https://github.com/devonfw/devon/wiki/devon-guide-devonfw-dist-developers-guide#adding-sample-apps [section]
+For the content of examples folder , please follow the above https://github.com/devonfw/devon/wiki/devon-guide-devonfw-dist-developers-guide#adding-sample-apps[section]
 
 
 
