@@ -293,7 +293,7 @@ Delete all contents of _software_ folder present in extracted zip in step 1.
 
 The +distribution+ requires a software package. This section explains how to build one yourself.
 
-== Layout
+=== Layout
 The software package has the following structure:
 
 * software
@@ -307,11 +307,11 @@ So for each software(tool) you have a simple folder inside the +software+ folder
 
 By intension the tool folders do not contain the version of the tool as configurations may refer to tools via their path and the idea is that the software package can be updated easy and smooth.
 
-== Customization of environment
+=== Customization of environment
 
 If a tool needs extra initialization, you can create a sh file named "ide-config" inside the tool directory. This file will be called during environment initialization , and allows you to do additional init work, without changing the main  script files.
 
-== Tools
+=== Tools
 For most of the tools you just download the official release and add the content to the folder in the layout above (resulting in e.g. +software/maven/bin/mvn+ and NOT +software/maven/apache-maven-3.2.0/bin/mvn+).
 
 
