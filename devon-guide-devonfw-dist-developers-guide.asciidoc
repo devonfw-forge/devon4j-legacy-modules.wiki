@@ -283,8 +283,15 @@ Now we have an OASP .zip file so the next step is to extract the file in a folde
 
 *2.Download of Scripts*
 
-Just delete, all the scripts present in downloaded oasp4j.zip in step 1.
+Just delete, all the scripts present in downloaded and extracted oasp4j.zip in step 1.
 Now download, linux version of scripts from https://github.com/oasp/oasp4j-ide/tree/master/oasp4j-ide-scripts-linux/src/main/resources/scripts[here] and put it in _scripts_ folder.
+
+
+*3.Download of other scripts in the root folder of distribution*
+
+
+
+
 
 
 
