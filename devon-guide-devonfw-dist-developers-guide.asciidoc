@@ -318,6 +318,10 @@ If a tool needs extra initialization, you can create a sh file named "ide-config
 For most of the tools you just download the official release and add the content to the folder in the layout above (resulting in e.g. +software/maven/bin/mvn+ and NOT +software/maven/apache-maven-3.2.0/bin/mvn+).
 Download all the softwares mentioned above, from official website of each and put it in software folder.
 
+== Creation of settings folder
+
+
+
 
 
 
