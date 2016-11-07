@@ -318,7 +318,15 @@ If a tool needs extra initialization, you can create a sh file named "ide-config
 For most of the tools you just download the official release and add the content to the folder in the layout above (resulting in e.g. +software/maven/bin/mvn+ and NOT +software/maven/apache-maven-3.2.0/bin/mvn+).
 Download all the softwares mentioned above, from official website of each and put it in software folder.
 
-== Creation of settings folder
+=== Creation of settings folder
+
+The +ide+ requires settings to configure the arbitrary tools. These settings shall be distributed and maintained via the version-control-system (e.g. http://git-scm.com/[git]) of your project. To get an initial set of these settings we provide the https://github.com/oasp/oasp4j-ide/tree/master/oasp4j-ide-settings[oasp4j-settings] as an initial script package that you can download from http://search.maven.org/#search|ga|1|a%3A%22oasp4j-ide-settings%22[here].
+
+Please refer this https://github.com/oasp/oasp4j-ide/wiki/guide-settings[page] for more details.
+
+=== Creation of Workspace folder
+
+
 
 
 
