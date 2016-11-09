@@ -23,6 +23,16 @@ image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png
 
 
 
+image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png["Go to Installed Jres",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png"]
+
+
+image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png["Browse for java7",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png"]
+
+
+
+
+
+
 
 
 
