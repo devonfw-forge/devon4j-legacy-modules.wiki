@@ -14,7 +14,21 @@ We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE, so
 One can download java7 from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html[here].
 Follow the instructions, when you run .exe, and get java7 in a desired location by changing the directory while set up, if one wants to.
 
-. 
+. Change "installed jre" in eclipse
+
+When you open eclipse, follow steps mentioned below in screenshots:
+
+image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png["Go to Preferences",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png"]
+
+
+
+
+
+
+
+
+
+
 
 
 
