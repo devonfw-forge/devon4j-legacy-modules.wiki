@@ -10,5 +10,12 @@ We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE, so
 
 == Steps for using JAVA7
 
+. Download JAVA7
+One can download java7 from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html[here].
+Follow the instructions, when you run .exe, and get java7 in a desired location by changing the directory while set up, if one wants to.
+
+. 
+
+
 
 
