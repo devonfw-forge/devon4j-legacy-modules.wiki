@@ -32,6 +32,28 @@ image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png["Apply changes",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png"]
 
 
+After following above instructions, you can import projects or create new ones, all will be built using java7 and not java8.
+
+== Steps for using java8
+With java8, all projects build and run fine. You don't need to do anything extra. You can use distribution as is.
+
+== Using Tomcat8
+
+As mentioned earlier in the guide, by default distribution comes with _Tomcat8_, so no changes required to run apllications with _tomcat8_.
+
+== Using Tomcat7 for deploying.
+
+So, you can download tomcat externally and deploy .war on it.
+For more information on this ,please visit https://github.com/devonfw/devon-guide/wiki/getting-started-deployment-on-tomcat#deploy-on-tomcat-7[this link].
+
+== Linux and Windows Compatibility
+
+So the above mentioned steps for usage of _java7 and tomcat7_ can be used for Windows OS distribution as well as for Linux distribution.
+
+Linux and Windows distribution works by default on *JAVA8* and *TOMCAT8*.
+
+
+
 
 
 
