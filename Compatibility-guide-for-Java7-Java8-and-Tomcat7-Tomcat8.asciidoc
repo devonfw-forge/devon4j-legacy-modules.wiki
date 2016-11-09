@@ -1,0 +1,8 @@
+:toc: macro
+toc::[]
+
+# Compatibility guide for java and tomcat.
+
+== What this guide contains?
+
+As, we have 
