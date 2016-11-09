@@ -5,4 +5,10 @@ toc::[]
 
 == What this guide contains?
 
-As, we have 
+As, we have migrated to eclipse neon , which mandatorily uses _Java8_ ,if any project or users want to use _JAVA7_, this guide helps them in doing so.
+We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE, so it also describes steps to use _Tomcat7_ with the distributions.
+
+== Steps for using JAVA7
+
+
+
