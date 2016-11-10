@@ -5,18 +5,20 @@ toc::[]
 
 == What this guide contains?
 
-As, we have migrated to eclipse neon , which mandatorily uses _Java8_ ,if any project or users want to use _JAVA7_, this guide helps them in doing so.
-We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE, so it also describes steps to use _Tomcat7_ with the distributions.
+As we have migrated to eclipse neon , which mandatorily uses _Java8_ ,if any project or users want to use _JAVA7_, this guide helps them in doing so.
+We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE. So it also describes steps to use _Tomcat7_ with the distributions.
 
-== Steps for using JAVA7
+== Using JAVA7
 
-. Download JAVA7
+. Download JAVA7.
 One can download java7 from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html[here].
-Follow the instructions, when you run .exe, and get java7 in a desired location by changing the directory while set up, if one wants to.
+Once java7 is downloaded,run .exe and follow instructions.
 
 . Change "installed jre" in eclipse
 
-When you open eclipse, follow steps mentioned below in screenshots:
+When you open eclipse, follow steps mentioned below to change installed jre in preferences :
+
+*Go to Preferences*
 
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png["Go to Preferences",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png"]
 
@@ -36,7 +38,7 @@ image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png
 
 After following above instructions, you can import projects or create new ones, all will be built using java7 and not java8.
 
-== Steps for using java8
+== Using java8
 With java8, all projects build and run fine. You don't need to do anything extra. You can use distribution as is.
 
 == Using Tomcat8
