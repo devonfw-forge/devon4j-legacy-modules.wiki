@@ -10,29 +10,29 @@ We also have integrated _TOMCAT8_ with the devon distribution and oasp4j IDE. So
 
 == Using JAVA7
 
-. Download JAVA7.
+=== Download JAVA7.
 One can download java7 from http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html[here].
 Once java7 is downloaded,run .exe and follow instructions.
 
-. Change "installed jre" in eclipse
+=== Change "installed jre" in eclipse
 
 When you open eclipse, follow steps mentioned below to change installed jre in preferences :
 
-*Go to Preferences
+*1.Go to Preferences*
 
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png["Go to Preferences",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png"]
 
 
-** Go to Installed Jres.
+*2.Go to Installed Jres*
 
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png["Go to Installed Jres",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png"]
 
 
-
+*3.Browse for java7*
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png["Browse for java7",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png"]
 
 
-
+*4. Apply changes*
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png["Apply changes",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png"]
 
 
