@@ -18,7 +18,7 @@ Once java7 is downloaded,run .exe and follow instructions.
 
 When you open eclipse, follow steps mentioned below to change installed jre in preferences :
 
-*1.Go to Preferences*
+===== 1.Go to Preferences
 
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png["Go to Preferences",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png"]
 
