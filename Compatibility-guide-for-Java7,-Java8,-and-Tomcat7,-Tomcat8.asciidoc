@@ -1,7 +1,7 @@
 :toc: macro
 toc::[]
 
-# Compatibility guide for java and tomcat.
+# Compatibility guide for JAVA and TOMCAT
 
 == What this guide contains?
 
@@ -23,36 +23,36 @@ When you open eclipse, follow steps mentioned below to change installed jre in p
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png["Go to Preferences",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-01.png"]
 
 
-*2.Go to Installed Jres*
+==== 2.Go to Installed Jres
 
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png["Go to Installed Jres",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-02.png"]
 
 
-*3.Browse for java7*
+==== 3.Browse for java7
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png["Browse for java7",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-03.png"]
 
 
-*4. Apply changes*
+==== 4. Apply changes
 image::images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png["Apply changes",width="450",link="images/compatibility-guide-for-java7/compatibility-guide-for-java7-04.png"]
 
 
-After following above instructions, you can import projects or create new ones, all will be built using java7 and not java8.
+After following above instructions, you can import projects or create new ones, and build using java7.
 
 == Using java8
-With java8, all projects build and run fine. You don't need to do anything extra. You can use distribution as is.
+One can use distribution as is, and there is no extra configuration needed for java8.
 
 == Using Tomcat8
 
-As mentioned earlier in the guide, by default distribution comes with _Tomcat8_, so no changes required to run apllications with _tomcat8_.
+As mentioned earlier in the guide, distribution comes with _Tomcat8_ by default, so no changes are required to run applications with _tomcat8_.
 
 == Using Tomcat7 for deploying.
 
-So, you can download tomcat externally and deploy .war on it.
-For more information on this ,please visit https://github.com/devonfw/devon-guide/wiki/getting-started-deployment-on-tomcat#deploy-on-tomcat-7[this link].
+You can download tomcat externally and deploy war on it.
+For more information on this ,please visit this https://github.com/devonfw/devon-guide/wiki/getting-started-deployment-on-tomcat#deploy-on-tomcat-7[link].
 
 == Linux and Windows Compatibility
 
-So the above mentioned steps for usage of _java7 and tomcat7_ can be used for Windows OS distribution as well as for Linux distribution.
+So the above mentioned steps on _java7 and tomcat7_ compatibility apply to devonfw distributions of Windows OS as well as  Linux .
 
 Linux and Windows distribution works by default on *JAVA8* and *TOMCAT8*.
 
