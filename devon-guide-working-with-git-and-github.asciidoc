@@ -351,7 +351,7 @@ Before you get started working on an issue, check out the following points:
 * if no milestone was assigned please assign suitable milestone
 * set the issue as done
 
-= Code contribution
+= Code Contribution
 
 We are looking forward to your contribution to OASP4J. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
 
