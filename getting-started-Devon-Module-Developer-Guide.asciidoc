@@ -41,15 +41,13 @@ image::images/devon-module-dev-guide/create-project-eclipse.png["create project 
 Click on Next button.
 
 
-image::images/devon-module-dev-guide/new-maven-project.png
-["create new maven project in eclipse",width="450", link="images/devon-module-dev-guide/new-maven-project.png"]
+image::images/devon-module-dev-guide/new-maven-project.png/["create new maven project in eclipse",width="450", link="images/devon-module-dev-guide/new-maven-project.png"]
 
 Select archetype.
 
 
 
-image::images/devon-module-dev-guide/select-archetype.png
-["select archetype",width="450", link="images/devon-module-dev-guide/select-archetype.png"]
+image::images/devon-module-dev-guide/select-archetype.png/["select archetype",width="450", link="images/devon-module-dev-guide/select-archetype.png"]
 
 For the very first time, when we use archetype in eclipse, it sometimes does not appear in the list of available archetypes.So in that case, use _"add archetype"_ button .
 
