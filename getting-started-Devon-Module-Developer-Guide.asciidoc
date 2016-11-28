@@ -17,12 +17,25 @@ Creating an archetype from an existing project involves three steps:
 * the archetype installation:deployment
 * the archetype usage
 
-*1* Using command prompt  go to directory where project exists ,and then execute command 
+*1.* Using command prompt  go to directory where project exists ,and then execute command 
 mvn archetype:create-from-project
 
 
 
-*2* It then generates the directory tree of the archetype in the target/generated-sources/archetype directory.
+*2.* It then generates the directory tree of the archetype in the target/generated-sources/archetype directory.
+*3.* Then move to that generated directory and call mvn install on the created archetype.
+
+SO, this step, installs created archetype in users local maven repository.
+
+== Usage
+
+We can use created archetype(template) from eclipse as well as command line.
+If one wants to create project using archetype in eclipse, follow below steps:
+
+
+
+
+
 
 
 
