@@ -22,6 +22,7 @@
 * link:getting-started-logic-layer[Logic Layer]
 * link:getting-started-Creating-Rest-Service[Creating Rest Service]
 * link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)]
+* link:getting-started-Devon Module Developer Guide[Devon Module Developer Guide]
 
 == OASP4J Cookbook
 
