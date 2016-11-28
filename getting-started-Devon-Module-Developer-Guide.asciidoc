@@ -7,3 +7,32 @@ Here, we intend to explain, creation of a maven module (devonfw module) , which 
 This is done with usage of maven archetype plugin.
 Please, follow subsequent sections, for creation of same.
 
+== Creation of module template
+
+The maven Archetype Plugin allows the user to create a Maven project from an existing template called an archetype.
+It also allows the user to create an archetype from an existing project.
+
+Creating an archetype from an existing project involves three steps:
+* the archetype resolution
+* the archetype installation:deployment
+* the archetype usage
+
+*1* Using command prompt  go to directory where project exists ,and then execute command 
+mvn archetype:create-from-project
+
+
+
+*2* It then generates the directory tree of the archetype in the target/generated-sources/archetype directory.
+
+
+
+
+
+
+
+
+
+
+
+
+
