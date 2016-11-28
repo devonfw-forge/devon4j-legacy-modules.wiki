@@ -1,0 +1,9 @@
+:toc: macro
+toc::[]
+
+# Devon module Developer's Guide
+
+In this document, we intend to explain, creation of a maven module (devonfw module) , which will serve as template for creating other modules.
+This is done with usage of maven archetype plugin.
+Please, follow subsequent sections, for creation of same.
+
