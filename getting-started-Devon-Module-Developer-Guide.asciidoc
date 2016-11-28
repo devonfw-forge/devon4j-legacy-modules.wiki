@@ -23,6 +23,8 @@ mvn archetype:create-from-project
 
 
 *2.* It then generates the directory tree of the archetype in the target/generated-sources/archetype directory.
+
+
 *3.* Then move to that generated directory and call mvn install on the created archetype.
 
 SO, this step, installs created archetype in users local maven repository.
@@ -31,6 +33,11 @@ SO, this step, installs created archetype in users local maven repository.
 
 We can use created archetype(template) from eclipse as well as command line.
 If one wants to create project using archetype in eclipse, follow below steps:
+
+Go to File-->New-->Create Maven Project
+
+image::images/devon-module-dev-guide/create-project-eclipse.png["create project in eclipse",width="450", link="images/devon-module-dev-guide/create-project-eclipse.png"]
+
 
 
 
