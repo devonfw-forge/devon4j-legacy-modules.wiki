@@ -11,7 +11,7 @@ For more information visit https://en.wikipedia.org/wiki/Active_Directory[wikipe
 
 === Include Winauth in a Devon project
 
-Winauth module provide you a simple authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
+Winauth module provides you a simple authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
 
 ==== Step 1: Add the module dependency
 
@@ -22,13 +22,13 @@ Include the dependency of the module in your pom.xml
 <dependency>
       <groupId>com.capgemini.devonfw.modules</groupId>
       <artifactId>devonfw-winauth</artifactId>
-<version>1.1-SNAPSHOT</version>
+      <version>2.1.0-SNAPSHOT</version>
 </dependency>
 ----
 
 ==== Step 2: Security configuration 
 
-Create a variable of the class AuthenticationManagerAD in general/configuration/WebSecurityConfig.java
+Create a variable of the class _AuthenticationManagerAD_ in `general/configuration/BaseWebSecurityConfig.java`
 
 [source,java]
 ----
@@ -38,7 +38,7 @@ private AuthenticationManagerAD authenticationManagerAD;
 
 ==== Step 3: Define the provider
 
-Add the LDAP provider to the AuthenticationManagerBuilder in the init() method. 
+Also in the `BaseWebSecurityConfig.java` class add the LDAP provider to the AuthenticationManagerBuilder in the `init()` method. 
 
 [source,java]
 ----
@@ -178,7 +178,7 @@ As you can see in the code, you build the user with the Active Directive informa
 You can build this User whatever you want. For e.g. you could use a query to Active Directory (like the example) or a query to your own User database.  
 ====
 
-==== Step 5: Configure the winauth module
+==== Step 5: Configure the LDAP-AD connection
 
 Now we need to configure the LDAP parameters in application.properties. By default the winauth module work with a LDAP Authentication and a query to AD to have the authorization, so we need to define all these properties. If you are using a customized UserDetails without AD query you don't need to define the AD properties. The same happen if you don't use the Role Mapping class.
 
@@ -218,15 +218,15 @@ Now you can run your application and show the login form with the Active Directo
 
 [NOTE]
 ====
-As you can see the property password is encrypt. You can see some information about it https://github.com/devonfw/devon/wiki/encrypting-properties[here]. Also you can put the password without encrypt by default.
+As you can see the property password is encrypt. You can find more information about it https://github.com/devonfw/devon/wiki/encrypting-properties[here]. Also you can put the password without encrypt by default.
 ==== 
 
 === Using the UserDetailsContextMapper with AD
-As is mentioned above you can implement your own UserDetailsContextMapper or use the UserDetailsContextMapper give in this wiki. If you use the last one, you need to keep in a count the next points.
+As is mentioned above you can implement your own _UserDetailsContextMapper_ or use the _UserDetailsContextMapper_ gived in this tutorial. If you use the last one, you need to keep in a count the next points.
 
 ==== Roler/Groups mapper
 
-Winauth include a group mapper that give a simple tool to map the groups of the Active Directory with a roles/groups of your application. To use it you need to configure the mapping just like that:
+Winauth includes a group mapper that gives a simple tool to map the groups of the Active Directory with a roles/groups of your application. To use it you need to configure the mapping just like that:
 
 [source,xml]
 ----
@@ -237,11 +237,11 @@ devon.winauth.groups.GradoA=dlescapgemini.grado-a
 devon.winauth.groups.TESTGROUP=testGroup
 ----
 
-Now, if you ask the server the current user of the application, you will see the user data with him groups. 
+Now, if you ask the server for the current user of the application, you will see the user data with his groups. 
 
 ==== Service CurrentUser
 
-If you use the basic UserDetailsContextMapper that winauth implements, you need to modify the service currentuser in the class general/service/impl/rest/SecurityRestServiceImpl.java. 
+If you use the basic _UserDetailsContextMapper_ that winauth implements, you need to modify the service _currentuser_ in the class `general/service/impl/rest/SecurityRestServiceImpl.java`. 
 
 [source,xml]
 ----
@@ -260,7 +260,7 @@ If you use the basic UserDetailsContextMapper that winauth implements, you need 
 
 [NOTE]
 ====
-You need to import the classes UserData and UserDetailsClientToAD of the winauth module.
+You need to _import_ the classes `UserData` and `UserDetailsClientToAD` of the winauth module.
 ====
 
 == Single Sign On
@@ -271,7 +271,7 @@ For more information visit https://en.wikipedia.org/wiki/Single_sign-on[wikipedi
 
 === Include Winauth SSO in a Devon project
 
-Winauth module provide you a simple SSO authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
+Winauth module provides you a simple SSO authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project you need to follow the next steps:
 
 ==== Step 1: Add the dependency
 
@@ -282,13 +282,13 @@ Include the dependency of the module in your pom.xml
 <dependency>
       <groupId>com.capgemini.devonfw.modules</groupId>
       <artifactId>devonfw-winauth</artifactId>
-      <version>1.1-SNAPSHOT</version>
+      <version>2.1.0-SNAPSHOT</version>
 </dependency>
 ----
 
 ==== Step 2: Configure the security 
 
-Create a variable of the class WinauthSSO in general/configuration/WebSecurityConfig.java
+Create a variable of the class WinauthSSO in `general/configuration/BaseWebSecurityConfig.java`
 
 [source,java]
 ---- 
@@ -314,7 +314,7 @@ private WinauthSSO sso;
 
 ==== Step 3: Define the security entry point and filter
 
-Add the winauth SSO configuration down in the void configure(HttpSecurity) method
+Also in the `BaseWebSecurityConfig.java` class add the winauth SSO configuration down in the void configure(HttpSecurity) method
 
 [source,java]
 ----
@@ -331,16 +331,16 @@ And that's all, now you have a simple SSO Authentication.
 
 [NOTE]
 ====
-We need to be carefully with the service currentuser because SSO by default is not compatible with the information of the class UserDetailsClientTo. You need to adapt this class or use a customized SSO User Details (next chapter in the wiki). 
+We need to be carefully with the service currentuser because SSO by default is not compatible with the information of the `UserDetailsClientTo`class. You need to adapt this class or use a customized SSO User Details (next chapter in the wiki). 
 ====
 
 === Customized Winauth SSO User Details
 
-As you can see with the last steps you have a very simple authentication and authorization with Windows credentials. In the normal scenario you want to implements your own User Details. The simple Devon project is build with a very simple dummy implementation, so we are going to implement a simple User Details for our SSO authentication.
+With the last steps you have a very simple authentication and authorization with Windows credentials. In a standard scenario you may want to implement your own User Details so we are going to show how to implement it for our SSO authentication.
 
 ==== Step 1: Create customized filter
 
-The idea is rebuild the default filter NegotiateSecurityFilter, we can create a complete new filter or, like this example, just modify some methods. In this example we are going to modify boolean setAuthentication(...), this method is called by the method void doFilter(...) (we can modify this method as we want too) when the authentication is successfully, so we are going to build here our UserDetails.
+The idea is rebuild the default filter `NegotiateSecurityFilter`, we can create a complete new filter or, like this example, just modify some methods. In this case we are going to modify `boolean setAuthentication(...)`, this method is called by the method `void doFilter(...)` (we can modify this method as we want too) when the authentication is successfully, so we are going to build here our UserDetails.
 
 [source,java]
 ----
@@ -425,7 +425,7 @@ public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
 }
 ----
 
-As you can see this example use the UsermanagementDummyImpl that is created when you create a new Devon application, feel free to customize your own filter just use the above class with a customized Usermanagement.
+As you have seen this example uses the `UsermanagementDummyImpl` that is created when you create a new Devon application. Feel free to customize your own filter, just use the above class with a customized Usermanagement.
 
 ==== Step 2: Create and configure WinauthSSO
 
@@ -475,4 +475,4 @@ public void configure(HttpSecurity http) throws Exception {
 }
 ----
 
-And that's all, now we have a simple SSO Authentication with a custom UserDetails and we can use the server current user by default without problems.
+And that's all, now we have a simple SSO Authentication with a custom UserDetails and we can use the server _current user_ by default without problems.

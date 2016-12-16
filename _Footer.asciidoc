@@ -1,1 +1,1 @@
-Devonfw Guide v.2.0.5 Copyright © 2016 Capgemini 
+Devonfw Guide v.2.1.0 Copyright © 2016 Capgemini
