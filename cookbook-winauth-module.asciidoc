@@ -26,6 +26,12 @@ Include the dependency of the module in your pom.xml
 </dependency>
 ----
 
+[WARNING]
+====
+The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon` and execute the command `mvn install`.
+If project is already imported in Eclipse then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
+====
+
 ==== Step 2: Security configuration 
 
 Create a variable of the class _AuthenticationManagerAD_ in `general/configuration/BaseWebSecurityConfig.java`
@@ -340,7 +346,7 @@ With the last steps you have a very simple authentication and authorization with
 
 ==== Step 1: Create customized filter
 
-The idea is rebuild the default filter `NegotiateSecurityFilter`, we can create a complete new filter or, like this example, just modify some methods. In this case we are going to modify `boolean setAuthentication(...)`, this method is called by the method `void doFilter(...)` (we can modify this method as we want too) when the authentication is successfully, so we are going to build here our UserDetails.
+The idea is rebuild the default filter `NegotiateSecurityFilter`, we can create a complete new filter or, like this example, just modify some methods. In this case we are going to modify `boolean setAuthentication(...)`, this method is called by the method `void doFilter(...)` (we can modify this method too) when the authentication is successful, so we are going to build here our UserDetails.
 
 [source,java]
 ----
@@ -458,7 +464,7 @@ private WinauthSSO sso;
   }
 ----
 
-As you can see the Filter that we are using needs a AccessControlProvider, we have one configure in the WebSecurityConfig so we just need to pass it to the filter by param.
+As you can see the Filter that we are using needs a AccessControlProvider, we have one configured in the WebSecurityConfig so we just need to pass it to the filter by param.
 
 ==== Step 3: The security entry point and filter
 
