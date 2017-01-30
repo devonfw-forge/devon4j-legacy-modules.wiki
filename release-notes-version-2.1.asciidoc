@@ -1,9 +1,15 @@
 :toc: macro
 toc::[]
- 
-# Release notes Devonfw 2.1 "Balu"
 
-## New features, improvements and updates
+*THIS IS A PRELEASE VERSION OF THE RELEASE NOTES WHICH MAY CHANGE*
+ 
+# Release notes Devonfw 2.1.X "Balu"
+
+## Version 2.1.1 Updates, fixes & some new features
+
+TODO
+
+## Version 2.1 New features, improvements and updates
 
 ### Introduction
 
