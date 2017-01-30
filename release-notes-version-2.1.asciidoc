@@ -25,7 +25,7 @@ For more information about the update see: https://github.com/devonfw/devon/wiki
 
 There are a series of updates to the Devonfw documentation, principally the Devonfw Guide. Further more, from this release on, you can find the Devonfw guide in the _doc_ folder of the distribution.
 
-Furthermore, the OASP4J and Devonfw source-code in the "examples" workplace, have been updated to the latest version.
+Furthermore, the OASP4J and Devonfw source-code in the "examples" workspace, have been updated to the latest version.
 
 ## Version 2.1 New features, improvements and updates
 
