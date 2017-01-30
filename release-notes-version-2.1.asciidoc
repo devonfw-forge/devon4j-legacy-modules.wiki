@@ -139,6 +139,11 @@ Likewise, existing basic Internationalisation (I18N) support has been significan
 
 Asynchronous HTTP is an important feature allowing so-called “long polling” HTTP Requests (for streaming applications, for example) or with requests sending large amounts of data. By making HTTP Requests asynchronous, Devonfw server instances can better support these types of use-cases while offering far better performance. Documentation about how to include the new Devonfw module implementing this feature can be found at: https://github.com/devonfw/devon-guide/wiki/cookbook-async-module[The devonfw async module]
 
+### New Winauth modules
+
+The original _winauth_ module that formerly implemeted the _Active Directory_ authentication and the _Single Sign-on_ authentication now has been divided in two independent IP modules. The _Active Directory_ authentication now is included in the new _Winauth-ad_ module whereas the _Single Sign-on_ implementation is included in a separate module called _Winauth-sso_.
+Also some improvements have been added to _Winauth-sso_ module to ease the way in which the module can be injected.
+
 ### Security and License guarantees
 
 In Devonfw security comes first. The components of the framework are designed and implemented according to the recommendations and guidelines as specified by OWASP in order to confront the top 10 security vulnerabilities.
