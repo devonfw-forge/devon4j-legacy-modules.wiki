@@ -1,6 +1,6 @@
 # devonfw Guide
 
-*version 2.1.0*
+*version 2.1.1-SNAPSHOT*
 
 ## Getting Started with the Service Layer
 
@@ -51,11 +51,13 @@
 
 - link:cookbook-reporting-module[devonfw Reporting Module]
 
-- link:cookbook-winauth-module[devonfw Windows Auth module]
+- link:cookbook-winauth-ad-module[devonfw Active Directory Auth module]
 
-- link:cookbook-async-module[devonfw Async module]
+- link:cookbook-winauth-sso-module[devonfw Windows Single Sign-on Auth module]
 
 - link:cookbook-i18n-module[devonfw I18N module]
+
+- link:cookbook-async-module[devonfw Async module]
 
 - link:cookbook-security-layer[Security: Authentication and Authorization]
 
@@ -173,3 +175,4 @@
 * link:devcon-command-developers-guide[Devcon Command Developers Guide]
 * link:devon-guide-Devon-Module-Developer-Guide[Devcon Module Developers Guide]
 * link:components-list[Components List]
+* link:201_210_migrate[Migrating from DevonFW 2.0.1 to DevonFW 2.1.0]

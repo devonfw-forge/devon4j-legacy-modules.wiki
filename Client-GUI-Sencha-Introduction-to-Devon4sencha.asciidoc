@@ -2,7 +2,7 @@
 toc::[]
 
 # Introduction to Devon4sencha
-image::images/client-gui-sencha/sencha.png[,align="center",width="200",Sencha,link="https://github.com/devonfw/devon-guide/wiki/images/client-gui-sencha/sencha.png"]
+image::images/client-gui-sencha/sencha.png[,align="center",width="200",Sencha,link="images/client-gui-sencha/sencha.png"]
 Devon4Sencha is an alternative view layer for web applications developed with Devon Framework. It is based on the proprietary libraries developed by http://www.sencha.com[Sencha]. As it requires a license for commercial applications it won't be provided as Open Source (The companion OASP project).
 
 These libraries provide support for creating SPA (Single Page Applications) with a very rich set of components for both desktop and mobile. They also provide a clear programming model based on the MVC and MVVM patterns. Sencha also has an excellent documentation for all the APIs in the framework.  Visit their http://www.sencha.com[website] for more examples on this.
@@ -47,7 +47,11 @@ config section that specifies which build uses which toolkit and theme:
 ----
 
 The basic idea here is to have two set of toolkits in a single framework in order to
-target the desktop and mobile devices.
+target the desktop and mobile devices. When building the application it will create two different bundles for classic and modern.
+
+When accessing from a desktop, the classic bundle will be used. When accessing from a tablet/mobile the modern bundle will be selected.
+
+The sample restaurant application is an example of an *universal* application targeting both toolkits.
 
 # Legal considerations
 

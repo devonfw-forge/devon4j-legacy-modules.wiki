@@ -1,58 +1,21 @@
 :toc: macro
 toc::[]
 
-= The I18N (Internationalization) module
+= The i18n module
 
+== Introduction
 
-Internationalization (sometimes shortened to "I18N , meaning "I - eighteen letters -N") is the process of designing a software application so that it can potentially be adapted to various languages and regions without engineering changes.
+Internationalization (sometimes shortened to "i18n , meaning "i-eighteen letters-n") is the process of designing a software application so that it can potentially be adapted to various languages and regions without engineering changes.
 
 The internationalization process is sometimes called translation or localization enablement.
 
-== I18N Module Information
+== The i18n IP Module
 
-=== Reading properties files without MMM integration
+The i18n module provides easy creation and maintenance of distinct translations for your Devon applications . By including it in your project, you will be able to leverage MMM/devonfw features for internationalization by following few steps and  avoiding the complex details of the implementation.
 
-In Spring applications "locales" are the standard java property files which contain the translations of the applications texts as well as display format of elements like dates, numbers etc. These are placed at location _src/main/resources/locale_
+=== Adding the i18n module dependency to your project
+To get access to the functionality of the i18n module you will need to include its dependency in your project's pom.xml
 
-image::images/devonfw-i18n/locale_path.png[,width="350",locale path, link="images/devonfw-i18n/locale_path.png"]
-
-These properties files store the information in the form of key value pair. The I18N module provides the utility which converts these file entries in respective json format and sent back as a response to the HTTP GET request.
-
-
-=== Reading properties files with MMM integration
-
-_net.sf.mmm.util.nls.base.ResourceBundleSynchronizer_  is used to create .properties files for MMM implementation with respect to the locales.
-
-*Steps to create .properties files:*
-
-This will produce files at location _\src\main\resources\com\capgemini\devonfw\module\i18n\common\api\nls_
-
-. Right click on i18n module.
-. Go to Run As > Run Configurations... --> Right click on _Java Application_ --> click on New --> Provide name for the configuration (eg. ResouceBundleSyncronizer) --> Provide main class name as _net.sf.mmm.util.nls.base.ResouceBundleSyncronizer_
-. Click on _Arguments_ tab besides Main tab.
-. Enter program Arguments as "--locale <locale>" eg. "--locale en"
-. Apply the changes and click on Run button.
-
-image::images/devonfw-i18n/ResourceBundleSync_Main.png[,width="350",ResourceBundleSync_Main,link="images/devonfw-i18n/ResourceBundleSync_Main.png"]
-
-
-image::images/devonfw-i18n/ResourceBundleSync_argument.png[,width="350",ResourceBundleSync_argument,link="images/devonfw-i18n/ResourceBundleSync_argument.png"]
-
-
-File _config.properties_ provides flag value true/false, which is used to switch between default implementation and MMM implementation.
-
-[source,xml]
-----
-i18n.mmm.enabled=true
-----
-
-== Integrate I18N module to your project
-
-The I18N module provides easy creation and maintenance of distinct translations for your Devon applications. To implement the I18N module in a your project you must follow these steps:
-
-=== Adding the dependency in our project.
-
-Include the module dependency in your pom.xml
 [source,xml]
 ----
 <dependency>
@@ -62,23 +25,88 @@ Include the module dependency in your pom.xml
 </dependency>
 ----
 
+[WARNING]
+====
+The IP modules of Devonfw are stored in the https://www.jfrog.com/artifactory/[Artifactory] service provided by Capgemini Shared Services. In case you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon` and execute the command `mvn install`.
+If project is already imported in Eclipse then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
+====
 
-=== Adding @ComponentScan to the class level
+=== Adding ComponentScan annotation
 
-Add class level annotation to the below mentioned class.
+Remember to add the package of the module to the `@ComponentScan` annotation in the Spring Boot main class.
+
+[source,java]
+----
+@ComponentScan(basePackages = { "com.capgemini.devonfw.module.i18n" , "my.other.components.package" })
+----
+
+=== Reading property files via default implementation provided by i18n module
+
+In Spring applications, "locales" are standard java property files that contain the translations of the applications texts as well as display format of elements namely dates, numbers etc. These property files are located at _src/main/resources/locale_
+
+image::images/devonfw-i18n/locale_path.png[,width="350",locale path, link="images/devonfw-i18n/locale_path.png"]
+
+These properties files store the information in the form of key value pair. The i18n module of devonfw exposes a REST service to request the locale (information in the property files) in JSON format. Users can also request part of the locale by applying a filter. The filter should have the following format 
 
 [source,xml]
 ----
-@ComponentScan(basePackages = { "com.capgemini.devonfw.module" })
-public class ServiceConfiguration extends WsConfigurerAdapter {
+<service root>/locale/en_US?filter=main.info. 
+----
+
+The returned JSON will have nested objects and will have the following format
+
+[source,json]
+----
+{
+  "main": {
+     "intro":{
+        "name": "Devon fw control panel",
+	     … etc etc ...
+      }
+   }
 }
+----
+ 
+=== Reading property files via MMM implementation
+
+_net.sf.mmm.util.nls.base.ResourceBundleSynchronizer_  is used to create .properties files for the locales via MMM implementation.
+
+==== Instructions to create locales, property files, via MMM
+
+This process produces locale files at location _\src\main\resources\com\capgemini\devonfw\module\i18n\common\api\nls_
+
+- Right click on 'i18n' module.
+- Go to Run As > Run Configurations 
+- Right click on 'Java Application' 
+- Click on 'New'
+- In the dialog box that is displayed , provide name for the configuration (eg. _ResouceBundleSyncronizer_) and provide main class name as _net.sf.mmm.util.nls.base.ResouceBundleSyncronizer_
+
+
+image::images/devonfw-i18n/ResourceBundleSync_Main.png[,width="350",ResourceBundleSync_Main,link="images/devonfw-i18n/ResourceBundleSync_Main.png"]
+
+
+- Click on _Arguments_ tab besides Main tab.
+- Enter program Arguments as "--locale <locale>" eg. "--locale en"
+
+image::images/devonfw-i18n/ResourceBundleSync_argument.png[,width="350",ResourceBundleSync_argument,link="images/devonfw-i18n/ResourceBundleSync_argument.png"]
+
+
+8. Apply the changes and click 'Run' button.
+
+File _config.properties_ provides flag value true/false, which is used to switch between default implementation and MMM implementation.
+
+[source,xml]
+----
+i18n.mmm.enabled=true
 ----
 
 === Build Project and Run
 
-Perform the operations clean & build for the project in eclipse and launch _SpringBootApp.java_. You can see the i18n webservice in available Restful webservices.
+Perform the operations clean & build for your project in eclipse and launch _SpringBootApp.java_. You can view i18n REST service in available REST webservices (http://localhost:8081/oasp4j-sample-server/services/rest/). 
 
-Webservice test :
+=== Test i18n REST Service
+
+To test i18n REST service, the general format of the service will be as follows:
 
 [source,xml]
 ----

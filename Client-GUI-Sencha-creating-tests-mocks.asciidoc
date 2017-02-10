@@ -46,9 +46,9 @@ Template Methods
 
 Ext JS uses the Template method pattern to delegate to subclasses, behavior which is specific only to that subclass.
 
-This means each class in the inheritance chain may “contribute” an extra piece of logic to certain phases in the Component’s lifecycle. Each class implements its own special behavior while allowing the other classes in the inheritance chain to continue to contribute their own logic.
+This means each class in the inheritance chain may "contribute" an extra piece of logic to certain phases in the Component’s lifecycle. Each class implements its own special behavior while allowing the other classes in the inheritance chain to continue to contribute their own logic.
 
-An example is the render function. render is a method defined in Component. It is responsible for initiating the rendering phase of the Component lifecycle. render must not be overridden, but it calls onRender during processing to allow the subclass implementor to add an onRender method to perform class-specific processing. Every onRender method must call its superclass’ onRender method before “contributing” its extra logic.
+An example is the render function. render is a method defined in Component. It is responsible for initiating the rendering phase of the Component lifecycle. render must not be overridden, but it calls onRender during processing to allow the subclass implementor to add an onRender method to perform class-specific processing. Every onRender method must call its superclass’ onRender method before "contributing" its extra logic.
 
 The diagram below illustrates the functioning of the onRender template method.
 
@@ -56,7 +56,7 @@ The render method is called (This is done by a Container’s layout manager). Th
 
 
 
-image::images/devon4sencha/ext-component-subclass.png[Disable Buttons,width="450",link="https://github.com/devonfw/devon-guide/wiki/images/devon4sencha/ext-component-subclass.png"]
+image::images/devon4sencha/ext-component-subclass.png[Disable Buttons,width="450",link="images/devon4sencha/ext-component-subclass.png"]
 
 Here is an example of a Component subclass that implements the onRender method:
 

@@ -3,10 +3,10 @@ toc::[]
 
 = Devcon Command Reference
 
-image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="https://github.com/devonfw/devon-guide/wiki/images/devconlogo_full.png"]
+image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="images/devconlogo_full.png"]
 
 In the introduction to Devcon we mentioned that Devcon is a tool based on modules that group commands so the different functionalities are stored in these modules that act as utilities containers.
-The first version of devcon has been released with the following modules
+The current version of devcon has been released with the following modules
 
 - dist
 
@@ -28,12 +28,10 @@ The first version of devcon has been released with the following modules
 
 - workspace
 
-but in your current Devcon version more modules may have been included. You can list them using the option
-
-[source,batch]
-----
-devon -h
-----
+[NOTE]
+====
+in your Devcon version more modules may have been included. You can list them using the option `devon -h`
+====
 
 === dist
 
@@ -43,7 +41,7 @@ The _dist_ module is responsible for the tasks related with the distribution whi
 
 The _install_ command downloads a distribution from a Team Forge repository and after that extracts the file in a location defined by the user.
 
-===== _dist install_ requirements
+===== dist install requirements
 
 A user with permissions to download files from Team Forge repository.
 

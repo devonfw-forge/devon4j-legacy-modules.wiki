@@ -3,7 +3,7 @@ toc::[]
 
 = Devcon User Guide
 
-image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="https://github.com/devonfw/devon-guide/wiki/images/devconlogo_full.png"]
+image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="images/devconlogo_full.png"]
 
 The Devon Console, *Devcon*, is a cross-platform command line tool running on the JVM that provides many automated tasks around the full life-cycle of Devon applications, from installing the basic working environment and generating a new project, to running a test server and deploying an application to production.
 
@@ -13,9 +13,15 @@ Devcon is the easiest way to use Devonfw. By accompanying on project automation,
 
 You will need to have a Java JDK 1.7 or 1.8 installed on your system. It is *not* necessary to use the Devonfw Distribution as Devcon can be used independently from that environment. You might even want to use Devcon itself to download & extract the Devon Distribution zip file to and on your system! (see down...) 
 
-== Getting started: Download Devcon
+== Download Devcon
 
-To get started with Devcon, you will need to http://devonfw.github.io/download/devcon/devcon.jar[*download the Devcon jar from the devonfw repository*]. After downloading, open console or command prompt (on Windows: CMD or Powershell), navigate ("cd") to the path where you´ve downloaded the jar file and execute the following command:
+From the Devonfw version 2.1.1 onwards Devcon is included by default within the Devonfw distributions.
+
+However, if you want to install Devcon locally (Devcon can be used to get the last version of Devonfw distribution, so it can be useful to do it that way) you will need to complete the following steps:
+
+- http://devonfw.github.io/download/devcon/devcon.jar[*download the Devcon jar from the devonfw repository*]
+
+- After downloading, open console or command prompt (on Windows: CMD or Powershell), navigate ("cd") to the path where you´ve downloaded the jar file and execute the following command:
 
 [source,bash]
 ----
@@ -24,7 +30,9 @@ java -jar devcon.jar system install
 
 This will install the devcon binaries to a folder _'.devcon'_ in your _'%HOME%'_ directory. Devcon is now added to the _'%PATH%'_ environment variable on your system, allowing it to execute directly from the console. However, after devcon installation on Windows, you need to close the console and reopen it in order to work the environment variables (only for the first time).
 
-After installation, two commands are available to open devon user guide. Try either one, or both of
+Remember that those steps are only necessary in case you want to install Devcon locally on your environment. As mentioned before an installation of Devcon is included by default in the Devonfw distributions (version 2.1.1 or higher) which means that executing the `console.bat` script will open a command line with Devcon available. 
+
+Once you know how obtain Devcon, two commands are available to open devon user guide. Try either one, or both of
 
 [source,bash]
 ----
@@ -45,7 +53,8 @@ Devcon is based on three basic elements:
 - parameters
 
 So Devcon is a tool based on modules where each module groups several commands related to the module functionality and each command may need parameters to work in one way or another. 
-Each command is used to accomplish one task and may need some parameters in order to achieve its goal. These parameters can be mandatory or optional. The mandatory parameters must be provided by the user when launching the command and the optional parameters can be provided by the user in the same way but if not, they can be read from a configuration file. Apart from this, we can use global parameters that are independent from the modules and commands and that will be helpful in order to obtain devcon information (like help) or other basic configuration features, these parameters will be explained later.
+Each command is used to accomplish one task and may need some parameters in order to achieve its goal. These parameters can be mandatory or optional. The mandatory parameters must be provided by the user when launching the command and the optional parameters can be provided by the user in the same way but if not, they can be read from a configuration file. Apart from this, we can use global parameters that are independent from the modules and commands and that will be helpful in order to obtain Devcon information (like help) or other basic configuration features, these parameters will be explained later.
+
 
 == Devcon basic usage
 
@@ -66,13 +75,13 @@ devon -g
 
 The following application window will appear.
 
-image::images/Devcon_homepage.JPG[,align="center",width="250",Devcon, link="https://github.com/devonfw/devon-guide/wiki/images/Devcon_homepage.JPG"]
+image::images/Devcon_homepage.JPG[,align="center",width="250",Devcon, link="images/Devcon_homepage.JPG"]
 
 If you navigate to a particular module, it will show all the available commands from the respective module. You can find the "Exit" option to close the application, in the first menu on the left. Once you click on any command, the corresponding command form will be displayed on the screen. Refer following screen shot:
 
-image::images/Devcon_Form.JPG[,align="center",width="250",Devcon, link="https://github.com/devonfw/devon-guide/wiki/images/Devcon_Form.JPG"]
+image::images/Devcon_Form.JPG[,align="center",width="250",Devcon, link="images/Devcon_Form.JPG"]
  
-=== Using command prompt:
+=== Using command prompt
 
 Accordingly with the defined structure, the devcon usage is based on the definition of each of its element named : module, command and parameters. Therefore, in the command prompt, one must specify each of these elements in the correct order:
 
@@ -119,87 +128,36 @@ where:
 As its mentioned before from the point of view of the commands, we have two types of parameters: the mandatory parameters and the optional parameters. 
 The mandatory parameters must be provided by the user specifying the parameter identifier and the value in the command line. The optional parameters must be also provided to the app but, if the user do not specify it, devcon will use a default value for them.
 
-//////////////////////////////////////////
-===== Optional parameters in _devon.json_ file
-
-In the case of the optional parameters if we don't specify the value when launching the command devcon will search for a _devon.json_ file in order to find the value of the optional parameter. Devcon will start searching from the directory from which the command has been launched and will climb the directory tree until the config file is found.
-The _devon.json_ file is a configuration file that defines some properties to be used by devcon in some processes. To define the value for optional parameters we can use the _optionalParameters_ property, that is a JSON object with the definition of each optional parameter
-
-[source,json]
-----
-…
-"optionalParameters": {"optional1":"value1", "optional2":"value2", … }
-…
-----
-
-Returning to the previous example imagine that now the _saySomething_ command of the _foo_ module has two parameters, the _'message'_ that is mandatory and the _'signature'_ that is optional. We also have a configuration file called _devon.json_ in the test directory with a content like
-
-[source,json]
-----
-{ "version": "2.0.0",
-  "type":"oasp4j",
-  "optionalParameters": {"signature":"test"}
-}
-----
-	
-Now if we launch the command from _MyProject\test_ directory providing both _message_ and _signature_ parameters
-
-[source,batch]
-----
-c:\MyProject\test>devon foo saySomething -message hello -signature John 
-----
-
-The command will use the parameter *-message* with value '_hello_' and the parameter *-signature* with value _'John'_ and the output will be
-
-[source,batch]
-----
-hello
-John
-----
-
-But if don't provide the _signature_ parameter
-
-[source,batch]
----- 
-c:\MyProject\test>devon foo saySomething -message hello
-----
-
-devcon will try to find a _devon.json_ file and within this file will search for the _"optionalParameters"_ object to get the value for _signature_ parameter. 
-In our case the file will be found (in the same directory, remember that if the file is not found in the first directory devcon would climb to the _MyProject_ directory to search there the configuration file) and the output will be 
-
-[source,batch]
-----
-hello
-test
-----
-
-Finally if the signature parameter is not defined in the _devon.json_ file or the devon.json is not found devcon will prompt the user to get the value for the parameter
-
-[source,batch]
-----
-c:\MyProject\test>devon foo saySomething -message hello
-Please introduce the value for missing parameter signature:|
-----
-//////////////////////////////////////////
 
 ==== Global parameters
 
-Devcon handles a third type of parameter that has nothing to do with command parameters. We are referring it as global parameters.
+Devcon handles a third type of parameter that has nothing to do with command parameters. We are referring it as _global parameters_.
 
-The global parameters are a set of parameters that works in global context, which means it will affect the behaviour of the command in the first phase i.e. before launching the command module itself.
+The _global parameters_ are a set of parameters that works in global context, which means it will affect the behaviour of the command in the first phase i.e. before launching the command module itself.
 
 As these parameters act in a global context, we do not need to provide the values for them. They work as _flags_ to define some internal behaviour of devcon.
 
-In the first devcon version, we have defined three global parameters :
+In the current version of Devcon we have the following global parameters :
 
+- global parameter _gui_: defined with *-g* or *--gui*
 - global parameter _help_: defined with *-h* or *--help*.
-- global parameter _version_: defined with *-v* or *--version*.
 - global parameter _prompt_: defined with *-p* or *--prompt*.
+- global parameter _stacktrace_: defined with *-s* or *--stacktrace*.
+- global parameter _version_: defined with *-v* or *--version*.
 
+===== _gui_ parameter
+
+As we saw earlier the global parameter _gui_ (*-g*) is the way we will launch the Devcon's graphical user interface. So to complete that operation we only need to execute
+
+[source,batch]
+----
+devon -g
+----
 
 ===== _help_ parameter
-The global parameter _help_ is very useful to show overall help info of devcon or also for showing more detailed info of each module and command supported.
-For example, if you don't know anything about how to start with devcon, the option *-h* (or *--help*) will show a summary of the devcon usage, listing the global parameters and the available modules alongside a brief description of each one.  
+
+The global parameter _help_ is very useful to show overall help info of Devcon or also for showing more detailed info of each module and command supported.
+For example, if you don't know anything about how to start with Devcon, the option *-h* (or *--help*) will show a summary of the devcon usage, listing the global parameters and the available modules alongside a brief description of each one.  
 
 [source,batch]
 ----
@@ -260,9 +218,47 @@ This command is to say something
  -signature   the signature
 ----
 
+===== _prompt_ parameter
+
+With this global parameter, you can ask devcon to prompt for all parameters (both optional and mandatory) when launching a command.
+
+To give an example, you can use the _oasp4j create_ command (that creates a new server project based on _OASP4J_ model). In this case we would need to provide several parameters so the command call would look like
+[source,batch]
+----
+D:\devon-dist>devon oasp4j create -servername myServer -groupid com.capgemini -packagename com.capgemini.myServer -version 1.0
+----
+
+As you can see the command is defined by `devon oasp4j create` words and the rest of the command line attributes are parameters.
+
+With the global parameter *-p* Devcon gives the user the option to avoid defining any parameter when launching the command and provide step by step all parameters after that, so the usage of some commands can be way easier.
+
+Going back to the previous example if we use the *-p* parameter we get
+
+[source,batch]
+----
+D:\devon-dist>devon oasp4j create -p
+Hello, this is Devcon!
+Copyright (c) 2016 Capgemini
+Command: devon oasp4j create
+Description: This command is used to create new server project
+
+Parameter: serverpath - where to create
+->
+Parameter: servername - Name of project
+-> myServer
+Parameter: packagename - package name in server project
+-> com.capgemini.myServer_
+
+[...]
+----
+
+As you can see with the *-p* parameter Devcon asks for each parameter related to a command (the optional ones can be left blank as the _serverpath_ in the example) and the user can provide them one on one, getting rid of the concern of knowing what parameters needs a command.
+
+
 ===== _version_ parameter
 
 This is a simple option that returns the devcon running version and is defined with *-v* (or *--version*). As the _help_ option this will show the devcon version even though we have defined a command with all required parameters.
+
 
 [source,batch]
 ----
@@ -280,43 +276,8 @@ Copyright (c) 2016 Capgemini
 devcon v.1.0.0
 ----
 
-===== _prompt_ parameter
 
-With this global parameter, you can ask devcon to prompt for all parameters (both optional and mandatory) when launching a command.
-
-To give an example, you can use the _oasp4j create_ command (that creates a new server project based on _OASP4J_ model). In this case we would need to provide several parameters so the command call would look like
-[source,batch]
-----
-D:\devon-dist>devon oasp4j create -servername myServer -groupid com.capgemini -packagename com.capgemini.myServer -version 1.0
-----
-
-As you can see the command is defined by `devon oasp4j create` words and the rest of the command line attributes are parameters.
-
-With the global parameter *-p* Devcon gives the user the option to avoid defining any parameter when launching the command and provide step by step all parameters after that, so the usage of some commands can be way easier.
-
-Going back to the previous example if we use the *-p* parameter we get
-[source,batch]
-----
-D:\devon-dist>devon oasp4j create -p
-Hello, this is Devcon!
-Copyright (c) 2016 Capgemini
-Command: devon oasp4j create
-Description: This command is used to create new server project
-
-Parameter: serverpath - where to create
-->
-Parameter: servername - Name of project
--> myServer
-Parameter: packagename - package name in server project
--> com.capgemini.myServer_
-
-[...]
-----  
-
-As you can see with the *-p* parameter Devcon asks for each parameter related to a command (the optional ones can be left blank as the _serverpath_ in the example) and the user can provide them one on one, getting rid of the concern of knowing what parameters needs a command.
-
-== First steps with devcon
-
+== First steps with Devcon
 This section describes how to start using devcon from scratch. For this, you can use the global option _-h_ (help) in order to figure out which commands and parameters you need to define. But in a very first approach, only the command _devon_ will be enough.
 Therefore, the first step is to look for a module that fits your requirements. As mentioned above, you can do this with the _help_ option (defined as _-h_ or _--help_) or with a simple command _devon_. If you do not specify any information, you will see a summary of the general help information with an example of usage, a list with global parameters and the available modules.
 
@@ -391,6 +352,6 @@ D:\>devon dist install -user john -password 1234 -path D:\Temp\MyDistribution -t
 
 Regarding the order of the command parameters, devcon will order them internally so that you don't have to concern about that point and you can specify them in the order you want. The only requirement is that all mandatory parameters should be provided.
 
-==  Devon Command Reference
+==  Devcon command reference
 
 For a full reference of all the available commands in Devcon, see the link:devcon-command-reference[Devcon Command Reference]
