@@ -1,6 +1,6 @@
 = Devonfw Guide
 Jhonatan Core <jhcore@capgemini.com>
-v2.1.0.b
+v2.1.1
 
 :imagesdir: ./images
 :footnote: test footnote from asciidoc
@@ -15,28 +15,30 @@ This document contains the complete compendium of the https://troom.capgemini.co
 
 **Current versions:**
 
-* DevonfwGuide - v2.1.0.b
-* Devonfw - v2.1.0
+* DevonfwGuide - v2.1.1
+* Devonfw - v2.1.1
 
 **Authors:**
 
 https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] Team, Capgemini
 
 :leveloffset: 1
+
 [preface]
 include::getting-started-Introduction-to-devonfw[]
 
 :leveloffset: 0
+
 :toc:
 
 :leveloffset: 1
+
 include::devcon-user-guide[]
 
 :leveloffset: 0
 
-:toc:
+== Getting started with the Service Layer
 
-== Getting Started with the Service Layer
 :leveloffset: 2
 
 include::getting-started-download-and-install[]
@@ -123,15 +125,19 @@ include::cookbook-reporting-module[]
 
 <<<<
 
-include::cookbook-winauth-module[]
+include::cookbook-winauth-ad-module[]
 
 <<<<
 
-include::cookbook-async-module[]
+include::cookbook-winauth-sso-module[]
 
 <<<<
 
 include::cookbook-i18n-module[]
+
+<<<<
+
+include::cookbook-async-module[]
 
 <<<<
 
@@ -361,14 +367,6 @@ include::devon-guide-frequently-asked-questions[]
 
 <<<<
 
-include::devon-guide-working-with-git-and-github[]
-
-<<<<
-
-include::devon-guide-devonfw-dist-developers-guide[]
-
-<<<<
-
 include::devcon-command-reference[]
 
 <<<<
@@ -378,3 +376,11 @@ include::devcon-command-developers-guide[]
 <<<<
 
 include::components-list[]
+
+<<<<
+
+include::release-notes[]
+
+<<<<
+
+:leveloffset: 0
