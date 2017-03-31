@@ -76,8 +76,11 @@ nextline=new
 ----
 
 This sample.properties contains 
+
+[source,xml]
+----
 a.	Dates
 b.	Multiline input
 c.	positional parameters ({0}, {1}, etc)
 d.	Special character like üß
-
+----
