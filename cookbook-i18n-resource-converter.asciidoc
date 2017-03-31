@@ -47,8 +47,9 @@ As you can see in above example there are various input params which are describ
 Alternatively we can launch devon-locale from eclipse , we need to run DevonLocale.java as java application.
 
 Sample.properties file used to test above module.
-object.man.name=John
-a.b.c.d.e=f
+
+-object.man.name=John
+-a.b.c.d.e=f
 zz=bb
 noFiles=n' y as pas de fichiers
 oneFile = y a un fichier
