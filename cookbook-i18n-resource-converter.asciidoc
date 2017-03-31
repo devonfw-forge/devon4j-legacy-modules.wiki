@@ -21,17 +21,24 @@ Devon-locale will convert java properties file to destination format(EXTJS or JS
 
 -- Read from file and write to file
 
+[source,xml]
+----
 java -jar devon-locale.jar -input D:\Test_Dist\Devon-dist_2.1.0_SNAPSHOT\workspaces\i18nWs\TestRepo\devon-locale\src\main\resources\sample.properties -informat java -outformat ANGULAR -output D:\temp.json
 
 				OR
 
 java -jar devon-locale.jar -i D:\Test_Dist\Devon-dist_2.1.0_SNAPSHOT\workspaces\i18nWs\TestRepo\devon-locale\src\main\resources\sample.properties -f java -t ANGULAR -o D:\temp.json
+----
 
 -- Read from console and write to console
+
+[source,xml]
+----
 java -jar devon-locale.jar -informat java -outformat ANGULAR -input "farewell=Tschüß"
 
 				OR
 java -jar devon-locale.jar -f java -t ANGULAR -i "farewell=Tschüß"
+----
 
 As you can see in above example there are various input params which are described in below table:
 
@@ -48,8 +55,10 @@ Alternatively we can launch devon-locale from eclipse , we need to run DevonLoca
 
 Sample.properties file used to test above module.
 
--object.man.name=John
--a.b.c.d.e=f
+[source,xml]
+----
+object.man.name=John
+a.b.c.d.e=f
 zz=bb
 noFiles=n' y as pas de fichiers
 oneFile = y a un fichier
@@ -64,7 +73,7 @@ sampleMultiline= hi \
 I am \
 Sneha
 nextline=new
-
+----
 
 This sample.properties contains 
 a.	Dates
