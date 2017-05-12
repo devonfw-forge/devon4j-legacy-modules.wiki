@@ -23,23 +23,30 @@
 * link:getting-started-Creating-Rest-Service[Create Rest Service]
 * link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)]
 
-== OASP4J Cookbook
+== Devonfw Cookbook
 
 * link:cookbook-reporting-module[devonfw Reporting Module]
 * link:cookbook-winauth-ad-module[devonfw Active Directory Auth module]
 * link:cookbook-winauth-sso-module[devonfw Windows Single Sign-on Auth module]
 * link:cookbook-i18n-module[devonfw I18N Module]
+* link:cookbook-i18n-resource-converter[Devcon Locale -i18n resource converter]
 * link:cookbook-async-module[devonfw Async Module]
+* link:cookbook-integration-module[devonfw Integration module]
 * link:cookbook-security-layer[Security: Authentication and Authorization]
 * link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
 * link:cookbook-batch-layer[Batch Layer]
 * link:cookbook-spring-data[Integrating Spring Data]
 * link:cookbook-websocket[WebSocket]
 * link:cookbook-File-Upload-and-Download[File Upload and Download]
+* link:devon-microservices[devonfw microservices]
 * link:cookbook-dockerization[devonfw on Docker]
+* link:devon-guide-production-line-for-beginners[Production Line for Beginners]
 * link:devon-guide-production-line[devonfw on the Production Line]
 * link:devon-in-bluemix[devonfw in IBM Bluemix]
-* link:Compatibility-guide-for-Java7,-Java8-and-Tomcat7,-Tomcat8[Compatibility guide for Java7, Java8 and Tomcat7, Tomcat8]
+* link:cookbook-Deployment-on-Wildfly[Deployment on Wildfly]
+* link:cookbook-Deployment-on-WebSphere[Deployment on WebSphere]
+* link:cookbook-cobigen-advanced-use-cases-soap-and-nested-data[Cobigen advanced use cases: SOAP and nested data]
+* link:Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[Compatibility guide for Java7, Java8 and Tomcat7, Tomcat8]
 
 == The Presentation Layer: Getting Started with Devon4Sencha
 
@@ -74,6 +81,7 @@
 * link:Client-GUI-Sencha-devon4Sencha-tools[Javascript Code Analysis Tools]
 * link:Client-GUI-Sencha-devon4Sencha-code-review[How to do effective Devon4Sencha Code Reviews]
 * link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
+* link:Client-GUI-Sencha-with-devonfw-microservices[Devon4Sencha apps with devonfw microservices]
 * link:Client-GUI-Cordova-How-to-start-cordova-project[Start a Cordova project from a Sencha project]
 
 == The Presentation Layer: Getting Started with OASP4JS
@@ -94,6 +102,17 @@
 * link:Client-GUI-Angular-Gulp-Tasks[Gulp Tasks]
 * link:Client-GUI-File-Upload-and-Download[File Upload and Download]
 
+== IDE and Project Setup with Oomph
+
+* link:Oomph_ide-setup-oomph[IDE Setup with Oomph]
+* link:Oomph_devon-ide-oomph[Devon IDE Oomph Setup Definition]
+* link:Oomph_working-with-oomph[Using Oomph]
+* link:Oomph_oomph-basics[Oomph Task Basics]
+* link:Oomph_adding-content[Contributing to the Index]
+* link:Oomph_product[Creating an Oomph Product]
+* link:Oomph_project[Creating an Oomph project]
+* link:Oomph_troubleshooting[Troubleshooting Oomph Setups]
+
 == Appendix
 
 * link:release-notes-version-2.1[Release Notes devonfw version 2.1]
@@ -105,3 +124,5 @@
 * link:devon-guide-Devon-Module-Developer-Guide[devonfw Module Developer's Guide]
 * link:components-list[Components list]
 * link:201_210_migrate[DevonFW 2.0.1 to DevonFW 2.1.0 Migration]
+* link:devon-guide-devonfw-dist-user-guide-for-linux[User guide for devon Dist in Linux]
+

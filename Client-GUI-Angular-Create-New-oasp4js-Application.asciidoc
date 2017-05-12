@@ -59,6 +59,49 @@ https-proxy=http://user:password@proxy:port
 http-proxy=http://user:password@proxy:port
 ----
 
+=== Running of application in Linux
+If, one wants to run sample restaurant application in Linux environment,follow these steps:
+
+* Open a terminal inside devon distribution, and execute env.sh script as below
+----
+. env.sh
+
+----
+* Traverse to directory where OASP4JS code is present.
+* Change below mentioned line as shown in _package.json_ file.
+Comment this line
+----
+"postinstall": "bower install -F -–allow-root",
+----
+* Install git for linux.
+
+* Install bower
+----
+npm bower install --allow-root
+
+----
+* Install gulp
+
+----
+npm install -g gulp
+----
+* Once this is done, run from the same oasp4js directory.
+----
+
+npm install
+
+----
+
+* Now you should be able to see "bower_components" folder created in the root of oasp4js.
+If not then, again execute
+----
+npm bower install --allow-root
+
+----
+
+* Once done, execute *gulp serve* which will automatically open app in default browser.
+
+
 === Why it is worth using
 
 ==== It offers more than other application seeds
