@@ -1,6 +1,6 @@
 = Devonfw Guide
 Jhonatan Core <jhcore@capgemini.com>
-v2.1.2
+v2.2.0
 
 :imagesdir: ./images
 :footnote: test footnote from asciidoc
@@ -15,8 +15,8 @@ This document contains the complete compendium of the https://troom.capgemini.co
 
 **Current versions:**
 
-* DevonfwGuide - v2.1.2
-* Devonfw - v2.1.2
+* DevonfwGuide - v2.2.0
+* Devonfw - v2.2.0
 
 **Authors:**
 
@@ -146,6 +146,10 @@ include::cookbook-async-module[]
 <<<<
 
 include::cookbook-integration-module[]
+
+<<<<
+
+include::cookbook-compose-for-redis-module[devonfw Compose for Redis module]
 
 <<<<
 
@@ -345,6 +349,8 @@ include::Client-GUI-Cordova-How-to-start-cordova-project[]
 
 :leveloffset: 2
 
+include::getting-started-oasp4js-introduction[]
+////
 include::Client-GUI-Angular-Introduction-to-oasp4js[]
 
 <<<<
@@ -388,9 +394,10 @@ include::Client-GUI-Angular-Gulp-Tasks[]
 
 include::Client-GUI-File-Upload-and-Download[]
 
-
+////
 :leveloffset: 0
 
+////
 == IDE and Project Setup with Oomph
 
 :leveloffset: 2
@@ -427,7 +434,7 @@ include::Oomph_troubleshooting[]
 
 
 :leveloffset: 0
-
+////
 == Appendix
 
 :leveloffset: 2

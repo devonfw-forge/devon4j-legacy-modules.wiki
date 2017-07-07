@@ -15,20 +15,20 @@ The idea behind the asynchronous processing model is to separate connection acce
 The above concept is implemented in Devonfw through the _async module_. Therefore, you can include it in your project and will be able to apply the async process of requests in the REST services of your apps in a few steps, avoiding the complex details of the implementation.
 
 === Adding the async module dependency to your project
-To access the functionality of the _async module_, you will need to include its dependency in your project's pom.xml
+To access the functionality of the _async module_, you will need to include its dependency in your project's pom.xml. Verify that the _version_ matches the last available version of the module.
 
 [source,xml]
 ----
  <dependency>
     <groupId>com.capgemini.devonfw.modules</groupId>
     <artifactId>devonfw-async</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
+    <version>2.2.0</version>
 </dependency>
 ----
 
 [WARNING]
 ====
-The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case, you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon` and execute the command `mvn install`.
+The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case, you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon\modules` and execute the command `mvn install`.
 If the project is already imported in Eclipse then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
 ====
 

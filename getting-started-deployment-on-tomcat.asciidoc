@@ -36,7 +36,7 @@ After that, if the process goes right, the client app should have been "installe
 image::images/devonfw-deployment/tutorial_devon_jspackaging_process02.png[,width="450",link="images/devonfw-deployment/tutorial_devon_jspackaging_process02.png"]
 
 == Preparing the server
-The Java server application contains a _pom.xml_ file (3). In this _pom.xml_ file we should add the dependency to the _.jar_ client that we have just created using the references to the _groupId_, _artifactId_ and _version_ that we have spefified in the client _pom.xml_.
+The Java server application contains a _pom.xml_ file (3). In this _pom.xml_ file we should add the dependency to the _.jar_ client that we have just created using the references to the _groupId_, _artifactId_ and _version_ that we have specified in the client _pom.xml_.
 
 So in the _pom.xml_ file of our server project we should add:
 
@@ -111,14 +111,14 @@ Finally we are going to package both client and server applications into the sam
 mvn package -P jsclient
 ----
 
-== Deploy on Tomcat 7
+== Deploy on Tomcat
 
-To deploy packaged Web Application Archive (.war) file on Tomcat 7, make below changes in java core application pom.xml file.
+To deploy packaged Web Application Archive (.war) file that is integrated with client (Angular or Sencha Client) on Tomcat7/Tomcat 8, make below changes in java core application pom.xml file.
 
 Example: For "oasp4j" project, make following changes in core application's "pom.xml" which is located in "oasp4j/samples/core/pom.xml".
 
-. Modify dependency "spring-boot-starter-web" and add exclusions.
-. Add new dependency "spring-boot-starter-tomcat".
+- Modify dependency "spring-boot-starter-web" and add exclusions.
+- Add new dependency "spring-boot-starter-tomcat".
 
 [source,xml]
 ----
@@ -140,6 +140,45 @@ Example: For "oasp4j" project, make following changes in core application's "pom
 </dependency>
 ...
 ----
+- Comment the code inside core\src\main\java\io\oasp\gastronomy\restaurant\general\service\impl\config\ServletInitializer.java. This is not needed as we will be overriding the 'configure' method inside core\src\main\java\io\oasp\gastronomy\restaurant\SpringBootApp.java. 
+
+[source,java]
+----
+public class SpringBootApp extends SpringBootServletInitializer {
+
+  @Override
+  protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+
+    return application.sources(SpringBootApp.class);
+  }
+
+  /**
+   * Entry point for spring-boot based app
+   *
+   * @param args - arguments
+   */
+  public static void main(String[] args) {
+
+    SpringApplication.run(SpringBootApp.class, args);
+  }
+}
+----
+- Activate the 'jsclient' profile in server/pom.xml. Please see the snippet below. 
+ 
+[source,xml]
+----
+ <profiles>
+    <profile>
+      <id>jsclient</id>
+      <activation>
+        <!--<activeByDefault>true</activeByDefault>-->
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      .....
+      .....
+     </profile>
+</profiles>
+----
 
 Build the project and create packaged .war file. 
 
@@ -151,4 +190,18 @@ To deploy this .war file on Tomcat 7, follow the steps given below:
 . Start Tomcat by running "startup.bat" under "TOMCAT_HOME/bin" folder.
 . By default Tomcat will start on port "8080".
 
+== Running Bootified War
 
+To run bootified war file , follow the steps given below:
+
+. cd oasp4j\samples
+. Execute 'mvn clean install'
+. cd oasp4j\samples\server\target.
+. Execute 'java -jar oasp4j-sample-server-bootified.war'
+
+=== Application context root
+In the case of bootified war, the context root will be '/' and not 'oasp4j-sample-server'. 
+
+So, to access the application after the bootified war is launched , one has to access it via http://localhost:8080/login or if the user wants to have a context root , then they can define the context 'oasp4j-sample-server' in oasp4j\samples\core\src\main\resources\application.properties 
+
+Make sure oasp4j\samples is built by executing 'mvn clean install' for this oasp4j\samples project and access it via http://localhost:8080/oasp4j-sample-server. The context root defined in oasp4j\samples\core\src\main\resources\config\application.properties will not be available since it is excluded from the war that is generated.  

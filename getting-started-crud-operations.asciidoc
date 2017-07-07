@@ -14,7 +14,7 @@ If you want to create the application from scratch:
 - Go to a desired directory and use the Maven command
 [source,batch]
 ----
-mvn -DarchetypeVersion=2.1.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
+mvn -DarchetypeVersion=2.3.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
 ----
 - Open Eclipse and Import the new _tutorial_ project as _Existing Maven Project_
 
@@ -975,7 +975,7 @@ In the example, we use the function _getBeanMapper()_. This function provides us
 
 ==== Step 6: Add pagination
 
-To add pagination support to our Table CRUD, the first step is creating a new Table TO that extends the `SearchCriteriaTo` class. This class forms the foundation for every request which needs search or pagination funcionality.
+To add pagination support to our Table CRUD, the first step is creating a new Table TO that extends the `SearchCriteriaTo` class. This class forms the foundation for every request which needs search or pagination functionality.
 
 .TableSearchCriteriaTo.java
 [source,java]

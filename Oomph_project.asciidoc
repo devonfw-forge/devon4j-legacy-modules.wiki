@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Creation of Projects in the devon Project Catalog
@@ -25,11 +25,11 @@ In this section we'll describe the starting point for a Project that clones a Gi
 
 Create a new Project file (`Ctrl+N`->Oomph->Setup Project Model).
 
-image:images/oomph/project/01_new.png[New Wizard]
+image::images/oomph/project/01_new.png[width=450, align="center", title="New Wizard", link="images/oomph/project/01_new.png"]
 
 Chose _Simple Project_ and fill in the gaps. The label will be used when the Project is displayed in Oomph and the name is used internally only. Per convention the location of the setup file is `/docs/oomph/projects/` (with activated gh pages on the `docs` folder).
 
-image:images/oomph/project/02_creation.png[New Project Wizard]
+image::images/oomph/project/02_creation.png[width=450, align="center", title="New Project Wizard", link="images/oomph/project/02_creation.png"]
 
 You'll end up with the following content : image:images/oomph/project/03_emptyfile.png[New Project File]
 
@@ -54,13 +54,13 @@ Right click on the Git Clone Task > _new Sibling_ > _Variable_ and name that var
 Right Click now on the created variable task and add as a child a _Variable Choice_. Each _Variable Choice_ will be represent a way to connect with github. Most commonly it will be via HTTP or SSH. The following set up will allow to checkout forks. For that we introduce the `github.user.name` variable. If you don't want that simply replace the variable with the Github user of your choice.
 
 * For HTTPS access set the value to `https://github.com/${github.user.name}/ ... .git`. As label you should choose 'HTTP'. The label will be visible to the user in the Dropdown menue of this variable.
-* For SSH access set the value to `ssh://git@github.com:${github.user.name}/ ... .git`.
+* For SSH access set the value to `ssh://git@github.com/${github.user.name}/ ... .git` or `git@github.com:${github.user.name}/... .git`
 
 Now add a variable called `github.user.name` with a default value of your choice, typically the original user of the repository (in our case `devonfw`).
 
 Your file will look like this:
 
-image:images/oomph/project/04_gitclone.png[Project with git checkout]
+image::images/oomph/project/04_gitclone.png[width=450, align="center", title="Project with git checkout", link="images/oomph/project/04_gitclone.png"]
 
 For better readability of the file the git related task can be boundled in a _Compound Task_.
 
@@ -84,7 +84,7 @@ Furthermore you can add logical predicates as children to the _Source Locator_ t
 
 You can add multiple _Source Locators_ to the _Maven Import_.
 
-image:images/oomph/project/05_basicproject.png[Basic Project Build]
+image::images/oomph/project/05_basicproject.png[width=300, align="center", title="Basic Project Build", link="images/oomph/project/05_basicproject.png"]
 
 == Additional Project Configurations
 

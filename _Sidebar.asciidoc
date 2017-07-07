@@ -43,8 +43,10 @@
 * link:devon-guide-production-line-for-beginners[Production Line for Beginners]
 * link:devon-guide-production-line[devonfw on the Production Line]
 * link:devon-in-bluemix[devonfw in IBM Bluemix]
+* link:Configuring-&-Running-Bootified-WAR[Configuring & Running Bootified WAR]
 * link:cookbook-Deployment-on-Wildfly[Deployment on Wildfly]
 * link:cookbook-Deployment-on-WebSphere[Deployment on WebSphere]
+* link:Deployment-on-WebLogic[Deployment on WebLogic]
 * link:cookbook-cobigen-advanced-use-cases-soap-and-nested-data[Cobigen advanced use cases: SOAP and nested data]
 * link:Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[Compatibility guide for Java7, Java8 and Tomcat7, Tomcat8]
 
@@ -115,6 +117,7 @@
 
 == Appendix
 
+* link:release-notes-version-2.2[Release Notes devonfw version 2.2]
 * link:release-notes-version-2.1[Release Notes devonfw version 2.1]
 * link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
 * link:devon-guide-working-with-git-and-github[Working with Git and Github]

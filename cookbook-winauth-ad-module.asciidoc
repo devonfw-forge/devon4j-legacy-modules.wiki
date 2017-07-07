@@ -17,20 +17,20 @@ Winauth-ad module provides a simple authentication for your Devon applications. 
 
 ==== Step 1: Add the module dependency
 
-Include the dependency of the module in pom.xml
+Include the dependency of the module in pom.xml. Verify that the _version_ matches the last available version of the module.
 
 [source,xml]
 ----
 <dependency>
       <groupId>com.capgemini.devonfw.modules</groupId>
       <artifactId>devonfw-winauth-ad</artifactId>
-      <version>2.1.0-SNAPSHOT</version>
+      <version>2.2.0</version>
 </dependency>
 ----
 
 [WARNING]
 ====
-The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon` and execute the command `mvn install`.
+The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon\modules` and execute the command `mvn install`.
 If project is already imported in Eclipse then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
 ====
 

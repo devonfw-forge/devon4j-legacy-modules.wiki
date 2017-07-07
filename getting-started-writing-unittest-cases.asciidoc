@@ -31,12 +31,12 @@ Fist of all, check the dependencies of the module in _pom.xml_ file.
 </dependency>
 ----
 
-In a OASP4J project, you have your own Component Test methods, so you need your new _JUnit Test_ class to extend _ComponentTest_ class of the OASP4J module test.
+In a OASP4J project, you have your own Component Test methods, so you need your new _JUnit Test_ class to extend _AbstractComponentTest_ class of the OASP4J module test.
 
 [source,java]
 ----
-@SpringApplicationConfiguration(classes = { SpringBootApp.class })
-public class MyClassTest extends ComponentTest {
+@SpringBootTest(classes = { SpringBootApp.class })
+public class MyClassTest extends AbstractComponentTest {
 
   @Test
   public void test() {
@@ -49,7 +49,7 @@ This is a very simple test that verifies if the boolean value `true` is true. An
 
 [NOTE]
 =====
-You are including the `@SpringApplicartionContext` annotation in order to define an application context to your test. Without the context of the application, the test gets a fatal error, because you can't test a non-running application. 
+You are including the `@SpringBootTest` annotation in order to define an application context to your test. Without the context of the application, the test gets a fatal error, because you can't test a non-running application. 
 
 You can include a configuration location in the last annotation, if you need it, or use `@ContextConfiguration(locations = { "classpath:my-bean-context.xml" })`. For this tutorial, it's unnecessary because your test is the most simplest test you can perform.
 =====
@@ -68,12 +68,12 @@ In the above image, Eclipse shows a red rectangle because one of the tests has b
 * Blue cross: the test fails in some test method like `asserThan()` (like your case)
 * Green check: the test is OK
 
-In above case, you have a simple failure because your test has a `assertThat(false).isTrue()` meaning check if `true == false`. Now, lets discuss how to fix the failure and run the test again.
+In above case, you have a simple failure because your test has a `assertThat(false).isTrue()` meaning check if `true == false`. Now, let's discuss how to fix the failure and run the test again.
 
 [source,java]
 ----
-@SpringApplicationConfiguration(classes = { SpringBootApp.class })
-public class MyClassTest extends ComponentTest {
+@SpringBootTest(classes = { SpringBootApp.class })
+public class MyClassTest extends AbstractComponentTest {
 
   @Test
   public void test() {
@@ -137,8 +137,8 @@ Thus, you have the wire of your calculator. In this case, the implementation is 
 CalculatorTest.java
 [source,java]
 ----
-@SpringApplicationConfiguration(classes = { SpringBootApp.class })
-public class CalculatorTest extends ComponentTest {
+@SpringBootTest(classes = { SpringBootApp.class })
+public class CalculatorTest extends AbstractComponentTest {
   private Calculator calculator = new Calculator();
 
   @Test
@@ -161,7 +161,7 @@ image::images/writing-unittest-cases/getting-started-writing-unittest-cases-TDD-
 
 Obviously, the test shows some failures as expected because the Calculator doesn't work yet. 
 
-The fact, this is more of a metaphoric step, as the implementation is in progress and it is obvious to get errors after running the test. As it is the cycle of the TDD, you need to write a test that will fail certainly so that the code to satisfy the test can be written. Surely, this will help to keep the code simple and lean.
+The fact, this is more of a metaphoric step, as the implementation is in progress and it is obvious to get errors after running the test. As it is the cycle of the TDD, you need to write a test that will fail certainly so that the code to satisfy the test can be written. Surely, this will help to keep the code simple and clean.
 
 
 [NOTE]

@@ -7,7 +7,7 @@ toc::[]
 
 An Ext JS application’s UI is made up of one or many widgets called Components. All Components are subclasses of the Ext.Component class which allows them to participate in automated lifecycle management including instantiation, rendering, sizing and positioning, and destruction. Ext JS provides a wide range of useful Components out of the box, and any Component can easily be extended to create a customized Component.
 
-To know more about Components visit https://docs.sencha.com/extjs/6.0/core_concepts/components.html[Sencha] wesite.
+To know more about Components visit http://docs.sencha.com/extjs/6.5.0/guides/core_concepts/components.html[Sencha] wesite.
 
 = Creating Custom Components
 
@@ -56,7 +56,7 @@ The render method is called (This is done by a Container’s layout manager). Th
 
 
 
-image::images/devon4sencha/ext-component-subclass.png[Disable Buttons,width="450",link="images/devon4sencha/ext-component-subclass.png"]
+image::images/devon4sencha/ext-component/devon_guide_sencha_define_ext_component_template_pattern.png[Disable Buttons,width="450",link="images/devon4sencha/ext-component/devon_guide_sencha_define_ext_component_template_pattern.png"]
 
 Here is an example of a Component subclass that implements the onRender method:
 

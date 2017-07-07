@@ -1,13 +1,13 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Adding Content to the Index
 
-On this page we'll give a tutorial on how the index works and how to contribute to our index at http://devonfw.github.io/devon-ide/oomph/index
+On this page we'll give a tutorial on how the index works and how to contribute to our index at http://devonfw.github.io/devon-ide/oomph/index/org.eclipse.setup
 
 == Structure of the Index
 
-image:images/oomph/adding-content/01_index-structure.png[Structure of the Index]
+image::images/oomph/adding-content/01_index-structure.png[width=450, align="center", title="Structure of the Index", link="images/oomph/adding-content/01_index-structure.png"]
 
 === The Index
 
@@ -19,9 +19,9 @@ There are two different kinds of Catalogs: the Product and the Project Catalogs.
 
 A Product Catalog contains the Product setup files. Furthermore tasks that are shared across all Products can be defined here. In case of the devon Product Catalog those are the p2 plugins for the Oomph tasks and the general _Installation_ task that triggers the installation of a product.
 
-The devon Product Catalog can be found http://devonfw.github.io/devon-ide/oomph/products/catalof_devonfw.setup[here].
+The devon Product Catalog can be found http://devonfw.github.io/devon-ide/oomph/products/catalog_devonfw.setup[here].
 
-The devon Project Catalog can be found http://devonfw.github.io/devon-ide/oomph/projects/catalof_devonfw.setup[here].
+The devon Project Catalog can be found http://devonfw.github.io/devon-ide/oomph/projects/catalog_devonfw.setup[here].
 
 === The Content
 
@@ -55,6 +55,10 @@ To add e.g. a Product at `http://devonfw.github.io/oomph/products/your-product.s
 ----
 <product href="http://devonfw.github.io/oomph/products/your-product.setup#/"/>
 ----
+
+////
+TODO: fix link
+////
 to the https://github.com/devonfw/devon-ide/blob/master/docs/oomph/products/catalog_devonfw.setup[devon Product Catalog file].
 
 To add a Project add
@@ -63,4 +67,8 @@ To add a Project add
 ----
 <project href="http://devonfw.github.io/oomph/projects/your-project.setup#/"/>
 ----
+
+////
+TODO: fix link
+////
 to the https://github.com/devonfw/devon-ide/blob/master/docs/oomph/projects/catalog_devonfw.setup[devon Project Catalog file].
