@@ -1,6 +1,6 @@
 # devonfw Guide
 
-*version 2.2-SNAPSHOT*
+*version 2.2.0*
 
 ## Getting Started with the Service Layer
 
