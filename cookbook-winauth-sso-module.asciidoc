@@ -158,7 +158,7 @@ public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
       UserProfile profile = this.usermanagement.findUserProfileByLogin(username);
 
       UsernamePasswordAuthenticationToken auth =
-          new UsernamePasswordAuthenticationToken(profile, getAutoritiesByProfile(profile));
+          new UsernamePasswordAuthenticationToken(username, null, getAutoritiesByProfile(profile));
 
       SecurityContextHolder.getContext().setAuthentication(auth);
     } catch (Exception e) {
@@ -169,7 +169,7 @@ public class NegotiateSecurityFilterCustomized extends NegotiateSecurityFilter {
     return true;
   }
 
-  private Object getAutoritiesByProfile(UserProfile profile) {
+  private Set<GrantedAuthority> getAutoritiesByProfile(UserProfile profile) {
 
     Set<GrantedAuthority> authorities = new HashSet<>();
     Collection<String> accessControlIds = new ArrayList<>();
@@ -238,5 +238,18 @@ public void configure(HttpSecurity http) throws Exception {
         .authenticationEntryPoint(this.sso.getSSOFilterEntryPoint());
 }
 ----
+
+Update the _src/main/resources/config/app/security/access-control-schema.xml_ with entry shown below
+
+```xml
+<group id="Chief" type="role">
+    <inherits>
+      <group-ref>ReadMasterData</group-ref>
+    </inherits>
+    <permissions>
+      <permission id="doSuperThings"/>
+    </permissions>
+  </group>
+```
 
 And that's all! Now, you have a simple SSO Authentication with a custom _UserDetails_ and you can use the server _current user_ by default.
