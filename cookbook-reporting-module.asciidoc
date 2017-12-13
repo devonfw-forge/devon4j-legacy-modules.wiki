@@ -21,8 +21,8 @@ Include the starter in your pom.xml, verify that the _version_ matches the last 
 [source,xml]
 ----
 <dependency>
-   <artifactId>devonfw-reporting-starter</artifactId>
    <groupId>com.capgemini.devonfw.starter</groupId>
+   <artifactId>devonfw-reporting-starter</artifactId>
    <version>${devonfw.version}</version>
 </dependency>
 ----
