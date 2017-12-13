@@ -87,7 +87,7 @@ To simplify starting with projects based on microservices, Devonfw includes two 
 
 === Create New Microservices infrastructure application
 
-To generate a new microservices infrastructure application through the Devonfw archetype you only need to open a Devonfw console (_console.bat_ script) and follow the same steps described in link:getting-started-creating-new-devonfw-application[getting started creating new devonfw application]. But, instead of using the _standard_ archetype, we must provide the special infrastructure archetype `archetype-microservice-infra`. Remember to provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters:
+To generate a new microservices infrastructure application through the Devonfw archetype you only need to open a Devonfw console (_console.bat_ script) and follow the same steps described in link:getting-started-creating-new-devonfw-application[getting started creating new devonfw application]. But, instead of using the _standard_ archetype, we must provide the special infrastructure archetype `archetype-microservice-infra`. Remember to provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, Also provide the -DarchetypeVersion with latest value:
 
 [source, bash]
 ----
@@ -118,7 +118,7 @@ This service runs by default on port _9999_, although, as in previous services, 
 
 === Create New Microservices Application 
 
-To generate a new microservice project through the Devonfw archetype, as in previous archetype example, you can follow the instructions explained in link:getting-started-creating-new-devonfw-application[getting started creating new devonfw application]. But, instead of using the _standard_ archetype, we must provide the special microservices archetype `archetype-microservices`. Open a Devonfw console (_console.bat_ script) and launch a _Maven_ command like the following (provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters):
+To generate a new microservice project through the Devonfw archetype, as in previous archetype example, you can follow the instructions explained in link:getting-started-creating-new-devonfw-application[getting started creating new devonfw application]. But, instead of using the _standard_ archetype, we must provide the special microservices archetype `archetype-microservices`. Open a Devonfw console (_console.bat_ script) and launch a _Maven_ command like the following (provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, also provide the -DarchetypeVersion with latest value):
 
 [source, bash]
 ----
@@ -537,13 +537,14 @@ With these three steps you can use the new security object with the custom attri
 
 Once the microservice has been created through its archetype, you need to have a series of points in mind to configure it correctly:
 
-- The microservice must have the `microservices` module as dependency in its `pom.xml` configuration to be able to use the interceptors and the generic configuration.
+- The microservice must have the `microservices` starter in its `pom.xml` configuration to be able to use the interceptors and the generic configuration.
 
 [source,xml]
 ----
 <dependency>
-  <groupId>com.capgemini.devonfw.microservices</groupId>
-  <artifactId>microservices</artifactId>
+      <groupId>com.capgemini.devonfw.starter</groupId>
+      <artifactId>devonfw-microservices-starter</artifactId>
+      <version>${devonfw.version}</version>
 </dependency>
 ----
 
