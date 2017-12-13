@@ -15,7 +15,7 @@ For more information, visit https://en.wikipedia.org/wiki/Active_Directory[wikip
 
 Winauth-ad module provides a simple authentication for your Devon applications. To implement authentication in your Devon project, follow the next steps:
 
-==== Step 1: Add the module dependency
+==== Step 1: Add the starter
 
 Include the starter in pom.xml. Verify that the _version_ matches the last available version of the module.
 
