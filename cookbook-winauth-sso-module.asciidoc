@@ -15,7 +15,7 @@ For more information, visit https://en.wikipedia.org/wiki/Single_sign-on[wikiped
 
 _Winauth SSO_ module provides a simple _Single sign-on_ authentication for your Devon applications. If you want to implement this kind of authentication in a Devon project, follow the next steps:
 
-==== Step 1: Add the dependency
+==== Step 1: Add the starter
 
 Include the starter in pom.xml. Verify that the _version_ matches the last available version of the module:
 
