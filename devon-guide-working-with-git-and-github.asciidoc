@@ -1,13 +1,18 @@
 :toc: macro
 toc::[]
 
-= Working with Git and Github
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
 
-== What is a version control system
+== Working with Git and Github
+
+=== What is a version control system
 
 A version control system (VCS) allows you to track the history of a collection of files. It supports creating different versions of this collection. Each version captures a snapshot of the files at a certain point in time and the VCS allows you to switch between these versions. These versions are stored in a specific place, typically called a repository.
 
-== What are Git and Github
+=== What are Git and Github
 
 Git is currently the most popular implementation of a distributed version control system.
 
@@ -21,7 +26,7 @@ GitHub is a web-based Git repository hosting service. It offers all of the distr
 
 Both, the Open Source as well as the IP parts of Devon are hosted on Github. The workflow is based on the default workflow as being supported by GitHub.
 
-== Devon and OASP4J Workflow for Git
+=== Devon and OASP4J Workflow for Git
 
 When you work with Git on a https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] project, you need to take into account that you are always working with a local copy of the remote repository.
 
@@ -29,7 +34,7 @@ The image below can help you to have a clear view about the way to work with Git
 
 image::images/working-with-git/devon-guide-working-with-git-diagram.PNG[,width="450", link="images/working-with-git/devon-guide-working-with-git-diagram.PNG"]
 
-=== Step 1 Create a new Fork
+==== Step 1 Create a new Fork
 
 To avoid problems with OASP/Devon repositories, you need to create your own copy (a "fork") of the repository.
 
@@ -41,7 +46,7 @@ A fork is a copy of a repository. Forking a repository, allows you to freely exp
 
 Most commonly, forks are used, either to propose changes to someone else's project or to use someone else's project as a starting point for your own ideas.
 
-=== Step 2 Clone the repository
+==== Step 2 Clone the repository
 
 Now, copy the forked repo (created in the last step) on your local machine. This process is called "making a clone". To do so, you need to open a console (for example: GitBash) and then execute the next commands, in the directory where you want to create the local copy of the remote repository.
 
@@ -59,7 +64,7 @@ git clone https://github.com/<your_git_user>/oasp4j
 
 Now, you have a local copy of the repository.
 
-=== Step 3 Define the repository URL
+==== Step 3 Define the repository URL
 
 To avoid problems with the Git URLs repositories, you can redefine the label used by git as a shortcut for the repository´s URL. The standard label "origin" will be replaced by your GitHub username.
 
@@ -114,7 +119,7 @@ Now, rename the origin remote repository the with following command:
 git remote rename origin <your_git_user>
 ----
 
-=== Step 4 Working with Topic Branches
+==== Step 4 Working with Topic Branches
 
 The previous steps were an introduction about how you can get the remote repositories on your local machine. Now, you need to work with this repository. To do so, you need to create a new topic branch.
 
@@ -150,7 +155,7 @@ To move to another branch, you need to use:
 git checkout <name_of_existing_branch>
 ----
 
-=== Step 5 Commit the changes
+==== Step 5 Commit the changes
 
 When you are working in a branch and you want to change the branch or you just want to save your change in your local repository, you need to commit the changes.
 
@@ -254,7 +259,7 @@ git commit -am "Commit message"
 
 You need to keep in count the .gitignore file in this case too.
 
-=== Step 6 Push to the remote repository
+==== Step 6 Push to the remote repository
 
 When you want to include your changes in the repository, include it in your remote repository. To do so, you need to push your local topic branch in remote branch.
 
@@ -265,7 +270,7 @@ git push <remote_repository> <topic_branch_origin>:<topic_branch_destiny>
 
 As shown, the <remote_repository> can be the URL of the GitHub repository or the name that you defined in the step 3.
 
-=== Step 7 Pull request
+==== Step 7 Pull request
 
 At this point, you have the modifications in your remote repository, so you can make a pull request to the remote https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J] repository. To do so, you need to go to your fork repository of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J], open the branch you want to pull and then press the button "New pull request".
 
@@ -283,7 +288,7 @@ image::images/working-with-git/devon-guide-working-with-git-new-pull-request-des
 
 When you complete the form, you press the button "Create pull request" and then the pull is sent to be checked and added in the remote original repository.
 
-=== Step 8 Synchronize the repository
+==== Step 8 Synchronize the repository
 
 When your Pull request is included in the original repository, you need to actualize your local and remote repository with the original repository. To do so, first of all, you need to check that you are in the development branch.
 
@@ -310,11 +315,11 @@ git push <your_git_user> develop:develop
 
 As it is commented above, <your_git_user> is the variable defined with the URL of your remote repository (the fork of https://github.com/devonfw/devon[Devon] / https://github.com/oasp/oasp4j[OASP4J]) (Step 3).
 
-== OASP Issue Work
+=== OASP Issue Work
 
-=== Issue creation and resolution
+==== Issue creation and resolution
 
-==== Issue creation
+===== Issue creation
 You can create an issue [here](https://github.com/oasp/oasp4j/issues/new). Please consider the following points:
 
 [square]
@@ -329,7 +334,7 @@ When reporting the errors:
 * Include the behavior you expected.
 * Using a debugger, you might be able to find the cause of the problem and you could be the one to contribute a bug-fix.
 
-==== Preparation for issue resolution
+===== Preparation for issue resolution
 Before you start working on an issue, check out the following points:
 
 [square]
@@ -339,7 +344,7 @@ Before you start working on an issue, check out the following points:
 * Ensure that, you are aware of the branch on which the issue shall be fixed and start your work in the corresponding workspace.
 * If you are using +git+, perform your changes on a feature branch.
 
-==== Definition of Done
+===== Definition of Done
 
 [square]
 * The actual issue is implemented (bug fixed, new feature implemented, etc.).
@@ -347,11 +352,11 @@ Before you start working on an issue, check out the following points:
 * Check the code-style with sonar-Qube in Eclipse. If there are any anomalies in the new or modified code, please rework.
 * Check out the latest code from the branch you are working on (+svn update+, +git pull+ after +git commit+).
 * Make sure that, all the builds and tests are working correctly (+mvn clean install+).
-* Commit your code (+svn commit+, +git push+) - for all your commits, ensure that you should stick to the conventions for code contributions (see link:oasp-code-contributions[code contribution]) and provide proper comments (see link:coding-conventions[coding conventions]).
+* Commit your code (+svn commit+, +git push+) - for all your commits, ensure that you should stick to the conventions for code contributions (see <<Code Contributions,[code contribution>>) and provide proper comments (see <<Code conventions,coding conventions>>).
 * If no milestone was assigned, please assign suitable milestone.
 * Set the issue as done.
 
-== Code Contribution
+=== Code Contribution
 
 We are looking forward to your contribution to OASP4J. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
 
@@ -362,7 +367,7 @@ For contributions to the code, please consider:
 * Before you get started, ensure that you comment the issue accordingly and you are the person assigned to the issue. If there is already someone else assigned, get in contact with him, if you still want to contribute to the same issue. It is better, not to invest into something that is already done by someone else.
 * Create a https://help.github.com/articles/fork-a-repo/[fork] of the repository on github to your private github space.
 * Checkout this fork and do modifications.
-* Ensure that, you stick to the link:coding-conventions[].
+* Ensure that, you stick to the <<Code conventions,Code conventions>>.
 * Check in features or fixes as individual commits associated with an link:../issues[issue] using the commit message format:
 +
 [source]
@@ -376,4 +381,4 @@ As an example:
 [source]
 oasp/oasp4j#1: added REST service for tablemanagement
 * If you completed your feature (bugfix, improvement, etc.), use a https://help.github.com/articles/using-pull-requests/[pull request] to give it back to the community.
-* Also, see the link:oasp-documentation[documentation] guidelines.
+* Also, see the link:https://oasp.github.io/assets/PDF/OASP4J.pdf[documentation] guidelines.

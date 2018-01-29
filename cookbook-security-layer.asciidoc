@@ -1,11 +1,17 @@
 :toc: macro
 toc::[]
 
-= Security
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
+
+== Devon Security Layer
 
 Security is todays most important cross-cutting concern of an application and an enterprise IT-landscape. We seriously care about security and give you detailed guides to prevent pitfalls, vulnerabilities, and other disasters. While many mistakes can be avoided by following our guidelines you still have to consider security and think about it in your design and implementation. The security guides provided by this document will not automatically prevent you from any harm, but they may give you hints and best practices already used in different software products.
 
-== Authentication
+=== Authentication
+
 Definition:
 
 > Authentication is the verification that somebody interacting with the system is the actual subject for whom he claims to be.
@@ -28,12 +34,14 @@ oasp4j uses Spring Security as a framework for authentication purposes. In-memor
   }
 ----
 
-=== Mechanisms
+==== Mechanisms
 
-==== Basic
+===== Basic
+
 Http-Basic authentication can be easily implemented using BasicAuthenticationFilter:
 
-==== Form Login
+===== Form Login
+
 For a form login the spring security implementation might look like this:
 
 [source,java]
@@ -47,7 +55,7 @@ For a form login the spring security implementation might look like this:
 The interesting part is, that there is a login-processing-url, which should be adressed to handle the internal spring security authentication and similarly there is a logout-url, which has to be called to logout a user.
 
 
-=== Preserve original request anchors after form login redirect
+==== Preserve original request anchors after form login redirect
 
 Spring Security will automatically redirect any unauthorized access to the defined login-page. After sucuessful login, the user will be redirected to the original requested URL. The only pitfall is, that anchors in the request URL will not be transmitted to server and thus cannot be restored after successful login. Therefore the oasp4j-security module provides the RetainAnchorFilter, which is able to inject javascript code to the source page and to the target page of any redirection. Using javascript this filter is able to retrieve the requested anchors and store them into a cookie. Heading the target URL this cookie will be used to restore the original anchors again.
 
@@ -88,9 +96,12 @@ This documentation depends on Spring Security v4.2.3.RELEASE:
 
 * http://docs.spring.io/spring-security/site/docs/4.2.3.BUILD-SNAPSHOT/reference/htmlsingle/#ns-custom-filters
 
-These lists will be maintained each release, which will include a Spring Security upgrade. Thus first, we will not loose any changes from the possibly updated default filter chain of Spring Security. Second, due to the absolute declaration of the filter order, you might not get any strange behavior in your system after upgrading to a new version of Spring Security.
+These lists will be maintained each release, which will include a Spring Security upgrade. 
+Thus first, we will not loose any changes from the possibly updated default filter chain of Spring Security. 
+Second, due to the absolute declaration of the filter order, you might not get any strange behavior in your system after 
+upgrading to a new version of Spring Security.
 
-=== Users vs. Systems
+==== Users vs. Systems
 If we are talking about authentication we have to distinguish two forms of principals:
 
 * human users
@@ -98,13 +109,13 @@ If we are talking about authentication we have to distinguish two forms of princ
 
 While e.g. a Kerberos/SPNEGO Single-Sign-On makes sense for human users it is pointless for authenticating autonomous systems. So always keep this in mind when you design your authentication mechanisms and separate access for human users from access for systems.
 
-== Authorization
+=== Authorization
 
 **Definition:**
 
 > Authorization is the verification that an authenticated user is allowed to perform the operation he intends to invoke.
 
-=== Clarification of terms
+==== Clarification of terms
 
 For clarification we also want to give a common understanding of related terms that have no unique definition and consistent usage in the wild.
 
@@ -132,7 +143,7 @@ The access model provided by oasp4j-security follows this suggestions:
 * We try to avoid negative permissions, that is a user has no permission by default but only those granted to him additively permit him for executing use cases.
 * Technically we consider permissions as a secret of the application. Administrators shall not fiddle with individual permissions but grant them via groups. So the access management provides a list of strings identifying the Access Controls of a user. The individual application itself contains these Access Controls in a structured way, whereas each group forms a permission tree.
 
-=== oasp4j-security
+==== oasp4j-security
 
 The OASP4J applications provide a ready to use module _oasp4j-security_ that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
 
@@ -144,7 +155,7 @@ The diagram shows the model of _oasp4j-security_ that separates two different as
 * The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
 * The application security is using _oasp4j-security_ and defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file _access-control-schema.xml_ (see https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
 
-==== Access Control Schema
+===== Access Control Schema
 
 The `oasp4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions. The general terms discussed above can be mapped to the implementation as follows:
 
@@ -220,7 +231,7 @@ Group permissions are collected that principal is part of and is used to decide 
     }
 ----
 
-==== Configuration on URL level
+===== Configuration on URL level
 
 The authorization (in terms of Spring security "access management") can be enabled seperately for different url patterns, the request will be matched against. The order of these url patterns is essential as the first matching pattern will declare the access restriction for the incoming request (see access attribute). Here an example:
 
@@ -233,7 +244,7 @@ The authorization (in terms of Spring security "access management") can be enabl
           .anyRequest().authenticated()
 ----
 
-==== Configuration on Java Method level
+===== Configuration on Java Method level
 As state of the art oasp4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
 We will use the _JSR250_ annotations, mainly `@RolesAllowed`, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer. Here is an example:
 
@@ -276,7 +287,7 @@ More in detail, imagine that you have two types of users in your app: _customers
 
 As you can see we have created two roles _Customer_ and _Admin_. The _Customer_ can _SeeProducts_ and the _Admin_ inherits permissions from _Customer_, so he can also _SeeProducts_, and in addition to that we have defined an new permission _CreateProduct_ to allow only him to create new products.
 
-2 - Is recommended, although optional, to use an intermediate class to manage the permission terminology to avoid errors. So we could create a class _PermissionConstants_ and store there the permission names. You can use link:getting-started-Cobigen#step-2-generate-the-permissionconstants-class[Cobigen] to easily generate this class.
+2 - Is recommended, although optional, to use an intermediate class to manage the permission terminology to avoid errors. So we could create a class _PermissionConstants_ and store there the permission names. You can use <<Step 2: Generate the PermissionConstants class,Cobigen>> to easily generate this class.
 
 [source,java]
 ----
@@ -320,21 +331,21 @@ public class ProductmanagementImpl extends AbstractComponentFacade implements Pr
 
 At this point, with these three simple steps, the regular customers can see the products but not create new ones, while _admins_ can do both operations. 
 
-==== Check Data-based Permissions
+===== Check Data-based Permissions
 Currently, we have no best practices and reference implementations to apply permission based access on an application's data.
 Nevertheless, this is a very important topic due to the high standards of data privacy & protection especially in germany. We will further investigate this topic and we will adress it in one of the next releases. For further tracking have a look at https://github.com/oasp/oasp4j/issues/125[issue #125].
 
-=== Spring Security APIs and their usage in OASP4j
-==== UsersDetailsService
+==== Spring Security APIs and their usage in OASP4j
+===== UsersDetailsService
 _UserDetailsService_ is a core interface used to load user-specific data. It has loadUserByUsername() method to find a user entity and can be overridden to provide custom implementation. For further reading follow the Spring Security documentation https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#jc-authentication-userdetailsservice[here]
 
-==== BaseUserDetailsService
+===== BaseUserDetailsService
 This is a custom implementation of Spring's _UserDetailsService_. It overrides loadUserByUsername() method and returns _UserDetails_ with user data and authorities. This implementation of _UserDetailsService_ is further used in _AbstractWebSecurityConfig_.
 
-==== AbstractWebSecurityConfig
+===== AbstractWebSecurityConfig
 This class extends Spring Security's class _WebSecurityConfigurerAdapter_ and overrides configure() method. Here _BaseUserDetailsService_ is set in Spring HttpSecurity that configures web based security for http requests.
 
-== Vulnerabilities and Protection
+=== Vulnerabilities and Protection
 Independent from classical authentication and authorization mechanisms there are many common pitfalls that can lead to vulnerabilities and security issues in your application such as XSS, CSRF, SQL-injection, log-forging, etc. A good source of information about this is the https://www.owasp.org[OWASP].
 We address these common threats individually in _security_ sections of our technological guides as a concrete solution to prevent an attack typically depends on the according technology. The following table illustrates common threats and contains links to the solutions and protection-mechanisms provided by the OASP:
 
@@ -344,11 +355,11 @@ We address these common threats individually in _security_ sections of our techn
 |*Thread*|*Protection*|*Link to details*
 |https://www.owasp.org/index.php/Top_10_2013-A1-Injection[A1 Injection]
 |validate input, escape output, use proper frameworks
-|link:getting-started-Data-Access-Layer#security[data-access-layer guide]
+|<<Data-Access Layer Security,data-access-layer guide>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A2-Broken_Authentication_and_Session_Management[A2 Broken Authentication and Session Management]
 |encrypt all channels, use a central identity management with strong password-policy
-|xref:authentication[Authentication]
+|<<Authentication,Authentication>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)[A3 XSS]
 |prevent injection (see A1) for HTML, JavaScript and CSS and understand same-origin-policy
@@ -356,7 +367,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A4-Insecure_Direct_Object_References[A4 Insecure Direct Object References]
 |Using direct object references (IDs) only with appropriate authorization
-|link:getting-started-logic-layer#security[logic-layer]
+|<<Logic Layer Security,logic-layer>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A5-Security_Misconfiguration[A5 Security Misconfiguration]
 |Use OASP application template and guides to avoid
@@ -364,15 +375,15 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A6-Sensitive_Data_Exposure[A6 Sensitive Data Exposure]
 |Use secured exception facade, design your data model accordingly
-|link:getting-started-Creating-Rest-Service#rest-exception-handling[REST exception handling]
+|<<REST Exception Handling,REST exception handling>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A7-Missing_Function_Level_Access_Control[A7 Missing Function Level Access Control]
 |Ensure proper authorization for all use-cases, use `@DenyAll` als default to enforce
-|xref:authorization[Method authorization]
+|<<Authorization,Method authorization>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[A8 CSRF]
 |secure mutable service operations with an explicit CSRF security token sent in HTTP header and verified on the server
-|link:getting-started-Creating-Rest-Service#csrf[service-layer security]
+|<<CSRF,service-layer security>>
 
 |https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[A9 Using Components with Known Vulnerabilities]
 |subscribe to security newsletters, recheck products and their versions continuously, use OASP dependency management
@@ -384,7 +395,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Log_Forging[Log-Forging]
 |Escape newlines in log messages
-|link:getting-started-logging-and-auditing#security[logging security]
+|<<Logging and Auditing Security,logging security>>
 |=======================
 
 Tool for testing your web application against vulnerabilities: https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project[OWASP Zed Attack Proxy Project]

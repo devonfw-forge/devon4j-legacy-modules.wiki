@@ -1,133 +1,222 @@
-= devonfw Guide
-== Getting Started
-* link:wiki[Home]
-* link:getting-started-introduction-to-devonfw[Introduction to devonfw]
-* link:devcon-user-guide[Devcon - User Guide]
-* link:getting-started-download-and-install[Download and Install devonfw]
-* link:getting-started-the-devon-ide[The devonfw IDE]
-* link:getting-started-running-sample-application[Running Sample Application]
-* link:getting-started-distribution-structure[devonfw Distribution Structure]
-* link:getting-started-creating-new-devonfw-application[Create New Application]
-* link:getting-started-oasp-app-structure[OASP4J Application Structure]
-* link:getting-started-understanding-oasp4j-spring-boot-config[Understanding the OASP4J & Spring Boot Configuration]
-* link:getting-started-database-configuration[Database Configuration]
-* link:getting-started-set-up-and-maintain-database-schemas-with-flyway[Set up and maintain database schemas with Flyway]
-* link:getting-started-bean-mapping-using-dozer[Bean Mapping using Dozer]
-* link:getting-started-writing-unittest-cases[Write Unit Test Cases]
-* link:getting-started-logging-and-auditing[Logging and Auditing]
-* link:getting-started-Data-Access-Layer[Data Access Layer]
-* link:getting-started-crud-operations[CRUD Operations and DAO Implementation]
-* link:getting-started-Cobigen[Generate code with Cobigen]
-* link:getting-started-transfer-objects[Transfer Objects : ETOs and CTOs]
-* link:getting-started-logic-layer[Logic Layer]
-* link:getting-started-Creating-Rest-Service[Create Rest Service]
-* link:getting-started-deployment-on-tomcat[Deployment on Tomcat (Client/Server)]
+= Devonfw Guide
 
-== Devonfw Cookbook
+== Quick Start with Devonfw
 
-* link:cookbook-reporting-module[devonfw Reporting Module]
-* link:cookbook-winauth-ad-module[devonfw Active Directory Auth module]
-* link:cookbook-winauth-sso-module[devonfw Windows Single Sign-on Auth module]
-* link:cookbook-i18n-module[devonfw I18N Module]
-* link:cookbook-i18n-resource-converter[Devcon Locale -i18n resource converter]
-* link:cookbook-async-module[devonfw Async Module]
-* link:cookbook-integration-module[devonfw Integration module]
-* link:cookbook-security-layer[Security: Authentication and Authorization]
-* link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
-* link:cookbook-batch-layer[Batch Layer]
-* link:cookbook-spring-data[Integrating Spring Data]
-* link:cookbook-websocket[WebSocket]
-* link:cookbook-File-Upload-and-Download[File Upload and Download]
-* link:devon-microservices[devonfw microservices]
-* link:cookbook-dockerization[devonfw on Docker]
-* link:devon-guide-production-line-for-beginners[Production Line for Beginners]
-* link:devon-guide-production-line[devonfw on the Production Line]
-* link:devon-in-bluemix[devonfw in IBM Bluemix]
-* link:Configuring-&-Running-Bootified-WAR[Configuring & Running Bootified WAR]
-* link:cookbook-Deployment-on-Wildfly[Deployment on Wildfly]
-* link:cookbook-Deployment-on-WebSphere[Deployment on WebSphere]
-* link:Deployment-on-WebLogic[Deployment on WebLogic]
-* link:cookbook-cobigen-advanced-use-cases-soap-and-nested-data[Cobigen advanced use cases: SOAP and nested data]
-* link:Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[Compatibility guide for Java7, Java8 and Tomcat7, Tomcat8]
+- link:getting-started-what-is-devonfw[What is Devonfw?]
+- link:getting-started-why-should-i-use-devonfw[Why should I use Devonfw?]
+- link:getting-started-download-and-setup[Download and Setup]
+- link:getting-started-running-sample-application[Running your First Application]
 
-== The Presentation Layer: Getting Started with Devon4Sencha
+== Getting Started Guides
 
-* link:Client-GUI-Sencha-Introduction-to-Devon4sencha[Introduction to Devon4sencha]
-* link:Client-GUI-Sencha-Workspace-and-Sencha-Cmd[Sencha Workspace & Sencha Cmd]
-* link:Client-GUI-Sencha-Anatomy-of-a-Devon4sencha-application[Anatomy of a Devon4sencha application]
-* link:Client-GUI-Sencha-running-sample-application[Running Sample Application]
-* link:Client-GUI-Sencha-create-new-application[Create New Devon4sencha Application]
-* link:Client-GUI-Sencha-devon4sencha-application-structure[Devon4sencha Application Structure]
-* link:Client-GUI-Sencha-code-conventions[Code Conventions]
-* link:sencha-generation[Sencha CRUD generation]
-* link:Client-GUI-Sencha-create-new-page[Create a New Page]
-* link:Client-GUI-Sencha-create-a-CRUD-page[Create a New CRUD Page]
-* link:Client-GUI-Sencha-completing-CRUD-example[Complete CRUD example (Create, Read, Update and Delete)]
-* link:Client-GUI-Sencha-define-ext-component[Define an Ext Component]
-* link:Client-GUI-Sencha-calling-web-service[Call Web Services]
-* link:Client-GUI-Sencha-models-stores-proxies[Models, Stores and Proxies]
-* link:Client-GUI-Sencha-panels-windows[Panels & Windows]
-* link:Client-GUI-Sencha-layouts-positioning[Layouts & Positioning]
-* link:Client-GUI-Sencha-Grids[Grids]
-* link:Client-GUI-Sencha-Forms[Forms]
-* link:Client-GUI-Sencha-cors[CORS & protection against Cross Site Scription (XSS)]
-* link:Client-GUI-Sencha-security[Security]
-* link:Client-GUI-Sencha-theming[Sencha Theming]
-* link:Client-GUI-Sencha-error-processing[Error Processing]
-* link:Client-GUI-Sencha-i18n[Internationalization]
+=== Service Layers
 
-== Devon4Sencha Cookbook
+==== OASP4J
 
-* link:Client-GUI-Sencha-Simlets-Simulate-Server-Responses[Mocks with Simlets: simulating server responses]
-* link:Client-GUI-Sencha-devon4Sencha-best-practices[Best Practices developing Devon4Sencha apps]
-* link:Client-GUI-Sencha-devon4Sencha-tools[Javascript Code Analysis Tools]
-* link:Client-GUI-Sencha-devon4Sencha-code-review[How to do effective Devon4Sencha Code Reviews]
-* link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
-* link:Client-GUI-Sencha-with-devonfw-microservices[Devon4Sencha apps with devonfw microservices]
-* link:Client-GUI-Cordova-How-to-start-cordova-project[Start a Cordova project from a Sencha project]
+- link:getting-started-introduction-to-oasp4j[Introduction to OASP4J]
+- link:getting-started-configuring-and-running-oasp4j-application[Configuring and Running OASP4J Application]
 
-== The Presentation Layer: Getting Started with OASP4JS
+==== OASP4Fn
 
-* link:Client-GUI-Angular-Introduction-to-oasp4js[Introduction to OASP4JS]
-* link:Client-GUI-Angular-Application-Template-Structure[OASP4JS Application Template Structure]
-* link:Client-GUI-Angular-Adding-Business-Module[Adding Business Module]
-* link:Client-GUI-Angular-ngmodules[OASP4JS ng-modules]
-* link:Client-GUI-Angular-Create-New-oasp4js-Application[Create New OASP4JS Application]
-* link:Client-GUI-Angular-Implementing-CRUD[Implementing a CRUD]
+- link:getting-started-introduction-to-oasp4fn[Introduction to OASP4Fn]
+- link:getting-started-installation-of-oasp4fn[Installation]
+- link:getting-started-running-oasp4fn[Running OASP4Fn]
 
-== OASP4JS Cookbook
+=== Client Layers
 
-* link:Client-GUI-Angular-Code-Conventions[OASP4JS Code Conventions]
+==== OASP4JS
 
-* link:Client-GUI-Angular-Providing-Accessibility[Providing Accessibility]
+- link:Client-GUI-Angular-Introduction-to-oasp4js[Introduction to OASP4JS]
+- link:Client-GUI-Angular-download-and-setup-oasp4js[Download and Setup]
+- link:Client-GUI-Angular-run-oasp4js[Running OASP4JS Application]
 
-* link:Client-GUI-Angular-Gulp-Tasks[Gulp Tasks]
-* link:Client-GUI-File-Upload-and-Download[File Upload and Download]
+==== Devon4Sencha
 
-== IDE and Project Setup with Oomph
+- link:Client-GUI-Sencha-Introduction-to-Devon4sencha[Introduction to Devon4sencha]
+- link:Client-GUI-Sencha-Workspace-and-Sencha-Cmd[Sencha Workspace and Sencha Cmd]
+- link:Client-GUI-Sencha-running-sample-application[Running Sample Application]
 
-* link:Oomph_ide-setup-oomph[IDE Setup with Oomph]
-* link:Oomph_devon-ide-oomph[Devon IDE Oomph Setup Definition]
-* link:Oomph_working-with-oomph[Using Oomph]
-* link:Oomph_oomph-basics[Oomph Task Basics]
-* link:Oomph_adding-content[Contributing to the Index]
-* link:Oomph_product[Creating an Oomph Product]
-* link:Oomph_project[Creating an Oomph project]
-* link:Oomph_troubleshooting[Troubleshooting Oomph Setups]
+== Topical Guides for Devonfw
+
+=== A Closer Look
+
+- link:getting-started-knowing-more-about-Devonfw[The Devonfw Outline]
+- link:devcon-user-guide[The Devcon - User Guide]
+- link:getting-started-the-devon-ide[The Devonfw IDE]
+- link:getting-started-creating-new-devonfw-oasp4j-application[Creating your First Application]
+- link:Client-GUI-Angular-design-jump-the-queue[Design Philosophy : Jump the Queue]
+- link:getting-started-distribution-structure[The Devonfw Distribution Structure]
+- link:getting-started-database-configuration[Database Configuration]
+- link:getting-started-crud-operations[CRUD Operations and DAO Implementation] 
+- link:getting-started-bean-mapping-using-dozer[Bean Mapping using Dozer]
+- link:getting-started-writing-unittest-cases[Writing Unit Test Cases]
+- link:getting-started-logging-and-auditing[Logging and Auditing] 
+- link:getting-started-Cobigen[Code Generation using Cobigen]
+- link:getting-started-transfer-objects[Transfer Objects as ETOs and CTOs] 
+- link:getting-started-deployment-on-tomcat[Deployment on Tomcat]
+
+=== Cookbook
+
+==== Devonfw Modules
+
+- link:cookbook-reporting-module[devonfw Reporting Module]
+- link:cookbook-winauth-ad-module[devonfw Active Directory Auth module]
+- link:cookbook-winauth-sso-module[devonfw Windows Single Sign-on Auth module]
+- link:cookbook-i18n-module[devonfw I18N module]
+- link:cookbook-i18n-resource-converter[Devcon Locale -i18n resource converter]
+- link:cookbook-async-module[devonfw Async module]
+- link:cookbook-integration-module[devonfw Integration module]
+- link:devon-microservices[devonfw microservices]
+- link:cookbook-compose-for-redis-module[devonfw Compose for Redis module]
+
+==== Advanced topics
+
+- link:cookbook-security-layer[Authentication and Authorization]
+- link:getting-started-Data-Access-Layer[Data Access Layer] 
+- link:getting-started-flyway-database-migration[Setup and Maintain Database Schemas With Flyway]
+- link:getting-started-logic-layer[Logic Layer]
+- link:getting-started-Creating-Rest-Service[Service Layer] 
+- link:cookbook-JAX-WS-WebServices[JAX-WS Web Services]
+- link:cookbook-batch-layer[Batch Layer]
+- link:cookbook-spring-data[Integrating Spring Data]
+- link:cookbook-websocket[WebSocket]
+- link:cookbook-File-Upload-and-Download[File Upload and Download]
+- link:cookbook-dockerization[Devonfw on Docker]
+- link:devon-guide-production-line-for-beginners[Production Line for Beginners]
+- link:devon-guide-production-line[Devonfw on the Production Line]
+- link:devon-in-bluemix[Devonfw in IBM Bluemix]
+- link:Configuring-&-Running-Bootified-WAR[Configuring & Running Bootified WAR]
+- link:cookbook-Deployment-on-Wildfly[Deployment on Wildfly]
+- link:cookbook-Deployment-on-WebSphere[Deployment on WebSphere]
+- link:Deployment-on-WebLogic[Deployment on WebLogic]
+- link:cookbook-cobigen-advanced-use-cases-soap-and-nested-data[Cobigen advanced use cases: SOAP and nested data]
+- link:Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[Compatibility guide for Java7, Java8, and Tomcat7, Tomcat8]
+- link:Dockerfile-for-the-maven-based-spring.io-projects[Dockerfile for the Maven based spring.io Projects]
+- link:cookbook-devon-jhipster-module[Creating Entity with Devon JHipster Module]
+
+== Topical Guides for Service Layers
+
+=== OASP4J
+
+==== A Closer Look
+
+- link:oasp4j-creating-new-oasp4j-application[Creating New OASP4J Application]
+- link:oasp4j-application-structure[OASP4J Application structure]
+- link:oasp4j-architecture[OASP4J Architecture]
+- link:oasp4j-components[OASP4J Components]
+- link:oasp4j-layers[OASP4J Layers]
+- link:getting-started-understanding-oasp4j-spring-boot-config[OASP4J and Spring Boot Configuration]
+- link:oasp4j-validations[OASP4J Validations]
+- link:oasp4j-testing[OASP4J Testing]
+- link:oasp4j-deployment[OASP4J Deployment]
+
+==== Cookbook
+
+- link:OASP4J-project-without-database[OASP4J Without Database]
+- link:oasp4j-creating-own-components[Creating Own Components]
+- link:oasp4j-creating-own-components-with-cobigen[Creating Component's Structure using Cobigen]
+- link:oasp4j-addons[OASP4J Additional Functionalities]
+- link:Spring-boot-admin-Integration-with-OASP4J[Spring Boot Admin Integration with OASP4J]
+
+=== OASP4Fn
+
+==== A Closer Look
+
+- link:oaspfn-building-your-application[Creating new OASP4Fn Application]
+- link:oaspfn-application-structure[Application Structure]
+- link:oaspfn-API[Application Program Interface]
+- link:oaspfn-adapters[Adapters]
+- link:oaspfn-application-configuration[Application Configuration]
+- link:oaspfn-CLI[Command Line Interface]
+- link:oaspfn-application-testing[Application Testing]
+- link:oaspfn-application-deployment[Application Deployment]
+
+== Topical Guides for Client Layers
+
+=== OASP4JS
+
+==== A Closer Look
+
+- link:Client-GUI-Angular-Create-New-oasp4js-Application[Creating new OASP4JS Application]
+- link:Client-GUI-Angular-oasp4js-app-structure[OASP4JS Application Structure]
+- link:Client-GUI-Angular-oasp4js-architecture[OASP4JS Architecture]
+- link:Client-GUI-Angular-oasp4js-managing-angular-components[Managing Angular Components]
+- link:Client-GUI-Angular-oasp4js-managing-angular-services[Managing Angular Services]
+- link:Client-GUI-Angular-oasp4js-deployment[OASP4JS Deployment]
+
+==== Cookbook
+
+- link:oasp4js-npm-yarn-workflow[NPM and Yarn workflow]
+- link:oasp4js-angular-i18n[OASP4JS Angular i18n]
+- link:Client-GUI-Angular-a11y-accessibility[OASP4JS Angular A11y Accessibility]
+
+=== Devon4Sencha
+
+==== A Closer Look
+
+- link:Client-GUI-Sencha-create-new-application[Create New Application]
+- link:Client-GUI-Sencha-Anatomy-of-a-Devon4sencha-application[Anatomy of the Application]
+- link:Client-GUI-Sencha-devon4sencha-application-structure[Devon4sencha Application Structure]
+- link:Client-GUI-Sencha-code-conventions[Code Conventions]
+- link:sencha-generation[Sencha CRUD generation]
+- link:Client-GUI-Sencha-create-new-page[Create a New Page]
+- link:Client-GUI-Sencha-create-a-CRUD-page[Create a New CRUD Page]
+- link:Client-GUI-Sencha-completing-CRUD-example[Complete CRUD example]
+- link:Client-GUI-Sencha-define-ext-component[Define an Ext Component]
+- link:Client-GUI-Sencha-calling-web-service[Call Web Services]
+- link:Client-GUI-Sencha-models-stores-proxies[Models Stores and Proxies]
+- link:Client-GUI-Sencha-panels-windows[Panels and Windows]
+- link:Client-GUI-Sencha-layouts-positioning[Layouts and Positioning]
+- link:Client-GUI-Sencha-Grids[Grids]
+- link:Client-GUI-Sencha-Forms[Forms]
+
+==== Cookbook
+
+- link:Client-GUI-Sencha-cors[CORS and Protection against Cross Site Scripting]
+- link:Client-GUI-Sencha-security[Security]
+- link:Client-GUI-Sencha-theming[Sencha Theming]
+- link:Client-GUI-Sencha-error-processing[Error Processing]
+- link:Client-GUI-Sencha-i18n[Internationalization]
+- link:Client-GUI-Sencha-Simlets-Simulate-Server-Responses[Mocks with Simlets simulating server responses]
+- link:Client-GUI-Sencha-devon4Sencha-best-practices[Best Practices developing Devon4Sencha apps]
+- link:Client-GUI-Sencha-devon4Sencha-tools[JavaScript Code Analysis Tools]
+- link:Client-GUI-Sencha-devon4Sencha-code-review[How to do effective Devon4Sencha Code Reviews]
+- link:Client-GUI-Sencha-devon4Sencha-test[Devon4Sencha Testing Tools]
+- link:Client-GUI-Sencha-with-devonfw-microservices[Devon4Sencha apps with devonfw microservices]
+- link:Client-GUI-Cordova-How-to-start-cordova-project[Start a Cordrova project from a Sencha Project]
+
+== IDE and Project Setup with Eclipse Oomph
+
+- link:Oomph_ide-setup-oomph[Seting up IDE with Oomph]
+- link:Oomph_devon-ide-oomph[Devon IDE Oomph Setup Definition]
+- link:Oomph_working-with-oomph[Using Oomph]
+- link:Oomph_oomph-basics[Oomph Task Basics]
+- link:Oomph_adding-content[Contributing to the Index]
+- link:Oomph_product[Creating an Oomph Product]
+- link:Oomph_project[Creating an Oomph project]
+- link:Oomph_troubleshooting[Troubleshooting Oomph Setups]
+
+== Contributing
+
+- link:Contributing-Wiki[Wiki Contribution using AsciiDoc]
+- link:Contributing-Code[Code Contribution]
+- link:Contributing-Development-Guidelines[Development Guidelines]
+- link:Contributing-Git-Fork-Guide[Working with Forked Repositories]
+- link:Contributing-Code-of-Conduct[Code of Conduct]
 
 == Appendix
 
-* link:release-notes-version-2.2[Release Notes devonfw version 2.2]
-* link:release-notes-version-2.1[Release Notes devonfw version 2.1]
-* link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
-* link:devon-guide-working-with-git-and-github[Working with Git and Github]
-* link:devon-guide-devonfw-dist-developers-guide[devonfw Dist (IDE) Developers Guide]
-* link:devcon-command-reference[Devcon Command Reference]
-* link:devcon-command-developers-guide[Devcon Command Developers Guide]
-* link:devon-guide-Devon-Module-Developer-Guide[devonfw Module Developer's Guide]
-* link:components-list[Components list]
+- link:release-notes-version-2.3[Release Notes devonfw version 2.3]
+- link:release-notes-version-2.2[Release Notes devonfw version 2.2]
+- link:release-notes-version-2.1[Release Notes devonfw version 2.1]
+- link:devon-guide-frequently-asked-questions[Frequently Asked Questions (FAQ)]
+- link:devon-guide-working-with-git-and-github[Working with Git and Github]
+- link:devon-guide-devonfw-dist-developers-guide[Devonfw Dist (IDE) Developers Guide]
+- link:devcon-command-reference[Devcon Command Reference]
+- link:devcon-command-developers-guide[Devcon Command Developers Guide]
+- link:devon-guide-Devon-Module-Developer-Guide[Devcon Module Developers Guide]
+- link:components-list[Components List]
 ////
-* link:201_210_migrate[DevonFW 2.0.1 to DevonFW 2.1.0 Migration]
+- link:201_210_migrate[Migrating from DevonFW 2.0.1 to DevonFW 2.1.0]
 ////
-* link:devon-guide-devonfw-dist-user-guide-for-linux[User guide for devon Dist in Linux]
-
+- link:devon-guide-devonfw-dist-user-guide-for-linux[User guide for devon Dist in Linux]

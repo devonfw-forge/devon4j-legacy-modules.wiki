@@ -1,11 +1,14 @@
 :toc: macro
 toc::[]
 
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
 
-= Web Services (JAX WS)
+== Web Services (JAX WS)
 
-
-== What are Web Services
+=== What are Web Services?
 
 A Web service can be defined by following ways:
 
@@ -29,7 +32,7 @@ There are mainly two types of web services:
 Next section describes more about JAX-WS (SOAP based) web services.
 
 
-== Why use Web Services
+=== Why use Web Services?
 
 *Exposing the Existing Function on the network*
 
@@ -47,7 +50,7 @@ Web services use standardized industry standard protocol for the communication. 
 
 Web services use SOAP over HTTP protocol, so you can use your existing low-cost internet for implementing web services. This solution is much less costly compared to the proprietary solutions like EDI/B2B. Besides SOAP over HTTP, web services can also be implemented on the other reliable transport mechanisms like FTP.
 
-== Characteristics of Web Services
+=== Characteristics of Web Services
 
 *XML-Based*
 
@@ -69,7 +72,7 @@ Synchronicity refers to the binding of the client to the execution of the servic
 
 Asynchronous clients retrieve their results at a later point in time, while synchronous clients receive their results, when the service has completed. Asynchronous capability is a key factor in enabling loosely coupled systems.
 
-== Components of SOAP based Web Service
+=== Components of SOAP based Web Service
 
 There are three major web service components:
 
@@ -109,7 +112,7 @@ UDDI is an XML based framework for describing, discovering and integrating web s
 UDDI is a directory of web service interfaces described by WSDL, containing information about web services.
 
 
-== Apache CXF and JAX WS 
+=== Apache CXF and JAX WS 
 
 
 CXF implements the JAX-WS APIs which makes building web services easier. JAX-WS encompasses many different areas:
@@ -123,7 +126,7 @@ CXF implements the JAX-WS APIs which makes building web services easier. JAX-WS 
 In devonfw, Apache CXF implementation of JAX WS is used.
 
 
-== Creation of Web Service using Apache CXF
+=== Creation of Web Service using Apache CXF
 
 *Developing the service*
 
@@ -206,7 +209,7 @@ You need to configure it to return an instance of `org.apache.cxf.jaxws.Endpoint
 
 Furthermore, you have to use the _publish_ method of the `org.apache.cxf.jaxws.EndpointImpl` to define the last part of the WebService-URI.
 
-Now, if you are fire up the sample application with link:getting-started-running-sample-application#step-2-run-the-application[SpringBoot], opening a browser and hit below URL where the web service is hosted:
+Now, if you are fire up the sample application with <<Running My Thai Star,SpringBoot>>, opening a browser and hit below URL where the web service is hosted:
 
 [source]
 ----
@@ -215,10 +218,10 @@ http://localhost:8081/oasp4j-sample-server/services/
 
 You should see our _TablemanagementService_ beneath "Available SOAP services" including all available web service methods.
 
-== Soap Custom Mapping
+=== Soap Custom Mapping
 
 In order to map custom https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write the adapters for JAXB https://github.com/oasp/oasp4j/wiki/guide-xml[XML]).
 
-== SOAP Testing
+=== SOAP Testing
 
 For testing SOAP services manually, it is strongly recommended to use http://www.soapui.org/[SoapUI].

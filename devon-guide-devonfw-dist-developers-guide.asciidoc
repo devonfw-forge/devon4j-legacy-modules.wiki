@@ -1,10 +1,14 @@
 :toc: macro
 toc::[]
 
-= Devonfw Dist IDE Developers Guide
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
 
+== Devonfw Dist IDE Developers Guide
 
-== Windows
+=== Windows
 
 In this section, we focus on 
 
@@ -12,12 +16,12 @@ In this section, we focus on
 * How to create Devon distribution zip in case of an intermediate release.
 * How to create a new Devon Distribution environment, in order to publish a new release of the distribution in which new features and functionalities are included.(Linux OS)
 
-=== Downloading the OASP IDE
+==== Downloading the OASP IDE
 
 To create the new Devon distribution, you need to start from the last OASP-IDE distribution, that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here].
 Now, you have an OASP .zip file, so the next step is to extract the file in a folder of your local machine. After extracting the oasp4j-ide-all.zip, rename it to fit to your new devon version.
 
-=== Addition of Plugins
+==== Addition of Plugins
 
 The Devon distribution has some plugins that are not included in the OASP distribution, so you need to add them in the new version. In other scenario, it is possible that some existing plugin might be out of date, so you need to update it.
 Plugins to include:
@@ -26,7 +30,7 @@ Plugins to include:
 * Cobigen
 * Subversion
 
-==== Adding Sencha plugin
+===== Adding Sencha plugin
 
 Sencha (Ext JS) is a pure JavaScript application framework for building interactive cross platform web applications using techniques such as Ajax, DHTML and DOM scripting. Sencha is the framework used in Devon to create the client side.
 
@@ -50,7 +54,7 @@ A quick way to check if Sencha is installed is, to open the distribution console
 If there is no response, you must check your Sencha installation.
 But, to check if the installation is completely successful, you should compile the ExtSample app that can be obtained at the end section of this document. So, this check will be delayed until that moment.
 
-==== Adding Subversion plugin
+===== Adding Subversion plugin
 
 Apache Subversion is a software versioning and revision control system distributed as free software under the Apache License and is included as the pre-installed Devon code version control.
 
@@ -68,9 +72,9 @@ To check the installation, launch the console.bat script to get environment’s 
  
 If the command is not recognized, check the Subversion install process.
 
-==== Adding Jasypt client
+===== Adding Jasypt client
 
-Jasypt is a java library which allows the developer to add basic encryption capabilities to the projects with minimum effort. Jasypt allows to manage and transparently decrypt encrypted values in .properties files used by Spring applications. In this case, the Jasypt client is a tool needed for configuring the link:cookbook-winauth-ad-module[winauth] module in order to generate the encrypted passwords that will be stored in the application.properties file. To facilitate to the developer the usage of the Devon framework, the Jasypt client is included as a default plugin in the distribution.
+Jasypt is a java library which allows the developer to add basic encryption capabilities to the projects with minimum effort. Jasypt allows to manage and transparently decrypt encrypted values in .properties files used by Spring applications. In this case, the Jasypt client is a tool needed for configuring the <<The Winauth-SSO module,winauth>> module in order to generate the encrypted passwords that will be stored in the application.properties file. To facilitate to the developer the usage of the Devon framework, the Jasypt client is included as a default plugin in the distribution.
 
 *1. Download the client*
 
@@ -99,7 +103,7 @@ aPZ03ig2ZCif8p592V8RNErt1aHdSXpLrwF5ECDJ/1M=
 ----
 To know more about the Jasypt client usage, please visit this http://www.jasypt.org/[link].
 
-==== Cobigen
+===== Cobigen
 
 Cobigen is a server-side code generator to create CRUD operations. Cobigen is not an external plugin but an Eclipse plugin and is included by default in the Devon distribution, so there is no installation needed. The only point that, you must be aware of is, to obtain the last version of the templates that Cobigen uses in order to work properly.
 
@@ -132,7 +136,7 @@ Now, in order to use Cobigen, follow the steps described in https://github.com/d
 
 _Simple guide to update node version and adding angular/cli to Devon’s OASP4Js module._
 
-==== Prerequisites
+===== Prerequisites
 
 In order to access to the installation of node and angular/cli, we need to have them installed in our machine:
 
@@ -153,7 +157,7 @@ Figure 2.1. Content of npm folder inside of C:\Users\<YourUser>\AppData\Roaming\
 image::images/devonfw-dist-developers-guide/node-modules-fig2-2.png[,align="center",Devonfw, link="images/devonfw-dist-developers-guide/node-modules-fig2-2.png"]
 Figure 2.2. Content of node_modules inside of the folder from figure 2.1
 
-==== Instructions
+===== Instructions
 
 *1.	First*, we are going to add NodeJs and npm. To do so, copy the content showed in the *figure 1*. And paste it into <Distribution>/software/nodejs. This will make accessible node and npm from the distribution.
 
@@ -171,17 +175,19 @@ In the end, your nodejs/node_modules should contain *npm* and *@angular* like th
 
 image::images/devonfw-dist-developers-guide/node-modules-result.png[,align="center",Devonfw, link="images/devonfw-dist-developers-guide/node-modules-result.png"]
 
-==== Important considerations
+===== Important considerations
 
-===== Angular/cli global dependency
+*Angular/cli global dependency*
+
 Once this done, you should be able to execute angular/cli commands, but as angular/cli has been installed globally, it will always look first for this global dependency instead of our local in the distribution.
 
 In order to be sure we done correctly all the steps, lets uninstall angular/cli globally from our machine executing this command: *npm uninstall –g @angular/cli*. Now if we open *console.bat* we should be able to run *ng –v* to show the version of our angular/cli installation inside our distribution, not the global one we installed at the beginning.
 
-===== Yarn vs npm
+*Yarn vs npm*
+
 This guide does not include how to install Yarn locally, this means it is expected to use npm instead, but *take into account that if you set globally Yarn as your default package manager, it will affect to your configuration inside of the distribution*. So, if you have in your machine Yarn installed and you set it as default package manager, node from the distribution will use it by default and will run successfully, but if you set it and you do not have Yarn installed, it will *not run*.
 
-=== Adding sample apps
+==== Adding sample apps
 
 To complete the distribution, include some examples of server and client apps. To do that, use the sample applications that are already created for Devon and OASP, and can be found in the https://github.com/devonfw[Devon GitHub] and the https://github.com/oasp[OASP Github].
 
@@ -247,16 +253,16 @@ So, launch the distribution console (with the console.bat script) and go to _wor
 The app should be compiled and finally the console must show the message Waiting for changes and the app should be accessible from the browser using the url : 
 http://localhost:1841/ExtSample/
 
-=== Updating, adding scripts
+==== Updating, adding scripts
 
-==== S2 scripts
+===== S2 scripts
 
 As these *s2 scripts* are not included in OASP distribution, which are downloaded as a base, in very first step in this document, are related to the Shared Services functionality included in Devonfw. The s2-init.bat configures the _settings.xml_ file to connect with an Artifactory Repository. The s2.create.bat generates a new project in the workspaces directory and does a checkout of a Subversion repository inside. Each script needs to be launched from the distribution’s cmd (launching the console.bat script) and some parameters to work properly.
 
-==== Add ps-console.bat 
+===== Add ps-console.bat 
 Add this script in script folder of distribution.
 
-=== Modify version number of release
+==== Modify version number of release
 As soon as the new version of devonfw will be released, ensure to change the version number in *settings.json* to the one which is to be released.
 
 _settings.json_ can be found at two places as mentioned below and both needs to be modified for version number.
@@ -274,11 +280,17 @@ _settings.json_ contains:
 ----
 For example, consider you are creating distribution for the next version release, with some improvements in features etc and version becomes "2.1.1". Therefore, change the version from "2.0.1" to "2.1.1" in settings.json.
 
-=== Add changelog file
+==== Update Components List
+
+As part of the process of updating documentation, we must update the <<List of Components,Component List>> (**Java Libraries Table**). To do so, from sample root project we can use the `mvn dependency:analyse-report` command that will generate for us a list with all the libraries used in the Oasp4j project alongside other info like the version. The output files with the data will be stored in the `target` directory of each project.
+
+The rest of the components metadata info (IP Modules, included Tools) must be updated manually.
+
+==== Add changelog file
 
 Add a simple .txt file named changelog, which contains information about new enhancements, features etc to be released in this version.
 
-=== Verification and creation of the zip
+==== Verification and creation of the zip
 
 Once all above mentioned steps are performed, verify the zip ,by running all apps present in examples directory.
 For running Sencha, its already mentioned in this document above.
@@ -295,11 +307,11 @@ As you run all the apps, you would find a folder +conf+ in the root of distribut
 
 For the creation of zip, use 7z software and name the zip as Devon-dist_{version}.
 
-=== Upload to Teamforge
+==== Upload to Teamforge
 
 Once everything runs successfully, upload it in teamforge.
 
-=== Creation of Devon distribution in case of intermediate release
+==== Creation of Devon distribution in case of intermediate release
 
 In case of an intermediate release, such as a bug fix release, you can use the last devon distribution zip.
 Download it from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[here].
@@ -307,12 +319,12 @@ Download it from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.a
 Once you download it, extract it and then skip *Adding plugins* step, and directly follow step *Adding sample apps* .
 If there are any modifications in scripts etc, put new scripts at appropriate directory and then follow step from *Addition of changeLOG file* till *Upload to Teamforge*.
 
-== Linux
+=== Linux
 
 For Linux, you need to follow the steps mentioned below.
 
 
-=== Download the OASP IDE
+==== Download the OASP IDE
 
 To create the new Devon distribution, you need to start from the latest OASP-IDE distribution that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here].
 In this link, you will get OASP-IDE distribution for _Windows OS_ .
@@ -337,7 +349,7 @@ After extraction, delete all the binaries present in software folder. And you ne
 * sencha
 
 
-=== Adding Plugins
+==== Adding Plugins
 
 The Devon distribution has some plugins that are not included in the OASP distribution, so you need to add them to your new version. In other scenario, it is possible that some existing plugin might be out of date, so you may need to update it.
 Plugins to include:
@@ -346,7 +358,7 @@ Plugins to include:
 * Cobigen
 
 
-==== Sencha plugin
+===== Sencha plugin
 
 Sencha (Ext JS) is a pure JavaScript application framework for building interactive cross platform web applications using techniques such as Ajax, DHTML and DOM scripting. Sencha is the framework used in Devon to create the client side.
 
@@ -370,9 +382,9 @@ A quick way to check if Sencha is installed is, to open the distribution console
 If there is no response, you must check your Sencha installation.
 But, to check if the installation is completely successful, you should compile the ExtSample app, that you can obtain from the last section of this document. So, this check will be delayed until that moment.
 
-==== Jasypt client
+===== Jasypt client
 
-Jasypt is a java library which allows the developer to add basic encryption capabilities to the projects with minimum effort. Jasypt allows to manage and transparently decrypt encrypted values in .properties files used by Spring applications. In this case, the Jasypt client is a tool needed for configuring the link:cookbook-winauth-ad-module[winauth] module in order to generate the encrypted passwords that will be stored in the _application.properties_ file. To facilitate the developer in the usage of the Devon framework, the Jasypt client is included as a default plugin in the distribution.
+Jasypt is a java library which allows the developer to add basic encryption capabilities to the projects with minimum effort. Jasypt allows to manage and transparently decrypt encrypted values in .properties files used by Spring applications. In this case, the Jasypt client is a tool needed for configuring the <<The Winauth-SSO module,winauth>> module in order to generate the encrypted passwords that will be stored in the _application.properties_ file. To facilitate the developer in the usage of the Devon framework, the Jasypt client is included as a default plugin in the distribution.
 
 *1. Download the client*
 
@@ -400,7 +412,7 @@ aPZ03ig2ZCif8p592V8RNErt1aHdSXpLrwF5ECDJ/1M=
 ----
 To know more about the Jasypt client usage, please visit this http://www.jasypt.org/[link].
 
-==== Cobigen plugin
+===== Cobigen plugin
 
 Cobigen is a server-side code generator to create CRUD operations. Cobigen is not an external plugin but an Eclipse plugin and by default, it is included in the Devon distribution. Therefore, no installation is needed. The only point that, you must be aware of is, to obtain the last version of the templates that Cobigen uses in order to work properly.
 
@@ -450,7 +462,7 @@ To check the new version, proceed as mentioned in the step 1. The version return
  
 If the command is not recognized or the version doesn’t match the downloaded version, check the installation process.
 
-=== Adding the sample apps
+==== Adding the sample apps
 
 To complete the distribution, include some examples of server and client apps. To do that, use the sample applications that are already created for Devon and OASP and can be found in the https://github.com/devonfw[Devon GitHub] and the https://github.com/oasp[OASP GitHub].
 
@@ -519,7 +531,7 @@ The app should be compiled and finally, the console must show the message _Waiti
 http://localhost:1841/ExtSample/
 
 
-=== Modify the release version
+==== Modify the release version
 
 Before releasing the new version of devonfw, ensure to change the version number in the *settings.json* to the one which needs to be released.
 
@@ -538,11 +550,11 @@ Settings.json contains:
 ----
 For example, consider you are creating distribution for the next version release, with some improvements in features etc and version becomes "2.1.1". Therefore, change the version from "2.0.1" to "2.1.1" in settings.json.
 
-=== Add changelog file
+==== Add changelog file
 
 Add a simple .txt file named changelog, which contains information about new enhancements, features etc to be released in this version.
 
-=== Verification and creation of zip
+==== Verification and creation of zip
 
 Once all above mentioned steps are performed, verify the zip ,by running all apps present in examples directory.
 For running Sencha, its already mentioned in this document above.
@@ -565,11 +577,11 @@ As you run all the apps, you will find a folder +conf+ in the root of distributi
 
 For creation of the zip, use 7z software and provide name of zip as Devon-dist_{version}.
 
-=== Upload to Teamforge
+==== Upload to Teamforge
 
 Once everything runs successfully, upload it in teamforge.
 
-=== Creation of Devon distribution in case of intermediate release
+==== Creation of Devon distribution in case of intermediate release
 
 In case of an intermediate release, such as a bug fix release, you can use the last devon distribution zip.
 Download it from https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[here].

@@ -1,7 +1,12 @@
 :toc: macro
 toc::[]
 
-# Project Layout
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
+
+== Project Layout
 
 The layout of folder/files recommended to work with a Sencha project in a MVVM fashion is as follows:
 
@@ -20,7 +25,7 @@ image::images/client-gui-sencha/ConfigFile.PNG[,align="center",width="250",Confi
 
 * **Folder packages**: In this folder resides the devon4sencha package that meets the application requirements.  In \packages\local\devon-extjs you can find what Devon4Sencha builds on top of Sencha libraries.
 
-# Main Template
+=== Main Template
 
 Devon4Sencha provides the basis for creating SPA (Single Page Applications) both for desktop and mobile clients. 
 
@@ -57,15 +62,15 @@ If more customization is needed then it is better to not start with `Devon.view.
 
 Another concern for the *viewport* is to contain references to *global* data that can be addressed by visual components of the application, such as information about the logged user. This is achieved by storing this data into the *ViewModel* of the *viewport*. As the *ViewModel* is inherited by contained components, storing information at the root of the view hierarchy makes this available everywhere.
 
-This can be useful for example for link:Client-GUI-Sencha-security[controlling visibility of controls based on user roles]
+This can be useful for example for <<Security,controlling visibility of controls based on user roles>>
 
-## Displaying pages
+==== Displaying pages
 
 The main template for Devon applications is based on a tabbed layout. This is very convenient and makes for very productive applications since several entities can be opened at the same time and the user can switch easily between them.
 
 Displaying pages on this template is only a matter to add children panels to this `tabbar` which can be addressed by its alias `main-content` or by using the Devon method `Devon.App.openInContentPanel` (see jsdoc for more information on the usage of this method)
 
-### Closing pages with forms without losing input data
+===== Closing pages with forms without losing input data
 
 Devon framework offers the `Devon.plugin.PreventDataLoss` plugin valid only for `Ext.form.Panel` objects. This plugin alerts the user about losing data when the form has been edited on screen and hasn't been saved, before closing a page or window.
 This plugin can be used as shown below:
