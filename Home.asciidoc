@@ -1,6 +1,6 @@
 = Devonfw Guide
  
-Version 2.3
+Version 2.3.1
 
 == Quick Start with Devonfw
 
