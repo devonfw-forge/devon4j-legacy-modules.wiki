@@ -341,7 +341,7 @@ header:
   image_vertical_align: 2 # (1)
   recto:
     center:
-      content: Devonfw Guide v2.3.0
+      content: Devonfw Guide v2.3.1
     left:
       content: image:C:/Projects/devon-guide.wiki/images/logo.png[width=80]
     right:
@@ -349,7 +349,7 @@ header:
 
   verso:
     center:
-      content: Devonfw Guide v2.3.0
+      content: Devonfw Guide v2.3.1
     left:
       content: image:C:/Projects/devon-guide.wiki/images/logo.png[width=80]
     right:
