@@ -12,13 +12,9 @@ This chapter helps you to gain transparency on OSS usage and how to handle OSS c
 
 === Preface
 
-devonfw, as most JAVE software, makes strong use of open source software (OSS), using about 150 OSS products on the server only and on the client event more.
-Using a platform as devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting OSS-compliant. 
+devonfw, as most Java software, makes strong use of open source software (OSS), using about 150 OSS products on the server only and on the client event more. Using a platform as devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting OSS-compliant. 
 
-Please read the Open Source policy of your company first, e.g. the Capgemini OSS Policy which contains a short, comprehensive and well written explanation on relevant OSS-knowledge.
-Make sure you understand the copyleft effect. Understand the 3 license categories: "permissive", "weak copyleft" and "strong copyleft". 
-Know prominent license types as e.g. "Apache-2.0" or GPL-3.0" and what copyleft-category they are in.
-Be aware that some OSS offer dual/multi-licenses. 
+Please read the Open Source policy of your company first, e.g. the Capgemini OSS Policy which contains a short, comprehensive and well written explanation on relevant OSS-knowledge. Make sure you understand the copyleft effect. Understand the 3 license categories: "permissive", "weak copyleft" and "strong copyleft". Know prominent license types as e.g. "Apache-2.0" or GPL-3.0" and what copyleft-category they are in. Be aware that some OSS offer dual/multi-licenses. 
 Understand that OSS libraries often come with sub-dependencies of other OSS carying licenses themselfes.
 
 To define your OSS compliance measures contact your IP officer or legal team as early as possible, especially if you develop software for clients. 
@@ -30,24 +26,24 @@ If you distribute your derived work to your business client or any other legal e
 Ignoring these leads to a license infringement which can create high damage.
 
 To carefully handle these obligations you must:
- - gain transparency on OSS usage and used licenses (by maintaining an OSS inventory) 
- - check license conformity regarding intended usage scenario
- - check license compatibility of used licenses
- - fulfill obligations defined by the OSS licenses
+
+* gain transparency on OSS usage and used licenses (by maintaining an OSS inventory) 
+* check license conformity regarding intended usage scenario
+* check license compatibility of used licenses
+* fulfill obligations defined by the OSS licenses
  
 Obligations need to be checked per license. Frequent obligations are:
- - deliver the license terms of all used versions of the OSS licenses
- - deliver the source code of the OSS components (e.g. on a data carrier)
- - not to change any copyright statements or warranty exclusions contained in the used OSS components
- - track any modification, addition or deletion of the OSS in the source code (including the date, the name of the employee/company)
- - display OSS license notice in a user frontend
- - in case strict copyleft licenses are distributed with your solution, your solution must be published under the same license
+* deliver the license terms of all used versions of the OSS licenses
+* deliver the source code of the OSS components (e.g. on a data carrier)
+* not to change any copyright statements or warranty exclusions contained in the used OSS components
+* track any modification, addition or deletion of the OSS in the source code (including the date, the name of the employee/company)
+* display OSS license notice in a user frontend
+* in case strict copyleft licenses are distributed with your solution, your solution must be published under the same license
 
 === Automating OSS obligations 
 
-Carefully judging the OSS usage is a manual activity! 
-However, to collect OSS information and fulfilling license obligations in your project should be automated as much as possible. 
-A professional tool to automate OSS compliance is "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
+Carefully judging the OSS usage is a manual activity! However, to collect OSS information and fulfilling license obligations in your project should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
+
 The most recommended lightweight tool is a combination of Maven plugins which we explain now.
 
 === Create the bill of licenses 
@@ -60,7 +56,8 @@ You receive the list of used OSS licenses.
 
 === Create an OSS inventory
 
-To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. We use the Mojo Maven License Plugin (Link)
+To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. We use the Mojo Maven License Plugin (Link). 
+
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
 Therefore we add it permanently as a build-plugin to the project parent-pom like this:
 
@@ -74,45 +71,41 @@ To include this task in the regular build-process (which is not recommended to s
 
 TODO: goal and phase
 
-With this you also configured the build to fail in case the OSS information was not complete
+With this you also configured the build to fail in case the OSS information was not complete.
 
 Running the aggregate-download-licenses goal creates two results. 
-1. a license.xml that contains all used OSS depenencies (even sub-dependencies) with respective license information
-2. puts all used OSS-license-texts as html files into folder target/generated resources
 
-Carefully validate and judge the outcome of the license list. 
-It is recommended to copy the license.xml to the project documentation and hand it over to your customer. You may also import it to a spreadsheet-table to get a better overview.
+. a license.xml that contains all used OSS depenencies (even sub-dependencies) with respective license information
 
-Using the plugin you will find certain incorrect handling of OSS that can be improved by a number of permanent configurations of the plugin.
+. puts all used OSS-license-texts as html files into folder target/generated resources
+
+Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet-table to get a better overview.
 
 === Configure Mojo Maven License Plugin
 
+Using maven the plugin you will find certain incorrect handling of OSS that can be improved by a number of permanent configurations of the plugin.
+
 ==== Declare additional licenses
 
-Often some licenses cannot be resolved automatically. 
-That is not the mistake of the tool, but the mistake of the OSS author who didn't make the license-information properly available.
-Add a configuration to permanently declare additional licenses within each subproject: /src/license/THIRD-PARTY.properties. 
+Often some licenses cannot be resolved automatically. That is not the mistake of the tool, but the mistake of the OSS author who didn't make the license-information properly available. Add a configuration to permanently declare additional licenses within each subproject: /src/license/THIRD-PARTY.properties. 
 
 TODO: example
 
 ====_Redefine wrongly detected licenses
 
-Sometimes licenses are automatically resolved but they are wrong by closer investigation.
-Add a configuration to permanently declare alernative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
+Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alernative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
 
 TODO: example
 
 ====_Merge licenses
 
-You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0".
-The Mojo Maven License Plugin allows to harmonize different forms of a license-name upfront like this:
+You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0". The Mojo Maven License Plugin allows to harmonize different forms of a license-name upfront like this:
 
 TODO config
 
 === Create a THIRD PARTY file 
 
-For Java software distribution it is a common practice to add a "THIRD-PARTY" text file to the distribution. Contained is a summary-list of all used OSS and respective licenses.
-This can also be achieved by the Mojo Maven License Plugin.
+For Java software distribution it is a common practice to add a "THIRD-PARTY" text file to the distribution. Contained is a summary-list of all used OSS and respective licenses. This can also be achieved by the Mojo Maven License Plugin.
 
 Run the following maven goal from command line.
 
@@ -121,14 +114,11 @@ Run the following maven goal from command line.
 mvn license:aggregate-add-third-party
 --------
 
-Find the THIRD-PARTY.txt in the folder: target\generated-resources
-The goal aggregate-add-third-party also profits from configuration as outline in chapter:...  
+Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above.  
 
 === Download and package OSS SourceCode 
 
-Some OSS licenses require handing over the source code of contained OSS with a packaged software containing OSS.
-It is a good practice to hand over source code of _all_ used OSS to your client (if any). 
-Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
+Some OSS licenses require handing over the source code of contained OSS with a packaged software containing OSS. It is a good practice to hand over source code of _all_ used OSS to your client (if any). Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
 
 It downloads all OSS source Jars into the folder: \target\sources across the parent and all child maven projects.
 The plugin provides a configuration to unzip the jars, which is not recommended, since contents get mixed up.   
@@ -139,7 +129,12 @@ You configure the plugin like this:
 --------
 <b/>
 --------
+
 You run the plugin from commandline like this:
 
+[source,xml]
+--------
+<b/>
+--------
 
 Deliver the folder containing all source jars to your client with the release of your custome solution.
