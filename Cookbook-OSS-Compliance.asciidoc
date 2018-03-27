@@ -47,6 +47,8 @@ Carefully judging the OSS usage is a manual activity! However, to collect OSS in
 
 The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the Mojo Maven License Plugin (Link). 
 
+=== Configuring the Mojo Maven License Plugin 
+
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
 Therefore we add it permanently as a build-plugin to the project parent-pom like this:
 
