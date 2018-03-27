@@ -86,7 +86,7 @@ In the config above there are several settings that help to permanently improve 
 
 Often some licenses cannot be resolved automatically. That is not the mistake of the tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
 
-Additional licenses are declared in a "missing file" within each subproject: /src/license/THIRD-PARTY.properties. 
+Declare additional licenses in a "missing file" within _each_ subproject: /src/license/THIRD-PARTY.properties. 
 
 [source,xml]
 --------
