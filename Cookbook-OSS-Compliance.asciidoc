@@ -80,7 +80,38 @@ Therefore we add it permanently as a build-plugin to the project parent-pom like
       </plugin>
 --------
 
-As you can see there are quite a number of specific configurations that lo
+In the config above  there are several settings that help to improve the result of an automated OSS scan:
+
+==== Declare additional licenses
+
+Often some licenses cannot be resolved automatically. That is not the mistake of the tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
+
+Additional licenses are declared within each subproject: /src/license/THIRD-PARTY.properties. 
+
+[source,xml]
+--------
+TODO: example
+--------
+
+==== Redefine wrongly detected licenses
+
+Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alernative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
+
+[source,xml]
+--------
+TODO: example
+--------
+
+==== Merge licenses
+
+You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0". The Mojo Maven License Plugin allows to harmonize different forms of a license-name upfront like this:
+
+[source,xml]
+--------
+TODO config
+--------
+
+
 
 === Quick view on used licenses 
 
@@ -121,36 +152,6 @@ Running the aggregate-download-licenses goal creates two results.
 
 Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet-table to get a better overview.
 
-=== Configure Mojo Maven License Plugin
-
-Using the maven-plugin you will find certain incorrect handling of OSS that can be improved by a number of permanent configurations of the plugin.
-
-==== Declare additional licenses
-
-Often some licenses cannot be resolved automatically. That is not the mistake of the tool, but the mistake of the OSS author who didn't make the license-information properly available. Add a configuration to permanently declare additional licenses within each subproject: /src/license/THIRD-PARTY.properties. 
-
-[source,xml]
---------
-TODO: example
---------
-
-==== Redefine wrongly detected licenses
-
-Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alernative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
-
-[source,xml]
---------
-TODO: example
---------
-
-==== Merge licenses
-
-You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0". The Mojo Maven License Plugin allows to harmonize different forms of a license-name upfront like this:
-
-[source,xml]
---------
-TODO config
---------
 
 === Create a THIRD PARTY file 
 
