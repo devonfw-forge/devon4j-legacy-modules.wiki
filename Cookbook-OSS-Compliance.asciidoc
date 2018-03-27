@@ -52,35 +52,35 @@ Therefore we add it permanently as a build-plugin to the project parent-pom like
 
 [source,xml]
 --------
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>license-maven-plugin</artifactId>
-        <version>1.14</version>
+<plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>license-maven-plugin</artifactId>
+  <version>1.14</version>
 
-        <!-- configuration outside of execution-tags will be applied for all calls of license-maven-plugin -->
-        <configuration>
-          <outputDirectory>${project.build.directory}/generated-resources</outputDirectory>
-          <sortArtifactByName>true</sortArtifactByName>
-          <includeTransitiveDependencies>true</includeTransitiveDependencies>
-          <!-- the "missing file" declares licenses for dependencies that could not be detected automatically -->
-          <!-- find the "missing files" in all child-projects at the following location -->
-          <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
-          <useMissingFile>true</useMissingFile>
-          <failOnMissing>true</failOnMissing>
-          <missingFile>src/license/THIRD-PARTY.properties</missingFile>
-          <overrideFile>src/license/override-THIRD-PARTY.properties</overrideFile>
-          <!-- harmonize different ways of writing license names -->
-          <licenseMerges>
-            <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
-            <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
-            <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
-          </licenseMerges>
-          <encoding>utf-8</encoding>
-        </configuration>
-      </plugin>
+  <!-- configuration outside of execution-tags will be applied for all calls of license-maven-plugin -->
+  <configuration>
+    <outputDirectory>${project.build.directory}/generated-resources</outputDirectory>
+    <sortArtifactByName>true</sortArtifactByName>
+    <includeTransitiveDependencies>true</includeTransitiveDependencies>
+    <!-- the "missing file" declares licenses for dependencies that could not be detected automatically -->
+    <!-- find the "missing files" in all child-projects at the following location -->
+    <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
+    <useMissingFile>true</useMissingFile>
+    <failOnMissing>true</failOnMissing>
+    <missingFile>src/license/THIRD-PARTY.properties</missingFile>
+    <overrideFile>src/license/override-THIRD-PARTY.properties</overrideFile>
+    <!-- harmonize different ways of writing license names -->
+    <licenseMerges>
+      <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
+      <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+    </licenseMerges>
+    <encoding>utf-8</encoding>
+  </configuration>
+</plugin>
 --------
 
-In the config above  there are several settings that help to improve the result of an automated OSS scan:
+In the config above there are several settings that help to permanently improve the result of an automated OSS scan. We explain these now.
 
 ==== Declare additional licenses
 
@@ -104,16 +104,19 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If this file is not available in the first place, the plugin will create it with the first run listing all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
+If this file is not available in the first place, the plugin will create it with the first run automatically. 
+It lists all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
 
 ==== Redefine wrongly detected licenses
 
-Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alernative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
+Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alternative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
 
 [source,xml]
 --------
-TODO: example
+com.sun.mail--javax.mail--1.5.6=Common Development and Distribution License 1.1
 --------
+
+This can be useful to make a decision which license to choose for OSS that provides a multi-license.
 
 ==== Merge licenses
 
@@ -121,10 +124,14 @@ You will see that many prominent licenses come in all sorts of notations, e.g. A
 
 [source,xml]
 --------
-TODO config
+    <licenseMerges>
+      <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
+      <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+    </licenseMerges>
 --------
 
-
+All findings of the license will be harmonized in the OSS report to one common term. 
 
 === Quick view on used licenses 
 
@@ -140,22 +147,12 @@ You receive the summary list of all used OSS licenses.
 === Create an OSS inventory
 
 To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. 
-
-You can now run the following maven goal from command line.
+Run the following maven goal from command line.
 
 [source,xml]
 --------
 mvn license:aggregate-download-licenses
 --------
-
-To include this task in the regular build-process (which is not recommended to start with) you declare the following goal:
-
-[source,xml]
---------
-TODO: goal and phase
---------
-
-With this you also configured the build to fail in case the OSS information was not complete.
 
 Running the aggregate-download-licenses goal creates two results. 
 
@@ -164,7 +161,6 @@ Running the aggregate-download-licenses goal creates two results.
 . puts all used OSS-license-texts as html files into folder target/generated resources
 
 Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet-table to get a better overview.
-
 
 === Create a THIRD PARTY file 
 
@@ -177,11 +173,42 @@ Run the following maven goal from command line.
 mvn license:aggregate-add-third-party
 --------
 
-Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above.  
+Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above. 
+
+=== Integrate jobs into regular build process. 
+
+To include this goals above in the regular build-process (which is not recommended to start with) you declare the following goals:
+
+[source,xml]
+--------
+<plugin>
+  ...
+  
+  <executions>
+    <execution>
+      <id>aggregate-add-third-party</id>
+      <phase>generate-resources</phase>
+      <goals>
+        <goal>aggregate-add-third-party</goal>
+      </goals>
+    </execution>
+
+    <execution>
+      <id>aggregate-download-licenses</id>
+      <phase>generate-resources</phase>
+      <goals>
+        <goal>aggregate-download-licenses</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
+--------
+
+Please note that the build may fail in case the OSS information was not complete. You need to check build-output to resolve the issue and e.g. add missing license information in the "missing file".
 
 === Download and package OSS SourceCode 
 
-Some OSS licenses require handing over the source code of contained OSS with a packaged software containing OSS. It is a good practice to hand over source code of _all_ used OSS to your client (if any). Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
+Some OSS licenses require handing over the source code of OSS which is packaged with your custom software. It is a good practice to hand over source code of _all_ used OSS to your client. Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
 
 It downloads all OSS source Jars into the folder: \target\sources across the parent and all child maven projects.
 The plugin provides a configuration to unzip the jars, which is not recommended, since contents get mixed up.   
@@ -190,14 +217,33 @@ You configure the plugin like this:
 
 [source,xml]
 --------
-<b/>
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-dependency-plugin</artifactId>
+  <version>3.0.2</version>
+  <executions>
+    <execution>
+      <id>src-dependencies</id>
+      <phase>package</phase>
+      <goals>
+        <!-- use unpack-dependencies instead if you want to explode the sources -->
+        <goal>copy-dependencies</goal>
+      </goals>
+      <configuration>
+        <classifier>sources</classifier>
+        <failOnMissingClassifierArtifact>false</failOnMissingClassifierArtifact>
+        <outputDirectory>${project.build.directory}/sources</outputDirectory>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
 --------
 
 You run the plugin from commandline like this:
 
 [source,xml]
 --------
-<b/>
+mvn dependency:copy-dependencies
 --------
 
 Deliver the folder containing all source jars to your client with the release of your custome solution.
