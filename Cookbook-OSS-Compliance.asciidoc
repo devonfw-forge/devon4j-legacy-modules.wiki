@@ -139,9 +139,9 @@ All findings of the license will be harmonized in the OSS report to one common t
 
 For a quick initial judgement of OSS license situation run the following maven command from commandline:
 
-[source,xml]
+[source,bash]
 --------
-mvn license:license-list
+$ mvn license:license-list
 --------
 
 You receive the summary list of all used OSS licenses.
@@ -151,9 +151,9 @@ You receive the summary list of all used OSS licenses.
 To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. 
 Run the following maven goal from command line.
 
-[source,xml]
+[source,bash]
 --------
-mvn license:aggregate-download-licenses
+$ mvn license:aggregate-download-licenses
 --------
 
 Running the aggregate-download-licenses goal creates two results. 
@@ -170,9 +170,9 @@ For Java software distribution it is a common practice to add a "THIRD-PARTY" te
 
 Run the following maven goal from command line.
 
-[source,xml]
+[source,bash]
 --------
-mvn license:aggregate-add-third-party
+$ mvn license:aggregate-add-third-party
 --------
 
 Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above. 
@@ -243,9 +243,9 @@ You configure the plugin like this:
 
 You run the plugin from commandline like this:
 
-[source,xml]
+[source,bash]
 --------
-mvn dependency:copy-dependencies
+$ mvn dependency:copy-dependencies
 --------
 
 Deliver the folder containing all source jars to your client with the release of your custome solution.
