@@ -80,6 +80,8 @@ Therefore we add it permanently as a build-plugin to the project parent-pom like
       </plugin>
 --------
 
+As you can see there are quite a number of specific configurations that lo
+
 === Quick view on used licenses 
 
 For a quick initial judgement of OSS license situation run the following maven command from commandline:
