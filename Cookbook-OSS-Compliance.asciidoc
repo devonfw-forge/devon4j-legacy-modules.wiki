@@ -45,30 +45,55 @@ Obligations need to be checked per license. Frequent obligations are:
 
 Carefully judging the OSS usage is a manual activity! However, to collect OSS information and fulfilling license obligations in your project should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
 
-The most recommended lightweight tool is a combination of Maven plugins which we explain now.
-
-=== Create the bill of licenses 
-
-For a quick initial judgement of OSS license situation use:
-
-[source,xml]
---------
-TODO:
---------
-
-You receive the list of used OSS licenses.
-
-=== Create an OSS inventory
-
-To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. We use the Mojo Maven License Plugin (Link). 
+The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the Mojo Maven License Plugin (Link). 
 
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
 Therefore we add it permanently as a build-plugin to the project parent-pom like this:
 
 [source,xml]
 --------
-TODO: pom...
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
+        <version>1.14</version>
+
+        <!-- configuration outside of execution-tags will be applied for all calls of license-maven-plugin -->
+        <configuration>
+          <outputDirectory>${project.build.directory}/generated-resources</outputDirectory>
+          <sortArtifactByName>true</sortArtifactByName>
+          <includeTransitiveDependencies>true</includeTransitiveDependencies>
+          <!-- the "missing file" declares licenses for dependencies that could not be detected automatically -->
+          <!-- find the "missing files" in all child-projects at the following location -->
+          <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
+          <useMissingFile>true</useMissingFile>
+          <failOnMissing>true</failOnMissing>
+          <missingFile>src/license/THIRD-PARTY.properties</missingFile>
+          <overrideFile>src/license/override-THIRD-PARTY.properties</overrideFile>
+          <!-- harmonize different ways of writing license names -->
+          <licenseMerges>
+            <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
+            <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
+            <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+          </licenseMerges>
+          <encoding>utf-8</encoding>
+        </configuration>
+      </plugin>
 --------
+
+=== Quick view on used licenses 
+
+For a quick initial judgement of OSS license situation run the following maven command from commandline:
+
+[source,xml]
+--------
+mvn license:license-list
+--------
+
+You receive the summary list of all used OSS licenses.
+
+=== Create an OSS inventory
+
+To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. 
 
 You can now run the following maven goal from command line.
 
