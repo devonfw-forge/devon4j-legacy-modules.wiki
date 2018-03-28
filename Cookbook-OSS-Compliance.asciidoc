@@ -45,13 +45,13 @@ Obligations need to be checked per license. Frequent obligations are:
 * display OSS license notice in a user frontend
 * other obligations depending on individual license
 
-=== Automating OSS handling
+=== Automate OSS handling
 
 Carefully judging the OSS usage in your project is a manual activity! However, collecting OSS information and fulfilling license obligations should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
 
 The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the http://www.mojohaus.org/license-maven-plugin/[Mojo Maven License Plugin]. 
 
-=== Configuring the Mojo Maven License Plugin 
+=== Configure the Mojo Maven License Plugin 
 
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
 Therefore we add it permanently as a build-plugin to the project parent-pom like this:
@@ -165,7 +165,6 @@ $ mvn license:aggregate-download-licenses
 Running the aggregate-download-licenses goal creates two results. 
 
 . a license.xml that contains all used OSS depenencies (even sub-dependencies) with respective license information
-
 . puts all used OSS-license-texts as html files into folder target/generated resources
 
 Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet-table to get a better overview.
@@ -182,37 +181,6 @@ $ mvn license:aggregate-add-third-party
 --------
 
 Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above. 
-
-=== Integrate jobs into regular build process. 
-
-To include this goals above in the regular build-process (which is not recommended to start with) you declare the following goals:
-
-[source,xml]
---------
-<plugin>
-  ...
-  
-  <executions>
-    <execution>
-      <id>aggregate-add-third-party</id>
-      <phase>generate-resources</phase>
-      <goals>
-        <goal>aggregate-add-third-party</goal>
-      </goals>
-    </execution>
-
-    <execution>
-      <id>aggregate-download-licenses</id>
-      <phase>generate-resources</phase>
-      <goals>
-        <goal>aggregate-download-licenses</goal>
-      </goals>
-    </execution>
-  </executions>
-</plugin>
---------
-
-Note that the build may fail in case the OSS information was not complete. Check the build-output to resolve the issue and e.g. add missing license information in the "missing file".
 
 === Download and package OSS SourceCode 
 
@@ -255,3 +223,34 @@ $ mvn dependency:copy-dependencies
 --------
 
 Deliver the OSS source jars to your client with the release of your custom solution. This has been done physically - e.g. on DVD.
+
+=== Handle OSS within CI-process 
+
+To automate OSS handling in the regular build-process (which is not recommended to start with) you may declare the following executions and goals in your maven-configuration:
+
+[source,xml]
+--------
+<plugin>
+  ...
+  
+  <executions>
+    <execution>
+      <id>aggregate-add-third-party</id>
+      <phase>generate-resources</phase>
+      <goals>
+        <goal>aggregate-add-third-party</goal>
+      </goals>
+    </execution>
+
+    <execution>
+      <id>aggregate-download-licenses</id>
+      <phase>generate-resources</phase>
+      <goals>
+        <goal>aggregate-download-licenses</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
+--------
+
+Note that the build may fail in case the OSS information was not complete. Check the build-output to resolve the issue and e.g. add missing license information in the "missing file".
