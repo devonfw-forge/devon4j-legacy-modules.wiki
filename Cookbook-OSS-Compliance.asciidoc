@@ -92,7 +92,7 @@ In the config above there are several settings that help to permanently improve 
 
 Rarely licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
 
-Declare additional licenses in a "missing file" within _each maven-subproject: /src/license/THIRD-PARTY.properties. 
+Declare additional licenses in a "missing file" within _each_ maven-subproject: /src/license/THIRD-PARTY.properties. 
 
 [source,xml]
 --------
@@ -110,8 +110,7 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If this file is not existing in the first place, the plugin will create it automatically with the first run. 
-It lists all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
+If this properties-file is not existing in the first place, the plugin will create it automatically with the first run of the "aggregate-add-third-party" goal. It contains a list of all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
 
 ==== Redefine wrongly detected licenses
 
@@ -126,7 +125,7 @@ This can be useful to make a decision which license to choose for OSS that provi
 
 ==== Merge licenses
 
-You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0". The Mojo Maven License Plugin allows to harmonize different forms of a license-name upfront like this:
+You will see that many prominent licenses come in all sorts of notations, e.g. Apache-2.0 as: "Apache 2" or "ASL-2.0" or "The Apache License, Version 2.0". The Mojo Maven License Plugin allows to harmonize different forms of a license-naming like this:
 
 [source,xml]
 --------
@@ -150,12 +149,12 @@ For a quick initial judgement of OSS license situation run the following maven c
 $ mvn license:license-list
 --------
 
-You receive the summary list of all used OSS licenses.
+You receive the summary list of all used OSS licenses on the cmd-out.
 
 === Create an OSS inventory
 
-To create an OSS inventory means to create the overall bill of material of used OSS and corresponding licenses. 
-Run the following maven goal from command line.
+To create an OSS inventory means to report on the overall bill of material of used OSS and corresponding licenses. 
+Within the parent project, run the following maven goal from command line.
 
 [source,bash]
 --------
@@ -173,21 +172,20 @@ Carefully validate and judge the outcome of the license list. It is recommended 
 
 Within Java software it is a common practice to add a "THIRD-PARTY" text file to the distribution. Contained is a summary-list of all used OSS and respective licenses. This can also be achieved with the Mojo Maven License Plugin.
 
-Run the following maven goal from command line.
+Within the parent project, run the following maven goal from command line.
 
 [source,bash]
 --------
 $ mvn license:aggregate-add-third-party
 --------
 
-Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outline above. 
+Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outlined above. 
 
 === Download and package OSS SourceCode 
 
 Some OSS licenses require handing over the source code of OSS which is packaged with your custom software. It is a good practice to hand over source code of _all_ used OSS to your client. Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
 
 It downloads all OSS source Jars into the folder: \target\sources across the parent and all child maven projects.
-The plugin provides a configuration to unzip the jars, which is not recommended, since contents get mixed up.   
 
 You configure the plugin like this:
 
@@ -197,6 +195,12 @@ You configure the plugin like this:
   <groupId>org.apache.maven.plugins</groupId>
   <artifactId>maven-dependency-plugin</artifactId>
   <version>3.0.2</version>
+
+  <configuration>
+    <classifier>sources</classifier>
+    <failOnMissingClassifierArtifact>false</failOnMissingClassifierArtifact>
+    <outputDirectory>${project.build.directory}/sources</outputDirectory>
+  </configuration>
   <executions>
     <execution>
       <id>src-dependencies</id>
@@ -205,11 +209,6 @@ You configure the plugin like this:
         <!-- use unpack-dependencies instead if you want to explode the sources -->
         <goal>copy-dependencies</goal>
       </goals>
-      <configuration>
-        <classifier>sources</classifier>
-        <failOnMissingClassifierArtifact>false</failOnMissingClassifierArtifact>
-        <outputDirectory>${project.build.directory}/sources</outputDirectory>
-      </configuration>
     </execution>
   </executions>
 </plugin>
@@ -222,6 +221,8 @@ You run the plugin from commandline like this:
 $ mvn dependency:copy-dependencies
 --------
 
+The plugin provides another goal that also unzips the jars, which is not recommended, since contents get mixed up.
+ 
 Deliver the OSS source jars to your client with the release of your custom solution. This has been done physically - e.g. on DVD.
 
 === Handle OSS within CI-process 
