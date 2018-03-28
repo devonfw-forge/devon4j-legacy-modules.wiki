@@ -63,23 +63,23 @@ Therefore we add it permanently as a build-plugin to the project parent-pom like
   <artifactId>license-maven-plugin</artifactId>
   <version>1.14</version>
 
-  <!-- configuration outside of execution-tags will be applied for all calls of license-maven-plugin -->
   <configuration>
     <outputDirectory>${project.build.directory}/generated-resources</outputDirectory>
     <sortArtifactByName>true</sortArtifactByName>
     <includeTransitiveDependencies>true</includeTransitiveDependencies>
     <!-- the "missing file" declares licenses for dependencies that could not be detected automatically -->
-    <!-- find the "missing files" in all child-projects at the following location -->
-    <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
     <useMissingFile>true</useMissingFile>
-    <failOnMissing>true</failOnMissing>
+    <!-- find the "missing files" in all child-projects at the following location -->
     <missingFile>src/license/THIRD-PARTY.properties</missingFile>
+    <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
+    <failOnMissing>true</failOnMissing>
     <overrideFile>src/license/override-THIRD-PARTY.properties</overrideFile>
     <!-- harmonize different ways of writing license names -->
     <licenseMerges>
-      <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
-      <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
-      <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache Software License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|The Apache Software License, Version 2.0</licenseMerge>
     </licenseMerges>
     <encoding>utf-8</encoding>
   </configuration>
@@ -90,9 +90,9 @@ In the config above there are several settings that help to permanently improve 
 
 ==== Declare additional licenses
 
-Often some licenses cannot be resolved automatically. That is not the mistake of the tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
+Rarely licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
 
-Declare additional licenses in a "missing file" within _each_ subproject: /src/license/THIRD-PARTY.properties. 
+Declare additional licenses in a "missing file" within _each maven-subproject: /src/license/THIRD-PARTY.properties. 
 
 [source,xml]
 --------
@@ -110,7 +110,7 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If this file is not available in the first place, the plugin will create it with the first run automatically. 
+If this file is not existing in the first place, the plugin will create it automatically with the first run. 
 It lists all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
 
 ==== Redefine wrongly detected licenses
@@ -130,16 +130,18 @@ You will see that many prominent licenses come in all sorts of notations, e.g. A
 
 [source,xml]
 --------
+    <!-- harmonize different ways of writing license names -->
     <licenseMerges>
-      <licenseMerge>Apache Software License, Version 2.0|The Apache Software License, Version 2.0</licenseMerge>
-      <licenseMerge>Apache Software License, Version 2.0|Apache 2.0</licenseMerge>
-      <licenseMerge>Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|Apache Software License, Version 2.0</licenseMerge>
+      <licenseMerge>Apache-2.0|The Apache Software License, Version 2.0</licenseMerge>
     </licenseMerges>
 --------
 
-All findings of the license will be harmonized in the OSS report to one common term. 
+License-names will be harmonized in the OSS report to one common term. We propose to harmonize to short-license-IDs defined by the https://spdx.org/[SPDX] harmonization effort.
 
-=== Quick view on used licenses 
+=== Retrieve licenses list
 
 For a quick initial judgement of OSS license situation run the following maven command from commandline:
 
@@ -170,7 +172,7 @@ Carefully validate and judge the outcome of the license list. It is recommended 
 
 === Create a THIRD PARTY file 
 
-For Java software distribution it is a common practice to add a "THIRD-PARTY" text file to the distribution. Contained is a summary-list of all used OSS and respective licenses. This can also be achieved by the Mojo Maven License Plugin.
+Within Java software it is a common practice to add a "THIRD-PARTY" text file to the distribution. Contained is a summary-list of all used OSS and respective licenses. This can also be achieved with the Mojo Maven License Plugin.
 
 Run the following maven goal from command line.
 
