@@ -110,11 +110,11 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If this properties-file is not existing in the first place, the plugin will create it automatically with the first run of the "aggregate-add-third-party" goal. It contains a list of all detected licenses + all OSS where no license could be detected. You just fill in additional licenses.
+If use of missing files is activated, but this properties-file is not existing, the first run of the "aggregate-add-third-party" goal (see below) will fail. But the plugin will create the properties-file automatically and insert a list of all detected licenses + all OSS where a license could not be detected. You now need to fill in missing license information and rerun the plugin.
 
 ==== Redefine wrongly detected licenses
 
-Sometimes licenses are automatically resolved but they are wrong by closer investigation. Add a configuration to permanently declare alternative licenses within each subproject: /src/license/override-THIRD-PARTY.properties
+When automatically detected licenses proof to be wrong by closer investigation, this can be reconfigured. Add a configuration to declare alternative licenses within each maven-subproject: /src/license/override-THIRD-PARTY.properties
 
 [source,xml]
 --------
