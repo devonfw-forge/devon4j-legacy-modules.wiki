@@ -43,13 +43,13 @@ Obligations need to be checked per license. Frequent obligations are:
 * not to change any copyright statements or warranty exclusions contained in the used OSS components
 * when modifying OSS, track any source code modification (including date and name of the employee/company)
 * display OSS license notice in a user frontend
+* other obligations depending on individual license
 
+=== Automating OSS handling
 
-=== Automating OSS obligations 
+Carefully judging the OSS usage in your project is a manual activity! However, collecting OSS information and fulfilling license obligations should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
 
-Carefully judging the OSS usage is a manual activity! However, to collect OSS information and fulfilling license obligations in your project should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
-
-The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the Mojo Maven License Plugin (Link). 
+The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the http://www.mojohaus.org/license-maven-plugin/[Mojo Maven License Plugin]. 
 
 === Configuring the Mojo Maven License Plugin 
 
