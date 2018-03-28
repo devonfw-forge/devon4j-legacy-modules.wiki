@@ -54,7 +54,7 @@ The most recommended lightweight tool is a combination of Maven plugins. We will
 === Configure the Mojo Maven License Plugin 
 
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
-Therefore we add it permanently as a build-plugin to the project parent-pom like this:
+Therefore we add it permanently as a build-plugin to the project parent-pom like this (also contained in OASP-parent-pom):
 
 [source,xml]
 --------
