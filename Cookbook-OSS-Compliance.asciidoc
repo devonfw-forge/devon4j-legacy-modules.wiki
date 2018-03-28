@@ -8,38 +8,42 @@ toc::[]
 
 == Cookbook OSS Compliance
 
-This chapter helps you to gain transparency on OSS usage and how to handle OSS compliance in your project.
+This chapter helps you to gain transparency on OSS usage and reach OSS compliance in your project.
 
 === Preface
 
-devonfw, as most Java software, makes strong use of open source software (OSS), using about 150 OSS products on the server only and on the client event more. Using a platform as devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting OSS-compliant. 
+devonfw, as most Java software, makes strong use of Open Source Software (OSS). It is using about 150 OSS products on the server only and on the client even more. Using a platform as devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting OSS-compliant.
 
-Please read the Open Source policy of your company first, e.g. the Capgemini OSS Policy which contains a short, comprehensive and well written explanation on relevant OSS-knowledge. Make sure you understand the copyleft effect. Understand the 3 license categories: "permissive", "weak copyleft" and "strong copyleft". Know prominent license types as e.g. "Apache-2.0" or GPL-3.0" and what copyleft-category they are in. Be aware that some OSS offer dual/multi-licenses. 
-Understand that OSS libraries often come with sub-dependencies of other OSS carying licenses themselfes.
+Please read the Open Source policy of your company first, e.g. the Capgemini OSS Policy which contains a short, comprehensive and well written explanation on relevant OSS-knowledge. Make sure you:
 
-To define your OSS compliance measures contact your IP officer or legal team as early as possible, especially if you develop software for clients. 
+* understand the copyleft effect and its effect in commercial projects
+* understand the 3 license categories: "permissive", "weak copyleft" and "strong copyleft" 
+* know prominent license types as e.g. "Apache-2.0" or GPL-3.0" and what copyleft-category they are in
+* are aware that some OSS offer dual/multi-licenses
+* Understand that OSS libraries often come with sub-dependencies of other OSS carying licenses themselfes
+
+To define sufficient OSS compliance measures, contact your IP officer or legal team as early as possible, especially if you develop software for clients.
 
 === Obligations when using OSS
 
 If you create a custom solution containing OSS, this in legal sense is a "derived" work.
-If you distribute your derived work to your business client or any other legal entity in binary packaged form, the license obligations of contained OSS get into effect.
-Ignoring these leads to a license infringement which can create high damage.
+If you distribute your derived work to your business client or any other legal entity in binary packaged form, the license obligations of contained OSS get into effect. Ignoring these leads to a license infringement which can create high damage.
 
 To carefully handle these obligations you must:
 
-* gain transparency on OSS usage and used licenses (by maintaining an OSS inventory) 
-* check license conformity regarding intended usage scenario
-* check license compatibility of used licenses
-* fulfill obligations defined by the OSS licenses
+* maintain an OSS inventory (to gain transparency on OSS usage and used licenses) 
+* check license conformity depending on usage/distribution in a commercial scenario
+* check license compatibility between used OSS-licenses
+* fulfill obligations defined by the OSS-licenses
  
 Obligations need to be checked per license. Frequent obligations are:
 
 * deliver the license terms of all used versions of the OSS licenses
 * deliver the source code of the OSS components (e.g. on a data carrier)
 * not to change any copyright statements or warranty exclusions contained in the used OSS components
-* track any modification, addition or deletion of the OSS in the source code (including the date, the name of the employee/company)
+* when modifying OSS, track any source code modification (including date and name of the employee/company)
 * display OSS license notice in a user frontend
-* in case strict copyleft licenses are distributed with your solution, your solution must be published under the same license
+
 
 === Automating OSS obligations 
 
@@ -206,7 +210,7 @@ To include this goals above in the regular build-process (which is not recommend
 </plugin>
 --------
 
-Please note that the build may fail in case the OSS information was not complete. You need to check build-output to resolve the issue and e.g. add missing license information in the "missing file".
+Note that the build may fail in case the OSS information was not complete. Check the build-output to resolve the issue and e.g. add missing license information in the "missing file".
 
 === Download and package OSS SourceCode 
 
@@ -248,4 +252,4 @@ You run the plugin from commandline like this:
 $ mvn dependency:copy-dependencies
 --------
 
-Deliver the folder containing all source jars to your client with the release of your custome solution.
+Deliver the OSS source jars to your client with the release of your custom solution. This has been done physically - e.g. on DVD.
