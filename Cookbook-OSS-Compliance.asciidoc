@@ -187,9 +187,9 @@ Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal agg
 
 === Download and package OSS SourceCode 
 
-Some OSS licenses require handing over the source code of OSS which is packaged with your custom software. It is a good practice to hand over source code of _all_ used OSS to your client. Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
+Some OSS licenses require handing over the OSS source code which is packaged with your custom software to the client the solution is distributed to. It is a good practice to hand over the source code of _all_ used OSS to your client. Collecting all source code can be accomplished by another Maven plugin: Apache Maven Dependency Plugin.
 
-It downloads all OSS source Jars into the folder: \target\sources across the parent and all child maven projects.
+It downloads all OSS Source Jars into the folder: \target\sources across the parent and all child maven projects.
 
 You configure the plugin like this:
 
