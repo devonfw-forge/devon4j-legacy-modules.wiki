@@ -89,7 +89,7 @@ In the config above there are several settings that help to permanently improve 
 
 ==== Declare additional licenses
 
-Sometimes the licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-licaense-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
+Sometimes the licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-license-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
 
 Declare additional licenses in a "missing file" within _each_ maven-subproject: /src/license/THIRD-PARTY.properties. 
 
@@ -109,10 +109,10 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If the use of "missing files" is activated, but the THIRD-PARTY.properties-file is not existing, the first run of the "aggregate-add-third-party" goal (see below) will fail. But the plugin will help us and create the properties-file automatically and prefill it with:
+In case the use of "missing files" is activated, but the THIRD-PARTY.properties-file is not yet existing, the first run of an "aggregate-add-third-party" goal (see below) will fail. Luckily the license-plugin just helped us and created the properties-files automatically (in each maven-subproject) and prefilled it with:
 
-* a list of all detected licenses
-* all OSS where a license could not be detected. 
+* a list of all detected licenses within the maven project
+* all OSS libraries where a license could not be detected automatically.
 
 You now need to fill in missing license information and rerun the plugin.
 
