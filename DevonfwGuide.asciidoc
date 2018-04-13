@@ -211,6 +211,9 @@ include::cookbook-cobigen-advanced-use-cases-soap-and-nested-data[]
 
 include::Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[]
 
+<<<<
+
+include::Cookbook-OSS-Compliance[]
 
 
 :leveloffset: 0
