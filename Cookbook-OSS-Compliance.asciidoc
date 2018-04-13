@@ -170,7 +170,7 @@ Running the aggregate-download-licenses goal creates two results.
 . a license.xml that contains all used OSS depenencies (even sub-dependencies) with respective license information
 . puts all used OSS-license-texts as html files into folder target/generated resources
 
-Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet-table to get a better overview.
+Carefully validate and judge the outcome of the license list. It is recommended to copy the license.xml to the project documentation and hand it over to your client. You may also import it into a spreadsheet to get a better overview.
 
 === Create a THIRD PARTY file 
 
