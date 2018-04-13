@@ -12,9 +12,9 @@ This chapter helps you to gain transparency on OSS usage and reach OSS complianc
 
 === Preface
 
-devonfw, as most Java software, makes strong use of Open Source Software (OSS). It is using about 150 OSS products on the server only and on the client even more. Using a platform as devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting OSS-compliant.
+devonfw, as most Java software, makes strong use of Open Source Software (OSS). It is using about 150 OSS products on the server only and on the client even more. Using a platform like devonfw to develop your own custom solution requires handling contained OSS correctly, i.e acting _OSS-compliant_.
 
-Please read the Open Source policy of your company first, e.g. the Capgemini OSS Policy which contains a short, comprehensive and well written explanation on relevant OSS-knowledge. Make sure you:
+Please read the Open Source policy of your company first, e.g. the https://talent.capgemini.com/media_library/Medias/Common_images/OSS_Policy__Final.pdf[Capgemini OSS Policy] which contains a short, comprehensive and well written explanation on relevant OSS-knowledge. Make sure you:
 
 * understand the copyleft effect and its effect in commercial projects
 * understand the 3 license categories: "permissive", "weak copyleft" and "strong copyleft" 
@@ -26,8 +26,7 @@ To define sufficient OSS compliance measures, contact your IP officer or legal t
 
 === Obligations when using OSS
 
-If you create a custom solution containing OSS, this in legal sense is a "derived" work.
-If you distribute your derived work to your business client or any other legal entity in binary packaged form, the license obligations of contained OSS get into effect. Ignoring these leads to a license infringement which can create high damage.
+If you create a custom solution containing OSS, this in legal sense is a "derived" work. If you distribute your derived work to your business client or any other legal entity in binary packaged form, the license obligations of contained OSS get into effect. Ignoring these leads to a license infringement which can create high damage.
 
 To carefully handle these obligations you must:
 
@@ -39,22 +38,22 @@ To carefully handle these obligations you must:
 Obligations need to be checked per license. Frequent obligations are:
 
 * deliver the license terms of all used versions of the OSS licenses
-* deliver the source code of the OSS components (e.g. on a data carrier)
 * not to change any copyright statements or warranty exclusions contained in the used OSS components
+* deliver the source code of the OSS components (e.g. on a data carrier)
 * when modifying OSS, track any source code modification (including date and name of the employee/company)
-* display OSS license notice in a user frontend
+* display OSS license notice in a user frontend (if any)
 * other obligations depending on individual license
 
 === Automate OSS handling
 
-Carefully judging the OSS usage in your project is a manual activity! However, collecting OSS information and fulfilling license obligations should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
+Carefully judging the OSS usage in your project is a MANUAL activity! However, collecting OSS information and fulfilling license obligations should be automated as much as possible. A prominent professional tool to automate OSS compliance is the commercial software "Blackduck". Unfortunately it is rather expensive - either purchased or used as Saas.
 
-The most recommended lightweight tool is a combination of Maven plugins. We will mainly use the http://www.mojohaus.org/license-maven-plugin/[Mojo Maven License Plugin]. 
+The most recommended lightweight tooling is a combination of Maven plugins. We will mainly use the http://www.mojohaus.org/license-maven-plugin/[Mojo Maven License Plugin]. 
 
 === Configure the Mojo Maven License Plugin 
 
 You can use it from commandline but this will limit the ability to sustainably configure it (shown later).
-Therefore we add it permanently as a build-plugin to the project parent-pom like this (also contained in OASP-parent-pom):
+Therefore we add it permanently as a build-plugin to the project parent-pom like this (already contained in OASP-parent-pom):
 
 [source,xml]
 --------
@@ -90,7 +89,7 @@ In the config above there are several settings that help to permanently improve 
 
 ==== Declare additional licenses
 
-Rarely licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
+Sometimes the licenses of used OSS cannot be resolved automatically. That is not the mistake of the maven-licaense-tool, but the mistake of the OSS author who didn't make the respective license-information properly available. 
 
 Declare additional licenses in a "missing file" within _each_ maven-subproject: /src/license/THIRD-PARTY.properties. 
 
@@ -110,18 +109,23 @@ javax.servlet--jstl--1.2=CDDL
 ...
 --------
 
-If use of missing files is activated, but this properties-file is not existing, the first run of the "aggregate-add-third-party" goal (see below) will fail. But the plugin will create the properties-file automatically and insert a list of all detected licenses + all OSS where a license could not be detected. You now need to fill in missing license information and rerun the plugin.
+If the use of "missing files" is activated, but the THIRD-PARTY.properties-file is not existing, the first run of the "aggregate-add-third-party" goal (see below) will fail. But the plugin will help us and create the properties-file automatically and prefill it with:
+
+* a list of all detected licenses
+* all OSS where a license could not be detected. 
+
+You now need to fill in missing license information and rerun the plugin.
 
 ==== Redefine wrongly detected licenses
 
-When automatically detected licenses proof to be wrong by closer investigation, this can be reconfigured. Add a configuration to declare alternative licenses within each maven-subproject: /src/license/override-THIRD-PARTY.properties
+In case automatically detected licenses proof to be wrong by closer investigation, this wrong detection can be overwritten. Add a configuration to declare alternative licenses within each maven-subproject: /src/license/override-THIRD-PARTY.properties
 
 [source,xml]
 --------
 com.sun.mail--javax.mail--1.5.6=Common Development and Distribution License 1.1
 --------
 
-This can be useful to make a decision which license to choose for OSS that provides a multi-license.
+This can be also be useful for OSS that provides a multi-license to make a decision which license to actually choose .
 
 ==== Merge licenses
 
@@ -138,7 +142,7 @@ You will see that many prominent licenses come in all sorts of notations, e.g. A
     </licenseMerges>
 --------
 
-License-names will be harmonized in the OSS report to one common term. We propose to harmonize to short-license-IDs defined by the https://spdx.org/[SPDX] harmonization effort.
+License-names will be harmonized in the OSS report to one common term. We propose to harmonize to short-license-IDs defined by the https://spdx.org/[SPDX] standard.
 
 === Retrieve licenses list
 
@@ -254,4 +258,4 @@ To automate OSS handling in the regular build-process (which is not recommended 
 </plugin>
 --------
 
-Note that the build may fail in case the OSS information was not complete. Check the build-output to resolve the issue and e.g. add missing license information in the "missing file".
+Note that the build may fail in case the OSS information was not complete. Check the build-output to understand and resolve the issue - like e.g. add missing license information in the "missing file".
