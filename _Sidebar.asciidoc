@@ -93,7 +93,6 @@
 - link:Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8[Compatibility guide for Java7, Java8, and Tomcat7, Tomcat8]
 - link:Dockerfile-for-the-maven-based-spring.io-projects[Dockerfile for the Maven based spring.io Projects]
 - link:cookbook-devon-jhipster-module[Creating Entity with Devon JHipster Module]
-- link:Cookbook-OSS-Compliance[OSS Compliance]
 
 == Topical Guides for Service Layers
 
@@ -150,6 +149,7 @@
 - link:oasp4js-npm-yarn-workflow[NPM and Yarn workflow]
 - link:oasp4js-angular-i18n[OASP4JS Angular i18n]
 - link:Client-GUI-Angular-a11y-accessibility[OASP4JS Angular A11y Accessibility]
+- link:Client-GUI-Angular-Update-Angular-CLI[OASP4JS Update Angular CLI]
 
 === Devon4Sencha
 
@@ -188,7 +188,7 @@
 
 == IDE and Project Setup with Eclipse Oomph
 
-- link:Oomph_ide-setup-oomph[Seting up IDE with Oomph]
+- link:Oomph_ide-setup-oomph[Setting up an IDE with Oomph]
 - link:Oomph_devon-ide-oomph[Devon IDE Oomph Setup Definition]
 - link:Oomph_working-with-oomph[Using Oomph]
 - link:Oomph_oomph-basics[Oomph Task Basics]
@@ -221,3 +221,4 @@
 - link:201_210_migrate[Migrating from DevonFW 2.0.1 to DevonFW 2.1.0]
 ////
 - link:devon-guide-devonfw-dist-user-guide-for-linux[User guide for devon Dist in Linux]
+- link:IP-components-to-Open-Source-software[IP-components-to-Open-Source-software]

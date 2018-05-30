@@ -30,7 +30,7 @@ However, if you want to install Devcon locally (Devcon can be used to get the la
 
 [source,bash]
 ----
-java -jar devcon.jar system installDevcon  
+java -jar devcon.jar system installDevcon 
 ----
 
 This will install the devcon binaries to a folder _'.devcon'_ in your _'%HOME%'_ directory. Devcon is now added to the _'%PATH%'_ environment variable on your system, allowing it to execute directly from the console. However, after devcon installation on Windows, you need to close the console and reopen it in order to work the environment variables (only for the first time).
@@ -334,7 +334,7 @@ This command downloads the distribution
  -path       a location for the Devon distribution download
  -type       the type of the distribution, the options are:
              'oaspide' to download OASP IDE
-             'devondist' to download Devon IP IDE
+             'devondist' to download Devon IDE
  -user       a user with permissions to download the Devon distribution
 ----
 

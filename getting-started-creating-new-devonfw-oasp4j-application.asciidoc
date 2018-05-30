@@ -50,14 +50,14 @@ To create a new application, you need to execute one of the following commands:
 +
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=<OASP4J-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME>
+mvn -DarchetypeVersion=<OASP4J-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME> -DdbType=<DBTYPE>
 ---- 
 +
 For example 
 +
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=2.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp
+mvn -DarchetypeVersion=2.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleapp -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleapp -DdbType=h2
 ---- 
 //////////////////////////////////////////
 ** And for combined WAR and EAR packaging (arguments before archetype:generate identify the OASP4J archetype):
@@ -102,13 +102,13 @@ Use the _Verify_ button to check the connection. Subsequently, you will see a me
 
 ===== Step 3 - Configure the application properties
 
-Fill the _Group Id_, _Artifact Id_, _Version_ and _Package_ for your project. 
+Fill the _Group Id_, _Artifact Id_, _Version_ and _Package_ for your project. Also in _Properties available from archetype_ section update dbtype as required with any of values (h2|postgresql|mysql|mariadb|oracle|hana|db2)
 //////////////////////////////////////////
 If you want to add an EAR generation mechanism to your project, you should fill the property _earProjectName_ with the value _Artifact Id_ + _-ear_. For example, _sampleapp-ear_. 
 
 If you only want a WAR generation, you can remove the property _earProjectName_.
 //////////////////////////////////////////
-image::images/create-new-app/devon-guide-newapp-archetype-parameters.PNG[,width="450", link="images/create-new-app/devon-guide-newapp-archetype-parameters.PNG"]
+image::images/create-new-app/devon-guide-newapp-archetype-parameters_new.PNG[,width="450", link="images/create-new-app/devon-guide-newapp-archetype-parameters_new.PNG"]
 [EAR]
 
 * Click on the Finish button and the project will be ready for execution.

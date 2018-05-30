@@ -26,17 +26,11 @@ Include the starter in your pom.xml, verify that the _version_ matches the last 
 [source,xml]
 ----
 <dependency>
-   <groupId>com.capgemini.devonfw.starter</groupId>
+   <groupId>com.devonfw.starter</groupId>
    <artifactId>devonfw-reporting-starter</artifactId>
    <version>${devonfw.version}</version>
 </dependency>
 ----
-
-[WARNING]
-====
-The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case, you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon\modules` and execute the command `mvn install`.
-If the project is already imported in Eclipse, then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
-====
 
 ==== Step 2: Properties configuration
 
@@ -62,7 +56,7 @@ First and foremost, you need to add the scanner for dependency injection. To do 
 [source,java]
 ----
 @Configuration
-@ComponentScan(basePackages = { "com.capgemini.devonfw.module.reporting" })
+@ComponentScan(basePackages = { "com.devonfw.module.reporting" })
 @EnableAutoConfiguration
 public class MyBootApp {
 
@@ -74,7 +68,7 @@ Remember to include the package of the module in the _basePackages_ attribute of
 
 [source,java]
 ----
-@ComponentScan(basePackages = { "com.capgemini.devonfw.module.reporting" , "my.other.component.location.package" })
+@ComponentScan(basePackages = { "com.devonfw.module.reporting" , "my.other.component.location.package" })
 ----
 
 As you can see, the _basePackages_ of the _@ComponentScan_ points to the Reporting module package. Now, you can start using the module.

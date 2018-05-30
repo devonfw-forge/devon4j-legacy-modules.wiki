@@ -14,7 +14,7 @@ Within the _Enterprise architecture_ the *integration* (or https://en.wikipedia.
 
 === Stack of technologies
 
-The _Integration IP Module_ is a Java module based on https://projects.spring.io/spring-integration/[Spring Integration] solution and internally is implemented using the https://github.com/spring-projects/spring-integration-java-dsl/wiki/spring-integration-java-dsl-reference[Spring integration Java dsl reference]. In the core of all those technologies the implementation relies on the https://en.wikipedia.org/wiki/Java_Message_Service[Java Message Service (JMS)] as the messaging standard to create, send, receive and read messages.
+The _Integration Module_ is a Java module based on https://projects.spring.io/spring-integration/[Spring Integration] solution and internally is implemented using the https://github.com/spring-projects/spring-integration-java-dsl/wiki/spring-integration-java-dsl-reference[Spring integration Java dsl reference]. In the core of all those technologies the implementation relies on the https://en.wikipedia.org/wiki/Java_Message_Service[Java Message Service (JMS)] as the messaging standard to create, send, receive and read messages.
 
 - *Java Message Service*: JMS allows applications to exchange messages using reliable and loosely coupled communication. To achieve this, the communication is done through message queues so the different applications (message server, and message clients) don’t know the actual addresses of each other, so they work in an emitter/subscriber manner.  To manage those message queues, that are "out" of the applications but should be accessible, the solution provided by Devon relies on a message broker that will be in charge of messages infrastructure.
 
@@ -112,7 +112,7 @@ spring.activemq.password=admin
 
 If you have changed the _Active MQ_ configuration remember to overwrite the affected properties in the `application.properties` of your project.
 
-=== IP Integration module details
+=== Integration module details
 
 ==== Adding the starter to a project
 To access the functionality of the _Integration module_, you will need to include its starter in your project's pom.xml. Verify that the _version_ matches the last available version of the module.
@@ -120,17 +120,11 @@ To access the functionality of the _Integration module_, you will need to includ
 [source,xml]
 ----
  <dependency>
-      <groupId>com.capgemini.devonfw.starter</groupId>
+      <groupId>com.devonfw.starter</groupId>
       <artifactId>devonfw-integration-starter</artifactId>
       <version>${devonfw.version}</version>
 </dependency>
 ----
-
-[WARNING]
-====
-The IP modules of Devonfw are stored in https://www.jfrog.com/artifactory/[Artifactory]. In case, you do not have access to that repository, as the modules are included in the Devonfw distribution, you can install them manually. To do so, open a Devonfw command line (_console.bat_), go to `Devon-dist\workspaces\examples\devon\modules` and execute the command `mvn install`.
-If the project is already imported in Eclipse then update project: Right click on _project_ > _Maven_ > _Update Project_ > check the _Force update of Snapshot/Releases_ checkbox > _Ok_
-====
 
 ==== Injecting the module
 
@@ -138,7 +132,7 @@ After adding the dependency, in order to start using the module inject it using 
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 ...
 
@@ -154,13 +148,13 @@ Based on the mentioned stack of technologies, the Devonfw _Integration module_ p
 
 ===== Simple message channel
 
-This is the most basic communication channel. In this case in one side is an application (_emitter_) that sends messages to a specific queue in the message broker. In the other side a second application (_listener_) is _subscribed_ to that channel, which means that polls the message broker in a defined interval of time to ask for new messages in that particular queue.
+This is the most basic communication channel. In this case in one side is an application (_emitter_) that sends messages to a specific queue in the message broker. In the other side a second application (_subscriber_) is _subscribed_ to that channel, which means that polls the message broker in a defined interval of time to ask for new messages in that particular queue.
 
 image::images/integration/simple_channel.png[,width="450", link="images/integration/simple_channel.png"]
 
-The _listener_ application doesn't provide a response, only consumes the messages.
+The _subscriber_ application doesn't provide a response, only consumes the messages.
 
-To configure your application to use this default channel you only need to edit the `application.properties` of your Spring project adding the property `devonfw.integration.one-direction.emitter` or `devonfw.integration.one-direction.listener`.
+To configure your application to use this default channel you only need to edit the `application.properties` of your Spring project adding the property `devonfw.integration.one-direction.emitter` or `devonfw.integration.one-direction.subscriber`.
 
 For emitter applications set the _one-direction.emitter_ property to _true_:
 
@@ -169,11 +163,11 @@ For emitter applications set the _one-direction.emitter_ property to _true_:
 devonfw.integration.one-direction.emitter=true
 ----
 
-If your application acts as listener set the property _one-direction.listener_ to _true_:
+If your application acts as subscriber set the property _one-direction.subscriber to _true_:
 
 [source]
 ----
-devonfw.integration.one-direction.listener=true
+devonfw.integration.one-direction.subscriber=true
 ----
 
 Doing this, when running your app the related _Beans_ will be loaded automatically and the communication channel and its related queue will be also created.
@@ -182,24 +176,24 @@ We will see more details of the simple message channel configuration further.
 
 ===== Request-Reply channel 
 
-In this second approach the message flow is completed in two directions. In this case, instead of talking about an _emitter_ and _listener_ systems, we should rather talk about a _request/replay_ channel. There will exist a communication between two clients, in which the first one will send a message and wait for a response from the second one. So both sides are _emitters_ and _listeners_.
+In this second approach the message flow is completed in two directions. In this case, instead of talking about an _emitter_ and _subscriber_ systems, we should rather talk about a _request/replay_ channel. There will exist a communication between two clients, in which the first one will send a message and wait for a response from the second one. So both sides are _emitters_ and _subscriber_.
 
 image::images/integration/requestreply_channel.png[,width="450", link="images/integration/requestreply_channel.png"]
 
-To configure your application to use this default channel, as we explained in the previous section, you only need to edit the `application.properties` of your Spring project adding in this case the property `devonfw.integration.request-reply.emitter` or `devonfw.integration.request-reply.listener`.
+To configure your application to use this default channel, as we explained in the previous section, you only need to edit the `application.properties` of your Spring project adding in this case the property `devonfw.integration.request-reply.emitter` or `devonfw.integration.request-reply.subscriber`.
 
-For emitter/listener applications set the _request-reply.emitter_ property to _true_:
+For emitter/subscriber applications set the _request-reply.emitter_ property to _true_:
 
 [source]
 ----
 devonfw.integration.request-reply.emitter=true
 ----
 
-If your application acts as listener/emitter set the property _request-reply.listener_ to _true_:
+If your application acts as subscriber/emitter set the property _request-reply.subscriber_ to _true_:
 
 [source]
 ----
-devonfw.integration.request-reply.listener=true
+devonfw.integration.request-reply.subscriber=true
 ----
 
 Doing this, same as in the previous case, when running your app the related _Beans_ will be loaded automatically and the communication channel and its related queue will be also created.
@@ -212,18 +206,18 @@ For the cases where the previous _request/reply_ communication has to be _asynch
 
 To configure your application to use this asynchronous channel, as in the previous cases, you only need to enable the corresponding properties into the `application.properties` file of your project.
 
-For emitter/listener applications set the _request-reply-async.emitter_ property to _true_:
+For emitter/subscriber applications set the _request-reply-async.emitter_ property to _true_:
 
 [source]
 ----
 devonfw.integration.request-reply-async.emitter=true
 ----
 
-Otherwise, if your application is the listener/emitter, set the property _request-reply.listener_ to _true_:
+Otherwise, if your application is the subscriber/emitter, set the property _request-reply.subscriber_ to _true_:
 
 [source]
 ----
-devonfw.integration.request-reply-async.listener=true
+devonfw.integration.request-reply-async.subscriber=true
 ----
 
 We will show the complete configuration of this default channel in upcoming sections.
@@ -233,7 +227,7 @@ We will show the complete configuration of this default channel in upcoming sect
 
 ===== How to use the default simple channel
 
-As we previously mentioned the _Integration module_ provides a simple communication channel where in one side one _emitter_ application will send a message and in the other side other _listener_ application will receive and read it.
+As we previously mentioned the _Integration module_ provides a simple communication channel where in one side one _emitter_ application will send a message and in the other side other _subscriber_ application will receive and read it.
 
 To achieve that in our applications we only need to configure the corresponding properties to create the channel and its related queue.
 
@@ -244,17 +238,17 @@ The default configuration properties for this channel, provided by default with 
 [source]
 ----
 devonfw.integration.one-direction.emitter=false
-devonfw.integration.one-direction.listener=false
+devonfw.integration.one-direction.subscriber=false
 devonfw.integration.one-direction.channelname=1d.Channel
 devonfw.integration.one-direction.queuename=1d.queue
 devonfw.integration.one-direction.poller.rate=5000
 ----
 
 - _emitter_: if your app is going to send messages through this channel to the related queue.
-- _listener_ if your app is going to subscribe to the channel to read the messages of the queue.
+- _subscriber_ if your app is going to subscribe to the channel to read the messages of the queue.
 - _channelname_: the name for the channel.
 - _queuename_: the name for the channel queue.
-- _poller.rate_: in case of listener applications this is the interval to poll the message broker for new messages.
+- _poller.rate_: in case of subscriber applications this is the interval to poll the message broker for new messages.
 
 If you want to customize these properties you can overwrite them in the `application.properties` of your project.
 
@@ -282,7 +276,7 @@ In our _sender_ application we only need to call the _send_ method of the _integ
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MyEmitterApp{
 
@@ -311,48 +305,48 @@ image::images/integration/activemq_simplechannel_message2.png[,width="450", link
 
 With this we have finished the _out flow_ for the _Integration module_ default _simple channel_. Lets see now how to read that message we have sent using a different application.
 
-*Listener application configuration*
+*Subscriber application configuration*
 
-For _Listener_ applications you must enable the channel through the corresponding property in the `application.properties` file of your project. 
+For _subscriber_ applications you must enable the channel through the corresponding property in the `application.properties` file of your project. 
 
 [source]
 ----
-devonfw.integration.one-direction.listener=true
+devonfw.integration.one-direction.subscriber=true
 ----
 
-In case of _listener_ applications you can also configure the interval of time to make the requests to the message broker for new messages. To do so you can add the property `devonfw.integration.one-direction.poller.rate` to your `application.properties` file and provide a milliseconds amount as property value. If you don't overwrite this property its default value is _5000_ (5 seconds).
+In case of _subscriber_ applications you can also configure the interval of time to make the requests to the message broker for new messages. To do so you can add the property `devonfw.integration.one-direction.poller.rate` to your `application.properties` file and provide a milliseconds amount as property value. If you don't overwrite this property its default value is _5000_ (5 seconds).
 
-As in the _emitter_ case, you can edit the name for both the _channel_ and the _queue_ (`devonfw.integration.one-direction.channelname` and `devonfw.integration.one-direction.queuename` properties) but have into account that *these names must match* between the _emitter_ and the _listener_ applications in order to perform the communication.
+As in the _emitter_ case, you can edit the name for both the _channel_ and the _queue_ (`devonfw.integration.one-direction.channelname` and `devonfw.integration.one-direction.queuename` properties) but have into account that *these names must match* between the _emitter_ and the _subscriber_ applications in order to perform the communication.
 
-*Listener application example*
+*Subscriber application example*
 
 As in the case of _emitter_ application you have to add the <<Adding the starter to a project,module dependency>> and <<Injecting the module,inject>> the module. Once that is done we can subscribe our application to the _channel/queue_ to start receiving messages from the _Integration module_ default simple channel.
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
-public class MyListenerApp{
+public class MySubscriberApp{
 
   @Inject
   private Integration integration;
 
   @Inject
-  private MessageHandler messageHandler;
+  private SubscriptionHandler subscriptionHandler;
 
   public void readSimpleMessage(){
 
-    this.integration.subscribe(this.messageHandler);
+    this.integration.subscribe(this.subscriptionHandler);
   }
 }
 ----
 
-In this case we provide to the `subscribe` method a _Message Handler_ to manage what we want to do with each message. For the example we have implemented a basic message handler. To create your own _Message Handler_ you only need to create a class, annotate it with `@Handler` and implement the `MessageHandler` interface. Lets see our _SimpleMessageHandler_
+In this case we provide to the `subscribe` method a _Subscription Handler_ to manage what we want to do with each message. For the example we have implemented a basic subscription handler. To create your own _Subscription Handler_ you only need to create a class, annotate it with `@Component` and implement the `SubscriptionHandler` interface. Lets see our _SubscriptionHandlerImp_
 
 [source,java]
 ----
 @Component
-public class SimpleMessageHandler implements MessageHandler {
+public class SubscriptionHandlerImp implements SubscriptionHandler {
 
   public void handleMessage(Message<?> message) throws MessagingException {
 
@@ -395,14 +389,14 @@ The default configuration properties for this channel, provided by default with 
 [source]
 ----
 devonfw.integration.request-reply.emitter=false
-devonfw.integration.request-reply.listener=false
+devonfw.integration.request-reply.subscriber=false
 devonfw.integration.request-reply.channelname=rr.Channel
 devonfw.integration.request-reply.queuename=rr.queue
 devonfw.integration.request-reply.receivetimeout=5000
 ----
 
 - _emitter_: if your app is going to send and then receive messages through this channel.
-- _listener_ if your app is going to receive and then send back messages using this channel.
+- _subscriber_ if your app is going to receive and then send back messages using this channel.
 - _channelname_: the name for the channel.
 - _queuename_: the name for the channel queue.
 - _receivetimeout_: in case of send + receive applications this is the maximum amount of milliseconds to receive a response from "the other side" of the channel. If this time is exceeded a timeout _Exception_ will be thrown.
@@ -434,7 +428,7 @@ In our _sender-receiver_ application we only need to call the _sendAndReceive_ m
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MyFirstApp{
 
@@ -454,11 +448,11 @@ If now we run the application we would get a _timeout exception_ as there is no 
 
 ===== Receiver-Sender application configuration
 
-In this application we need to enable the `request-reply.listener` property so, in the `applications.property` file of our project, we must set to _true_ that property.
+In this application we need to enable the `request-reply.subscriber` property so, in the `applications.property` file of our project, we must set to _true_ that property.
 
 [source]
 ----
-devonfw.integration.request-reply.listener=true
+devonfw.integration.request-reply.subscriber=true
 ----
 
 You can also edit the name for both the _channel_ and the _queue_ (`devonfw.integration.request-reply.channelname` and `devonfw.integration.request-reply.queuename` properties). But, as mentioned in previous section, have into account that *these names must match* between the _sernder-receiver_ and the _receiver-sender_ applications, in order to perform the communication.
@@ -469,7 +463,7 @@ As in the case of _sender-receiver_ application, you have to add the <<Adding th
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MySecondApp{
 
@@ -477,20 +471,21 @@ public class MySecondApp{
   private Integration integration;
 
   @Inject
-  private IntegrationHandler simpleHandler;
+  private RequestHandler requestHandler;
 
   public void myMethod(){
 
-    this.integration.subscribeAndReply(this.simpleHandler);
+    this.integration.subscribeAndReply(this.requestHandler);
   }
 }
 ----
 
-In this case we provide to the `subscribeAndReply` method an _Integration Handler_ to manage the responses to each message. For the example we have implemented a basic Integration handler, to create your own one you only need to create a class and implement the `IntegrationHandler` interface. Lets see our _SimpleMessageHandler_
+In this case we provide to the `subscribeAndReply` method an _Request Handler_ to manage the responses to each message. For the example we have implemented a basic Request Handler, to create your own one you only need to create a class and implement the `RequestHandler` interface. Lets see our _RequestHandlerImp_
 
 [source,java]
 ----
-public class SimpleIntegrationHandler implements IntegrationHandler {
+@Component
+public class RequestHandlerImp implements RequestHandler {
 
   @Override
   public Object handleMessage(Message<?> m) {
@@ -547,7 +542,7 @@ The usage of this default channel, provided also by default within the _Integrat
 [source]
 ----
 devonfw.integration.request-reply-async.emitter=false
-devonfw.integration.request-reply-async.listener=false
+devonfw.integration.request-reply-async.subscriber=false
 devonfw.integration.request-reply-async.channelname=async.Channel
 devonfw.integration.request-reply-async.queuename=async.queue
 devonfw.integration.request-reply-async.receivetimeout=5000
@@ -564,11 +559,11 @@ devonfw.integration.request-reply-async.emitter=true
 
 In the configuration of this application we can also define the timeout for the response. If exceeded, the process will be stopped and a _timeout exception_ will be thrown. This can be controlled with the property `devonfw.integration.request-reply-async.receivetimeout`
 
-In the other side, the application that is subscribed to the channel and is going to receive the messages and reply to them, must have the property `request-reply-async.listener` defined as _true_.
+In the other side, the application that is subscribed to the channel and is going to receive the messages and reply to them, must have the property `request-reply-async.subscriber` defined as _true_.
 
 [source]
 ----
-devonfw.integration.request-reply-async.listener=true
+devonfw.integration.request-reply-async.subscriber=true
 ----
 
 
@@ -585,7 +580,7 @@ In our _sender-receiver_ application we only need to call the _sendAndReceiveAsy
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MyFirstApp{
 
@@ -616,7 +611,7 @@ As in the previous application, you have to add the <<Adding the starter to a pr
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MySecondApp{
 
@@ -624,21 +619,21 @@ public class MySecondApp{
   private Integration integration;
 
   @Inject
-  private IntegrationHandler longHandler;
+  private RequestAsyncHandler RequestAsyncHandler;
 
   public void myMethod(){
 
-    this.integration.subscribeAsync(this.longHandler);
+    this.integration.subscribeAsync(this.RequestAsyncHandler);
   }
 }
 ----
 
-In this case we provide to the `subscribeAsync` method an _Integration Handler_ to manage the responses to each message. For the example we have implemented a very simple Integration handler that blocks the process during 3 seconds to simulate a long process. To create your own _Integration Handler_ you only need to create a class, annotate it with `@Component` and implement the `IntegrationHandler` interface. Lets see our _LongIntegrationHandler_.
+In this case we provide to the `subscribeAsync` method an _Request Async Handler_ to manage the responses to each message. For the example we have implemented a very simple Request Async Handler that blocks the process during 3 seconds to simulate a long process. To create your own _Request Async Handler_ you only need to create a class, annotate it with `@Component` and implement the `RequestAsyncHandler` interface. Lets see our _RequestAsyncHandlerImp_.
 
 [source,java]
 ----
 @Component
-public class LongIntegrationHandler implements IntegrationHandler {
+public class RequestAsyncHandlerImp implements RequestAsyncHandler {
 
   @Override
   public Object handleMessage(Message<?> m) {
@@ -699,7 +694,7 @@ After you have added the <<Adding the starter to a project,module dependency>> a
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MySenderApp{
 
@@ -715,23 +710,23 @@ public class MySenderApp{
 }
 ----
 
-Then, in the _listener_ application, after adding the <<Adding the starter to a project,module dependency>> and the <<Injecting the module,injection>> of it, we only need to use the _subscribeTo_ method and provide the name for the channel and the queue (that *must match* the provided names in the first application) and the _Message Handler_ to manage the received messages. For more details about the _Message Handler_ check out the <<Listener application example ,listener application example>> section.
+Then, in the _subscriber_ application, after adding the <<Adding the starter to a project,module dependency>> and the <<Injecting the module,injection>> of it, we only need to use the _subscribeTo_ method and provide the name for the channel and the queue (that *must match* the provided names in the first application) and the _Subscription Handler_ to manage the received messages. For more details about the _Subscription Handler_ check out the <<Subscriber application example,subscriber application example>> section.
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
-public class MyListenerApp{
+public class MySubscriberApp{
 
   @Inject 
   private Integration integration;
 
   @Inject 
-  private MessageHandler messageHandler;
+  private SubscriptionHandler subscriptionHandler;
 
   public void readSimpleMessage(){
 
-    this.integration.subscribeTo("my-channel", "my-queue", this.messageHandler);
+    this.integration.subscribeTo("my-channel", "my-queue", this.subscriptionHandler);
   }
 }
 ----
@@ -740,16 +735,16 @@ By default, the interval for polling the channel is _5000_ (5 seconds) and can b
 
 [source,java]
 ----
-this.integration.subscribeTo("my-channel", "my-queue", this.messageHandler, 10000);
+this.integration.subscribeTo("my-channel", "my-queue", this.subscriptionHandler, 10000);
 ----
 
 ===== Creating and using a new request-reply channel
 
-In the app that is going to start the flow, after adding the <<Adding the starter to a project,module dependency>> and <<Injecting the module,injected it>>, you only need to call the _createRequestReplyChannel_ method and provide a _name_ for the channel, a _name_ for the related queue and, this part is slightly different from the rest of module implementation, you need to provide a _Message Handler_ that will manage the received response, as we do with listener applications.
+In the app that is going to start the flow, after adding the <<Adding the starter to a project,module dependency>> and <<Injecting the module,injected it>>, you only need to call the _createRequestReplyChannel_ method and provide a _name_ for the channel, a _name_ for the related queue and, this part is slightly different from the rest of module implementation, you need to provide a _Response Handler_ that will manage the received response, as we do with subscriber applications.
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MyFirstApp{
 
@@ -757,18 +752,35 @@ public class MyFirstApp{
   private Integration integration;
 
   @Inject
-  private MessageHandler messageHandler;
+  private ResponseHandler responseHandler;
 
   public void startCommunication(){
 
-    IntegrationChannel myChannel = this.integration.createRequestReplyChannel("my-channel", "my-queue", this.messageHandler);
+    IntegrationChannel myChannel = this.integration.createRequestReplyChannel("my-channel", "my-queue", this.responseHandler);
     Boolean sent = myChannel.send("Hello");
     if (sent) System.out.println("message successfully sent");
   }
 }
 ----
 
-The _MessageHandler_ provided in the example above is exactly the same than explained previously in this _Integration module_ chapter (<<Listener application example ,listener application example>>), except that, as this is a custom implementation, we don`t need to annotate the class with `@Handler`.
+The _ResponseHandler_ provided in the example above is similar than explained previously in this _Integration module_ chapter (<<Subscriber application example ,subscriber application example>>), except that it must be a `void` method.
+
+[source,java]
+----
+public class ResponseHandlerimp implements ResponseHandler {
+
+  @Override
+  public void handleMessage(Message<?> m) {
+
+    System.out.println("***********************************");
+    System.out.println("MESSAGE IS: " + m.getPayload());
+    System.out.println("***********************************");
+
+    m.getPayload().toString().concat(" World");
+  }
+
+}
+----
 
 With this code we will create the _channel/queue_ infrastructure, send the message and provide a handler for the response. Now we need to define the second side of the flow to receive the message and provide a reply.
 
@@ -778,14 +790,14 @@ You can also configure it when creating the channel passing the _timeout_ as a p
 
 [source,java]
 ----
-IntegrationChannel myChannel = this.integration.createRequestReplyChannel("my-channel", "my-queue", this.messageHandler, 10000);
+IntegrationChannel myChannel = this.integration.createRequestReplyChannel("my-channel", "my-queue", this.responseHandler, 10000);
 ----
 
-In a second application, after adding the <<Adding the starter to a project,module dependency>> and the <<Injecting the module,injection>> of it, we only need to use the _subscribeAndReplyTo_ method and provide the name for the channel and the queue (that *must match* the names provided in the first app) and the _Integration Handler_ to manage the received messages. The implementation is the same as the one described in the <<Sender-Receiver application example,receiver application example>> section. So our sample code will look like
+In a second application, after adding the <<Adding the starter to a project,module dependency>> and the <<Injecting the module,injection>> of it, we only need to use the _subscribeAndReplyTo_ method and provide the name for the channel and the queue (that *must match* the names provided in the first app) and the _Request Handler_ to manage the received messages. The implementation is the same as the one described in the <<Sender-Receiver application example,receiver application example>> section. So our sample code will look like
 
 [source,java]
 ----
-import com.capgemini.devonfw.module.integration.common.api.Integration;
+import com.devonfw.module.integration.common.api.Integration;
 
 public class MySecondApp{
 
@@ -793,18 +805,18 @@ public class MySecondApp{
   private Integration integration;
 
   @Inject
-  private IntegrationHandler myIntegrationHandler;
+  private RequestHandler requestHandler;
 
   public void startCommunication(){
 
-    this.integration.subscribeAndReplyTo("my-channel", "my-queue", this.myIntegrationHandler);
+    this.integration.subscribeAndReplyTo("my-channel", "my-queue", this.requestHandler);
   }
 }
 ----
 
 [NOTE]
 ====
-Remember that if you run the first app before the listener app is running you will probably get a _timeout exception_.
+Remember that if you run the first app before the subscriber app is running you will probably get a _timeout exception_.
 ====
 
 ===== Creating and using a new asynchronous request-reply channel
@@ -816,7 +828,7 @@ The first app will use the method _createAsyncRequestReplyChannel_ to create the
 [source,java]
 ----
 IntegrationChannel demoAsyncChannel = 
-    this.integration.createAsyncRequestReplyChannel("my-async-channel", "my-async-queue", this.myIntegrationHandler);
+    this.integration.createAsyncRequestReplyChannel("my-async-channel", "my-async-queue", this.responseHandler);
 ----
 
 You can define your own values for the _ThreadPoolExecutor's core pool size_ and _response timeout_ adding the properties `devonfw.integration.default.poolsize` and `devonfw.integration.default.receivetimeout` to your `application.properties` file and providing a value.
@@ -826,17 +838,30 @@ However, you can also define those values when creating the channel
 [source,java]
 ----
 IntegrationChannel demoAsyncChannel = 
-  this.integration.createAsyncRequestReplyChannel("my-async-channel", "my-async-queue", this.myMessageHandler, 15, 10000);
+  this.integration.createAsyncRequestReplyChannel("my-async-channel", "my-async-queue", this.responseHandler, 15, 10000);
 ----
 
-In the second app you can subscribe to the channel with the method _subscribeAndReplyAsyncTo_ and providing the names for the channel and queue (that *must match* with the names provided in the first application), and an _IntegrationHandler_ to manage the messages and provide a reply.
+In the second app you can subscribe to the channel with the method _subscribeAndReplyAsyncTo_ and providing the names for the channel and queue (that *must match* with the names provided in the first application), and an _Request Async Handler_ to manage the messages and provide a reply.
 
 [source,java]
 ----
-this.integration.subscribeAndReplyAsyncTo("my-async-channel", "my-async-queue", this.myIntegrationHandler);
+import com.devonfw.module.integration.common.api.Integration;
+
+public class MySecondApp{
+  @Inject 
+  private Integration integration;
+
+  @Inject
+  private RequestAsyncHandler requestAsyncHandler;
+
+  public void startCommunication(){
+
+    this.integration.subscribeAndReplyAsyncTo("my-async-channel", "my-async-queue", this.RequestAsyncHandler);
+  }
+}
 ----
 
-The implementation for the _Integration Handler_ is explained <<Sender-Receiver application example,here>>.
+The implementation for the _Request Async Handler_ is explained <<Receiver-Sender async example,here>>.
 
 ==== Sending headers with the message
 

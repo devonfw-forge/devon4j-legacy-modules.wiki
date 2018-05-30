@@ -1,6 +1,6 @@
 = Devonfw Guide
  
-Version 2.3.1
+Version 2.4.0
 
 == Quick Start with Devonfw
 
@@ -151,6 +151,7 @@ Version 2.3.1
 - link:oasp4js-npm-yarn-workflow[NPM and Yarn workflow]
 - link:oasp4js-angular-i18n[OASP4JS Angular i18n]
 - link:Client-GUI-Angular-a11y-accessibility[OASP4JS Angular A11y Accessibility]
+- link:Client-GUI-Angular-Update-Angular-CLI[OASP4JS Update Angular CLI]
 
 === Devon4Sencha
 
@@ -189,7 +190,7 @@ Version 2.3.1
 
 == IDE and Project Setup with Eclipse Oomph
 
-- link:Oomph_ide-setup-oomph[Seting up IDE with Oomph]
+- link:Oomph_ide-setup-oomph[Setting up an IDE with Oomph]
 - link:Oomph_devon-ide-oomph[Devon IDE Oomph Setup Definition]
 - link:Oomph_working-with-oomph[Using Oomph]
 - link:Oomph_oomph-basics[Oomph Task Basics]
