@@ -8,8 +8,6 @@ toc::[]
 
 = Devonfw Release notes 2.4 “EVE”
 
-image::images/release-notes-2.4/eve.jpg[width="680"]
-
 == Introduction
 
 We are proud to announce the immediate release of devonfw version 2.4 (code named “EVE” during development). This version is the first one that fully embraces Open Source, including components like the documentation assets and Cobigen. Most of the IP (Intellectual Property or proprietary) part of devonfw are now published under the Apache License version 2.0 (with the documentation under the Creative Commons License (Attribution-NoDerivatives)). This includes the GitHub repositories where all the code and documentation is located. All of these repositories are now open for public viewing as well. 
