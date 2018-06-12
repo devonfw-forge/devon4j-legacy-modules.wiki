@@ -1,0 +1,1 @@
+= Configure settings to use an HTTP Proxy for internet access
