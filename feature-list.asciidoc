@@ -11,6 +11,8 @@ Disclaimer: The list is most probably incomplete, please help to complete it. Fu
 * Tools
 ** https://github.com/devonfw/tools-cobigen/#cobigen-code-based-incremental-generator[CobiGen] (incremental Code-Generator)
 ** https://github.com/devonfw/devon/wiki/Cookbook-OSS-Compliance[OSS-Compliance] and https://troom.capgemini.com/sites/vcc/engineering/Cross Cutting/Open Source/OSS-Inventory[OSS-Inventory]
+** https://github.com/oasp/oasp4j-ide/wiki[IDE] and https://github.com/devonfw/devon-ide/wiki/mgmt_ide-setup-oomph[OOMPH]
+** 
 * Java: https://github.com/oasp/oasp4j/[OASP4J] 
 ** https://github.com/oasp/oasp4j/wiki[Documentation/Guides] (https://oasp.github.io/assets/PDF/OASP4J.pdf[PDF])
 *** https://github.com/oasp/oasp4j/wiki/guide-rest[REST serivces] (https://github.com/oasp/oasp4j/wiki/guide-service-client[Client])
@@ -19,4 +21,6 @@ Disclaimer: The list is most probably incomplete, please help to complete it. Fu
 *** https://github.com/oasp/oasp4j/wiki/guide-security[Security]
 *** https://github.com/oasp/oasp4j/wiki/guide-validation[Validation]
 ** https://github.com/oasp/oasp-tutorial-sources/wiki[Tutorial]
-** Angular: https://github.com/oasp/oasp4js/[OASP4JS]
+* Angular: https://github.com/oasp/oasp4js/[OASP4JS]
+
+** https://github.com/oasp/oasp-tutorial-sources/wiki[Tutorial]
