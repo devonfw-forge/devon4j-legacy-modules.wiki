@@ -71,7 +71,7 @@ Therefore we add it permanently as a build-plugin to the project parent-pom like
     <!-- find the "missing files" in all child-projects at the following location -->
     <missingFile>src/license/THIRD-PARTY.properties</missingFile>
     <!-- if the "missing files" are not yet existing in child-projects they will be created automatically -->
-    <failOnMissing>true</failOnMissing>
+    <failOnMissing>false</failOnMissing>
     <overrideFile>src/license/override-THIRD-PARTY.properties</overrideFile>
     <!-- harmonize different ways of writing license names -->
     <licenseMerges>
@@ -162,7 +162,7 @@ Within the parent project, run the following maven goal from command line.
 
 [source,bash]
 --------
-$ mvn license:aggregate-download-licenses
+$ mvn license:aggregate-download-licenses -Dlicense.excludedScopes=test,provided
 --------
 
 Running the aggregate-download-licenses goal creates two results. 
@@ -180,7 +180,7 @@ Within the parent project, run the following maven goal from command line.
 
 [source,bash]
 --------
-$ mvn license:aggregate-add-third-party
+$ mvn license:aggregate-add-third-party -Dlicense.excludedScopes=test,provided
 --------
 
 Find the THIRD-PARTY.txt in the folder: target\generated-resources. The goal aggregate-add-third-party also profits from configuration as outlined above. 
@@ -222,7 +222,7 @@ You run the plugin from commandline like this:
 
 [source,bash]
 --------
-$ mvn dependency:copy-dependencies
+$ mvn dependency:copy-dependencies -Dclassifier=sources
 --------
 
 The plugin provides another goal that also unzips the jars, which is not recommended, since contents get mixed up.
