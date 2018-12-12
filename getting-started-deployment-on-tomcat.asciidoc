@@ -119,7 +119,7 @@ mvn package -P jsclient
 
 To deploy packaged Web Application Archive (.war) file that is integrated with client (Angular or Sencha Client) on Tomcat7/Tomcat 8, make below changes in java core application pom.xml file.
 
-Example: For "oasp4j" project, make following changes in core application's "pom.xml" which is located in "oasp4j/samples/core/pom.xml".
+Example: For "devon4j" project, make following changes in core application's "pom.xml" which is located in "devon4j/samples/core/pom.xml".
 
 - Modify dependency "spring-boot-starter-web" and add exclusions.
 - Add new dependency "spring-boot-starter-tomcat".
@@ -198,18 +198,18 @@ To deploy this .war file on Tomcat 7, follow the steps given below:
 
 To run bootified war file , follow the steps given below:
 
-. cd oasp4j\samples
+. cd devon4j\samples
 . Execute 'mvn clean install'
-. cd oasp4j\samples\server\target.
-. Execute 'java -jar oasp4j-sample-server-bootified.war'
+. cd devon4j\samples\server\target.
+. Execute 'java -jar devon4j-sample-server-bootified.war'
 
 ==== Application context root
 
-In the case of bootified war, the context root will be '/' and not 'oasp4j-sample-server'. 
+In the case of bootified war, the context root will be '/' and not 'devon4j-sample-server'. 
 
 So, to access the application after the bootified war is launched , 
 one has to access it via _http://localhost:8080/login_ or if the user wants to have a context root , 
-then they can define the context 'oasp4j-sample-server' in _oasp4j\samples\core\src\main\resources\application.properties_. 
+then they can define the context 'devon4j-sample-server' in _devon4j\samples\core\src\main\resources\application.properties_. 
 
-Make sure oasp4j\samples is built by executing 'mvn clean install' for this oasp4j\samples project and access it via _http://localhost:8080/oasp4j-sample-server_.
-The context root defined in oasp4j\samples\core\src\main\resources\config\application.properties will not be available since it is excluded from the war that is generated.  
+Make sure devon4j\samples is built by executing 'mvn clean install' for this devon4j\samples project and access it via _http://localhost:8080/devon4j-sample-server_.
+The context root defined in devon4j\samples\core\src\main\resources\config\application.properties will not be available since it is excluded from the war that is generated.  

@@ -18,7 +18,7 @@ In order to understand how the Unit Tests works in Eclipse, lets discuss how to 
 
 ===== Step 1: Create a new class
 
-Create a class with the name _MyClass.java_ (you can <<Creating New OASP4J Application,create a new application>> as per need). In Eclipse, right click on the package in the application and then select _New > Class_. Name it _MyClass_ and press _Finish_.
+Create a class with the name _MyClass.java_ (you can <<Creating New devon4j Application,create a new application>> as per need). In Eclipse, right click on the package in the application and then select _New > Class_. Name it _MyClass_ and press _Finish_.
 
 ===== Step 2: Create a JUnit test
 
@@ -31,12 +31,12 @@ Fist of all, check the dependencies of the module in _pom.xml_ file.
 ----
 <dependency>
   <groupId>io.oasp.java.modules</groupId>
-  <artifactId>oasp4j-test</artifactId>
+  <artifactId>devon4j-test</artifactId>
   <scope>test</scope>
 </dependency>
 ----
 
-In a OASP4J project, you have your own Component Test methods, so you need your new _JUnit Test_ class to extend _AbstractComponentTest_ class of the OASP4J module test.
+In a devon4j project, you have your own Component Test methods, so you need your new _JUnit Test_ class to extend _AbstractComponentTest_ class of the devon4j module test.
 
 [source,java]
 ----
@@ -50,7 +50,7 @@ public class MyClassTest extends AbstractComponentTest {
 }
 ----
 
-This is a very simple test that verifies if the boolean value `true` is true. And is the case to start testing OASP4J application. As you can imagine that the test is going to fail, but you will see the details in later part.
+This is a very simple test that verifies if the boolean value `true` is true. And is the case to start testing devon4j application. As you can imagine that the test is going to fail, but you will see the details in later part.
 
 [NOTE]
 =====

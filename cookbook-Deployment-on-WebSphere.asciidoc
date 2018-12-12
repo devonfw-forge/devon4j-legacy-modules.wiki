@@ -6,9 +6,9 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Deploy oasp4j application to WebSphere Liberty
+== Deploy devon4j application to WebSphere Liberty
 
-Following describes the steps to install and configure WebSphere Liberty in Eclipse Neon that is provided as part of the Devonfw distribution and also details the steps to deploy oasp4j sample application created from oasp4j maven archetype template onto WebSphere Liberty.  
+Following describes the steps to install and configure WebSphere Liberty in Eclipse Neon that is provided as part of the devonfw distribution and also details the steps to deploy devon4j sample application created from devon4j maven archetype template onto WebSphere Liberty.  
 
 === Setup and Configure WebSphere Liberty
 
@@ -30,13 +30,13 @@ image::images/devonfw-deployment/tutorial_devon_add_websphere_liberty-2.PNG[,wid
 
 image::images/devonfw-deployment/tutorial_devon_add_websphere_liberty-3.PNG[,width="450",link="images/devonfw-deployment/tutorial_devon_add_websphere_liberty-3.PNG"]
 
-  - Create a sample oasp4j application by referring the https://github.com/oasp/oasp4j/wiki/tutorial-newapp[link] .  Alternatively, you can run the following command inside devonfw distribution.
+  - Create a sample devon4j application by referring the https://github.com/devonfw/devon4j/wiki/tutorial-newapp[link] .  Alternatively, you can run the following command inside devonfw distribution.
 
   - Assuming distribution is at D:\Devon2.1.0\Devon-dist_2.1.0, run the command console.bat inside this directory and then  run the following command
 
 [source,bash]
 ----
-mvn -DarchetypeVersion=2.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=libertyTest -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.libertyTest
+mvn -DarchetypeVersion=3.0.0 -DarchetypeGroupId=com.devonfw.java.templates -DarchetypeArtifactId=devon4j-template-server archetype:generate -DgroupId=com.company -DartifactId=testdevon4j -Dversion=0.1-SNAPSHOT -Dpackage=com.test -DdbType=h2 -DinteractiveMode=false:baseCommand
 ----
 
   - Add the following entries in the pom.xml of the server module just before the closing project tag

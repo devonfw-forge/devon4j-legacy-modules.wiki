@@ -56,11 +56,11 @@ This Compound sets the target folder for the Eclipse installation to `${software
 
 ==== download tasks of external resources
 
-This Compound contains _Resource Copy_ tasks to load the OASP4J-IDE scripts. In case of a Windows os a helper script is also loaded for the inital `update-all-workspaces.bat` call at the end of the installation process. All tasks react only to the `BOOTSTRAP` trigger. Nested in the Compound are Compounds for Windows or Linux specific tasks, e.g. resources than work only with either Windows or Linux os.
+This Compound contains _Resource Copy_ tasks to load the devon-ide scripts. In case of a Windows os a helper script is also loaded for the inital `update-all-workspaces.bat` call at the end of the installation process. All tasks react only to the `BOOTSTRAP` trigger. Nested in the Compound are Compounds for Windows or Linux specific tasks, e.g. resources than work only with either Windows or Linux os.
 
 ==== unzip tasks of external resources
 
-This Compound contains _unzip_ tasks to unarchive the OASP4J script archives. All tasks react only to the `BOOTSTRAP` trigger.
+This Compound contains _unzip_ tasks to unarchive the devon4j script archives. All tasks react only to the `BOOTSTRAP` trigger.
 
 ==== UI Setup
 

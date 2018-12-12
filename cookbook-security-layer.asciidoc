@@ -22,7 +22,7 @@ To prove his authenticity the user provides some secret called _credentials_. Th
 
 NOTE: Please never implement your own authentication mechanism or credential store. You have to be aware of implicit demands such as salting and hashing credentials, password life-cycle with recovery, expiry, and renewal including email notification confirmation tokens, central password policies, etc. This is the domain of access managers and identity management systems. In a business context you will typically already find a system for this purpose that you have to integrate (e.g. via LDAP).
 
-oasp4j uses Spring Security as a framework for authentication purposes. In-memory authentication for an user is configured using Spring security. Refer the overriden _configureGlobal_ method of _AbstractWebSecurityConfig.java_ of OASP4J for an implementation of In-memory authentication.  
+devon4j uses Spring Security as a framework for authentication purposes. In-memory authentication for an user is configured using Spring security. Refer the overriden _configureGlobal_ method of _AbstractWebSecurityConfig.java_ of devon4j for an implementation of In-memory authentication.  
 
 [source,java]
 ----
@@ -57,7 +57,7 @@ The interesting part is, that there is a login-processing-url, which should be a
 
 ==== Preserve original request anchors after form login redirect
 
-Spring Security will automatically redirect any unauthorized access to the defined login-page. After sucuessful login, the user will be redirected to the original requested URL. The only pitfall is, that anchors in the request URL will not be transmitted to server and thus cannot be restored after successful login. Therefore the oasp4j-security module provides the RetainAnchorFilter, which is able to inject javascript code to the source page and to the target page of any redirection. Using javascript this filter is able to retrieve the requested anchors and store them into a cookie. Heading the target URL this cookie will be used to restore the original anchors again.
+Spring Security will automatically redirect any unauthorized access to the defined login-page. After sucuessful login, the user will be redirected to the original requested URL. The only pitfall is, that anchors in the request URL will not be transmitted to server and thus cannot be restored after successful login. Therefore the devon4j-security module provides the RetainAnchorFilter, which is able to inject javascript code to the source page and to the target page of any redirection. Using javascript this filter is able to retrieve the requested anchors and store them into a cookie. Heading the target URL this cookie will be used to restore the original anchors again.
 
 To enable this mechanism you have to integrate the RetainAnchorFilter as follows:
 
@@ -90,7 +90,7 @@ Second, register the filter as first filter in the request filter chain. You mig
 .addFilterAfter(FIRST, RetainAnchorFilter.class)
 ----
 
-Nevertheless, the oasp4j follows a different approach. The simple interface of Spring Security for inserting custom filters as stated above is driven by a relative alignment of the different filters been executed. You relatively can insert custom filters before or after existing ones and also at the beginning or at the end. You might easily see, that the real filter chain will get more and more invisible. Thus the oasp4j follows the default ordering of the Spring Security filter chain, such that it gets more transparent for any developer, which filters will be executed in which order and at which position a new custom filter may be inserted.
+Nevertheless, the devon4j follows a different approach. The simple interface of Spring Security for inserting custom filters as stated above is driven by a relative alignment of the different filters been executed. You relatively can insert custom filters before or after existing ones and also at the beginning or at the end. You might easily see, that the real filter chain will get more and more invisible. Thus the devon4j follows the default ordering of the Spring Security filter chain, such that it gets more transparent for any developer, which filters will be executed in which order and at which position a new custom filter may be inserted.
 
 This documentation depends on Spring Security v4.2.3.RELEASE:
 
@@ -132,7 +132,7 @@ For simple scenarios a principal has a single role associated. In more complex s
 |=======================
 
 === Suggestions on the access model
-The access model provided by oasp4j-security follows this suggestions:
+The access model provided by devon4j-security follows this suggestions:
 
 * Each Access Control (permission, group, role, ...) is uniquely identified by a human readable string.
 * We create a unique permission for each use-case.
@@ -143,26 +143,26 @@ The access model provided by oasp4j-security follows this suggestions:
 * We try to avoid negative permissions, that is a user has no permission by default but only those granted to him additively permit him for executing use cases.
 * Technically we consider permissions as a secret of the application. Administrators shall not fiddle with individual permissions but grant them via groups. So the access management provides a list of strings identifying the Access Controls of a user. The individual application itself contains these Access Controls in a structured way, whereas each group forms a permission tree.
 
-==== oasp4j-security
+==== devon4j-security
 
-The OASP4J applications provide a ready to use module _oasp4j-security_ that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
+The devon4j applications provide a ready to use module _devon4j-security_ that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
 
-.OASP4J Security Model
+.devon4j Security Model
 image::images/security-layer/Security-AccessControl.png["access-control",align="center",width="450", link="images/security-layer/Security-AccessControl.png"]
 
-The diagram shows the model of _oasp4j-security_ that separates two different aspects:
+The diagram shows the model of _devon4j-security_ that separates two different aspects:
 
 * The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
-* The application security is using _oasp4j-security_ and defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file _access-control-schema.xml_ (see https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
+* The application security is using _devon4j-security_ and defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file _access-control-schema.xml_ (see https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/resources/config/app/security/access-control-schema.xml[example from My Thai Star app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
 
 ===== Access Control Schema
 
-The `oasp4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions. The general terms discussed above can be mapped to the implementation as follows:
+The `devon4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions. The general terms discussed above can be mapped to the implementation as follows:
 
-.General security terms related to oasp4j access control schema
+.General security terms related to devon4j access control schema
 [options="header", cols="15%,30%,55%"]
 |=======================
-|*Term*|*oasp4j-security implementation*|*Comment*
+|*Term*|*devon4j-security implementation*|*Comment*
 |Permission|AccessControlPermission|
 |Group|AccessControlGroup|When considering different levels of groups of different meanings, declare `type` attribute, e.g. as "group".
 |Role|AccessControlGroup|With `type="role"`.
@@ -203,7 +203,7 @@ This example `access-control-schema.xml` declares
 ** in addition grants the permission `TableManagement_ChangeTable`
 ** is marked to be a `role` for further application needs.
 
-The oasp4j-security module automatically validates the schema configuration and will throw an exception if invalid.
+The devon4j-security module automatically validates the schema configuration and will throw an exception if invalid.
 
 The permissions and roles defined in `access-control-schema.xml` are loaded using implementation of _AccessControlSchemaProvider_ interface as show below.
 
@@ -245,7 +245,7 @@ The authorization (in terms of Spring security "access management") can be enabl
 ----
 
 ===== Configuration on Java Method level
-As state of the art oasp4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
+As state of the art devon4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
 We will use the _JSR250_ annotations, mainly `@RolesAllowed`, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer. Here is an example:
 
 [source,java]
@@ -258,7 +258,7 @@ We will use the _JSR250_ annotations, mainly `@RolesAllowed`, for authorizing me
 
 Now this method _findTable_ can only be called if the user that is logged-in has the permission `FIND_TABLE`.
 
-More in detail, imagine that you have two types of users in your app: _customers_ and _admins_. So you want to allow both of them to see your products but only _admins_ can create new ones. In the Devonfw based apps ( _JSR250_ annotations) the way you should proceed to achieve that would be 
+More in detail, imagine that you have two types of users in your app: _customers_ and _admins_. So you want to allow both of them to see your products but only _admins_ can create new ones. In the devonfw based apps ( _JSR250_ annotations) the way you should proceed to achieve that would be 
 
 1 - Define the roles in the _access-control-schema.xml_ file (usually located on `/src/main/resources/config/app/security`)
 
@@ -332,10 +332,9 @@ public class ProductmanagementImpl extends AbstractComponentFacade implements Pr
 At this point, with these three simple steps, the regular customers can see the products but not create new ones, while _admins_ can do both operations. 
 
 ===== Check Data-based Permissions
-Currently, we have no best practices and reference implementations to apply permission based access on an application's data.
-Nevertheless, this is a very important topic due to the high standards of data privacy & protection especially in germany. We will further investigate this topic and we will adress it in one of the next releases. For further tracking have a look at https://github.com/oasp/oasp4j/issues/125[issue #125].
+For best practices and reference implementations to apply permission based access on an application's data see link:https://github.com/devonfw/devon4j/wiki/guide-data-permission[here] 
 
-==== Spring Security APIs and their usage in OASP4j
+==== Spring Security APIs and their usage in devon4j
 ===== UsersDetailsService
 _UserDetailsService_ is a core interface used to load user-specific data. It has loadUserByUsername() method to find a user entity and can be overridden to provide custom implementation. For further reading follow the Spring Security documentation https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#jc-authentication-userdetailsservice[here]
 
@@ -363,7 +362,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A3-Cross-Site_Scripting_(XSS)[A3 XSS]
 |prevent injection (see A1) for HTML, JavaScript and CSS and understand same-origin-policy
-|link:https://github.com/oasp/oasp4j/wiki/guide-client-layer[client-layer]
+|link:https://github.com/devonfw/devon4j/wiki/guide-client-layer#security[client-layer]
 
 |https://www.owasp.org/index.php/Top_10_2013-A4-Insecure_Direct_Object_References[A4 Insecure Direct Object References]
 |Using direct object references (IDs) only with appropriate authorization

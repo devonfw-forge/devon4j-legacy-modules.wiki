@@ -213,14 +213,14 @@ Now, if you are fire up the sample application with <<Running My Thai Star,Sprin
 
 [source]
 ----
-http://localhost:8081/oasp4j-sample-server/services/
+http://localhost:8081/devon4j-sample-server/services/
 ----
 
 You should see our _TablemanagementService_ beneath "Available SOAP services" including all available web service methods.
 
 === Soap Custom Mapping
 
-In order to map custom https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write the adapters for JAXB https://github.com/oasp/oasp4j/wiki/guide-xml[XML]).
+In order to map custom https://github.com/devonfw/devon4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write the adapters for JAXB https://github.com/devonfw/devon4j/wiki/guide-xml[XML]).
 
 === SOAP Testing
 

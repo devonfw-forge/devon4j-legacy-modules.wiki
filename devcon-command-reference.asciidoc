@@ -21,9 +21,9 @@ The current version of devcon has been released with the following modules
 
 - help
 
-- oasp4j
+- devon4j
 
-- oasp4js
+- devon4ng
 
 - project
 
@@ -60,7 +60,7 @@ The _install_ parameter needs four parameters to work properly:
 
 - *path*: the path where the distribution must be downloaded.
 
-- *type*: the type of distribution. The options are _'oaspide'_ to download a oasp4j based distribution or _'devondist'_ to download a Devon based distribution.
+- *type*: the type of distribution. The options are _'oaspide'_ to download a devon4j based distribution or _'devondist'_ to download a Devon based distribution.
 
 ===== _dist install_ example of usage
 A simple example of usage for this command would be the following
@@ -82,7 +82,7 @@ Copyright (c) 2016 Capgemini
 
 You must have in mind that this process can take a while, specially depending on your connection to the internet.
 
-After downloading and installing the distribution successfully installed. You can now follow the manual steps as described in the Devonfw Guide or, alternatively, run 'devon dist init' to initialize the distribution.
+After downloading and installing the distribution successfully installed. You can now follow the manual steps as described in the devonfw Guide or, alternatively, run 'devon dist init' to initialize the distribution.
 
 ==== dist init
 
@@ -210,21 +210,21 @@ With this module we can access in a straightforward way to the documentation to 
 
 - `doc links`: Shows a brief description of Devon framework and lists a set of links related to it like the public site, introduction videos, the Yammer group and so forth.
 
-- `doc oasp4jguide`: Opens the OASP4J guide.
+- `doc devon4jguide`: Opens the devon4j guide.
 
 - `doc sencha`: Opens the Sencha Ext JS 6 documentation site.
 
 === github
 
-This module is implemented to facilitate getting the Github code from OASP4J and Devon repositories. It has only two commands, one to get the OAPS4J code and other to get the Devon code.
+This module is implemented to facilitate getting the Github code from devon4j and Devon repositories. It has only two commands, one to get the OAPS4J code and other to get the Devon code.
 
-==== github oasp4j
+==== github devon4j
 
-This command clones the oasp4j repository to the path that the user specifies in the parameters.
+This command clones the devon4j repository to the path that the user specifies in the parameters.
 
-===== _github oasp4j_ parameters
+===== _github devon4j_ parameters
 
-The oasp4j command needs only one parameter:
+The devon4j command needs only one parameter:
 
 - *path*: the location where the repository should be cloned.
 
@@ -233,26 +233,26 @@ The oasp4j command needs only one parameter:
 - *proxyPort*: Port parameter for optional Proxy configuration.
 
 
-===== _github oasp4j_ example of usage
+===== _github devon4j_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\Projects\oasp4j>devon github oasp4j
+D:\Projects\devon4j>devon github devon4j
 ----
 
 Or using the *-path* parameter
 [source,batch]
 ----
-D:\>devon github oasp4j -path C:\Projects\oasp4j
+D:\>devon github devon4j -path C:\Projects\devon4j
 ----
 
 Also we can define, if necessary, a proxy configuration. The following example shows how configure the connection for Capgemini's proxy in Europe
 
 [source, bath]
 ----
-D:\Projects\oasp4j>devon github oasp4j -proxyHost 1.0.5.10 -proxyPort 8080
+D:\Projects\devon4j>devon github devon4j -proxyHost 1.0.5.10 -proxyPort 8080
 ----
 
 
@@ -324,21 +324,21 @@ List of available modules:
 
 If you have follow this guide you can realize that the result is the same that is shown with other options as ```devon``` or ```devon -h```. This is because these options internally are using this module _help_.
 
-=== oasp4j
+=== devon4j
 
-This module groups all the devcon functionalities related to the server applications like creating, running and deploying server applications based on the OASP4J project.
+This module groups all the devcon functionalities related to the server applications like creating, running and deploying server applications based on the devon4j project.
 
-==== oasp4j create
+==== devon4j create
 
-This command creates a new server project based on the OASP4J archetype.
+This command creates a new server project based on the devon4j archetype.
 
-===== _oasp4j create_ requirements
+===== _devon4j create_ requirements
 
-This command needs to be launched from within (or pointing to) a Devonfw distribution.
+This command needs to be launched from within (or pointing to) a devonfw distribution.
 
-In a second term internally this command uses the _Maven_ plugin included in the Devonfw distributions so in order to be able to use this plugin we should launch this command from a Devonfw command line (use the _console.bat_ included in the Devonfw distributions).
+In a second term internally this command uses the _Maven_ plugin included in the devonfw distributions so in order to be able to use this plugin we should launch this command from a devonfw command line (use the _console.bat_ included in the devonfw distributions).
 
-===== _oasp4j create_ parameters
+===== _devon4j create_ parameters
 
 This command uses five parameters (four of them mandatory).
 
@@ -352,13 +352,13 @@ This command uses five parameters (four of them mandatory).
 
 - *version*: the version for the project.
 
-===== _oasp4j create_ example of usage
+===== _devon4j create_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist>devon oasp4j create -servername MyNewProject -packagename io.devon.application.MyNewProject -groupid io.devon.application -version 1.0-SNAPSHOT
+D:\devon-dist>devon devon4j create -servername MyNewProject -packagename io.devon.application.MyNewProject -groupid io.devon.application -version 1.0-SNAPSHOT
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 [INFO] Scanning for projects...
@@ -377,41 +377,20 @@ Or using the optional _serverpath_ parameter to define the location for the proj
 
 [source,batch]
 ----
-D:\>devon oasp4j create -servername MyNewProject -serverpath D:\devon-dist\ -packagename io.devon.application.MyNewProject -groupid io.devon.application -version 1.0-SNAPSHOT
+D:\>devon devon4j create -servername MyNewProject -serverpath D:\devon-dist\ -packagename io.devon.application.MyNewProject -groupid io.devon.application -version 1.0-SNAPSHOT
 ----
 
 After that we should have a new _MyNewProject_ project created in the _devon-dist_ directory.
 
-==== oasp4j run
+==== devon4j run
 
 With this command the user can run a server project application from the embedded tomcat server.
 
-===== _oasp4j run_ requirements
+===== _devon4j run_ requirements
 
-The command can be launched within a Devon distribution version 2.0.1 or higher. Also verify that your _oasp4j_ application has the devon.json file well configured.
+The command can be launched within a Devon distribution version 2.0.1 or higher. Also verify that your _devon4j_ application has the devon.json file well configured.
 
-In case you get a _Detected both log4j-over-slf4j.jar AND bound slf4j-log4j12.jar on the class path, preempting StackOverflowError_:
-
-Seems that there is an error related to the Oasp4j Archetype version 2.1.0 that it's going to be addressed for next releases (more info link:https://github.com/oasp/oasp4j/pull/478/[here]).
-
-However if you find that error you can apply the following workaround:
-
-* Go to the _core/pom.xml_ file of your project and comment the dependency:
-[source, xml]
-----
-<!--     <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-log4j12</artifactId>
-      <version>1.6.1</version>
-
-    </dependency> -->
-----
-
-* Return to your project root directory and execute `mvn install` command.
-
-* Try again with the `devon oasp4j run` command.
-
-===== _oasp4j run_ parameters
+===== _devon4j run_ parameters
 
 The _run_ command handles two parameters
 
@@ -419,13 +398,13 @@ The _run_ command handles two parameters
 
 - *port*: the port from which the app should be accessible.
 
-===== _oasp4j run_ example of usage
+===== _devon4j run_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist\workspaces\MyApp\core>devon oasp4j run -port 8081
+D:\devon-dist\workspaces\MyApp\core>devon devon4j run -port 8081
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 Application started
@@ -456,34 +435,34 @@ Or providing the optional _path_ parameter
 
 [source,batch]
 ----
-D:\>devon oasp4j run -port 8081 -path D:\devon-dist\workspaces\MyApp\core
+D:\>devon devon4j run -port 8081 -path D:\devon-dist\workspaces\MyApp\core
 ----
 
-==== oasp4j build
+==== devon4j build
 
 With this command the user can build a server project, is the equivalent to the `mvn clean install` command
 
-===== _oasp4j build_ requirements
+===== _devon4j build_ requirements
 
-In order to work properly the command must be launched from within (or pointing to) a OASP4J project directory (the oasp4j project type is defined in a _devon.json_ file with parameter 'type' set to 'oasp4j').
+In order to work properly the command must be launched from within (or pointing to) a devon4j project directory (the devon4j project type is defined in a _devon.json_ file with parameter 'type' set to 'devon4j').
 
-===== _oasp4j build_ parameters
+===== _devon4j build_ parameters
 
 This command only uses one parameter
 
 -*path*: the location of the server project. This is an optional parameter and if the user does not provide it devcon will use in its place the current directory from which the command has been launched.
 
-===== _oasp4j build_ example of usage
+===== _devon4j build_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist\workspaces\MyApp>devon oasp4j build
+D:\devon-dist\workspaces\MyApp>devon devon4j build
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 projectInfo read...
-path D:\devon-dist\workspaces\MyApp project type OASP4J
+path D:\devon-dist\workspaces\MyApp project type devon4j
 
 [...]
 
@@ -507,22 +486,95 @@ Or using the optional parameter _path_
 
 [source,batch]
 ----
-D:\>devon oasp4j build -path D:\devon-dist\workspaces\MyApp
+D:\>devon devon4j build -path D:\devon-dist\workspaces\MyApp
 ----
 
-=== oasp4js
+==== devon4j migrate
 
-The oasp4js module is responsible for automating the tasks related to the client projects based on Angular.
+With this command the user can update server project to the latest version
 
-==== oasp4js create
+===== _devon4j migrate_ requirements
 
-With this command the user can create a basic oasp4js app.
+The migrate command need only the Project that's needs to migrate to latest version of devon4j 
 
-===== _oasp4js create_ requirements
+===== _devon4j migrate_ parameters
 
-This command must be used within a Devonfw distribution with version 2.0.0 or higher. You can check your distribution's version looking at the conf/settings.json file.
+This command only uses one parameter
 
-===== _oasp4js create_ parameters
+-*projectPath*: the location of the server project that's needs to be updated.
+
+===== _devon4j migrate_ example of usage
+
+A simple example of usage for this command would be the following
+
+[source,batch]
+----
+D:\devon-dist\workspaces\MyApp>devon devon4j migrate D:\Devon-dist_2.4.0\testproj
+Hello, this is Devcon!
+Copyright (c) 2016 Capgemini
+***********************************************************
+Migrating from version oasp4j:2.6.0 to oasp4j:2.6.1 ...
+***********************************************************
+Migrating file: D:\Devon-dist_2.4.0\testproj\pom.xml
+***********************************************************
+Migrating from version oasp4j:2.6.1 to oasp4j:3.0.0 ...
+***********************************************************
+Migrating file: D:\Devon-dist_2.4.0\testproj\core\pom.xml
+[......
+.........]
+Migrating file: D:\Devon-dist_2.4.0\testproj\src\main\java\com\company\SpringBootBatchApp.java
+Migrating file: D:\Devon-dist_2.4.0\testproj\src\test\java\com\company\general\batch\base\test\SpringBatchIntegrationTest.java
+***********************************************************
+Successfully applied 3 migrations to migrate project from version oasp4j:2.6.0 to devon4j:3.0.0.
+***********************************************************
+----
+
+After successful upgrade of the project, below are the manual steps that are needed to perform
+
+Add the following in class WebSecurityBeansConfig
+[source,java]
+----
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+Add the below method
+
+ @Bean
+  public PasswordEncoder passwordEncoder() {
+
+    return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+  }
+----
+Add the following in class BaseWebSecurityConfig
+[source,java]
+----
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Inject
+private PasswordEncoder passwordEncoder;
+
+In method configureGlobal update below
+
+auth.inMemoryAuthentication().withUser("waiter").password(this.passwordEncoder.encode("waiter")).roles("Waiter")
+        .and().withUser("cook").password(this.passwordEncoder.encode("cook")).roles("Cook").and().withUser("barkeeper")
+        .password(this.passwordEncoder.encode("barkeeper")).roles("Barkeeper").and().withUser("chief")
+        .password(this.passwordEncoder.encode("chief")).roles("Chief");
+----
+
+=== devon4ng
+
+The devon4ng module is responsible for automating the tasks related to the client projects based on Angular.
+
+==== devon4ng create
+
+With this command the user can create a basic devon4ng app.
+
+===== _devon4ng create_ requirements
+
+This command must be used within a devonfw distribution with version 2.0.0 or higher. You can check your distribution's version looking at the conf/settings.json file.
+
+===== _devon4ng create_ parameters
 
 This command accepts two parameters:
 
@@ -530,16 +582,16 @@ This command accepts two parameters:
 
 - *clientpath*: the location for the new application. Is an optional parameter and if not provided by the user devcon will take as the path the directory from which the command has been launched.
 
-===== _oasp4js create_ example of usage
+===== _devon4ng create_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source, batch]
 ----
-D:\devon-dist\workspaces>devon oasp4js create -clientname MyOasp4jsApp
+D:\devon-dist\workspaces>devon devon4ng create -clientname MyDevon4ngApp
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
-Creating project MyOasp4jsApp...
+Creating project MyDevon4ngApp...
 installing ng
   create .editorconfig
   create README.md
@@ -548,32 +600,32 @@ installing ng
   create tslint.json
 Installing packages for tooling via npm.
 Installed packages for tooling via npm.
-Project 'MyOasp4jsApp' successfully created.
+Project 'MyDevon4ngApp' successfully created.
 Adding devon.json file...
 Project build successfully
 
 D:\devon-dist\workspaces>
 ----
 
-If everything goes right a new directory _MyOasp4jsApp_ must have been created containing the basic structure of an _oasp4js_ app.
+If everything goes right a new directory _MyDevon4ngApp_ must have been created containing the basic structure of an _devon4ng_ app.
 
-The user can also use the next command _oasp4js build_ to do that last operation.
+The user can also use the next command _devon4ng build_ to do that last operation.
 
-==== oasp4js build
+==== devon4ng build
 
-With this command the user can resolve the dependencies of an _oasp4js_ app. The _oasp4js build_ command is the equivalent to the `ng build` command.
+With this command the user can resolve the dependencies of an _devon4ng_ app. The _devon4ng build_ command is the equivalent to the `ng build` command.
 
-===== _oasp4js build_ parameters
+===== _devon4ng build_ parameters
 
-- *path*: The location of the _oasp4js_ app. Is an optional parameter and if not provided devcon will use the current directory from which the command has been launched instead.
+- *path*: The location of the _devon4ng_ app. Is an optional parameter and if not provided devcon will use the current directory from which the command has been launched instead.
 
-===== _oasp4js build_ example of usage
+===== _devon4ng build_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist\workspaces\MyOasp4jsApp>devon oasp4js build
+D:\devon-dist\workspaces\MyDevon4ngApp>devon devon4ng build
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 Building project...
@@ -591,24 +643,24 @@ Or using the optional parameter _path_
 
 [source, batch]
 ----
-D:\devon-dist>devon oasp4js build -path D:\devon-dist\workspaces\MyOasp4jsApp
+D:\devon-dist>devon devon4ng build -path D:\devon-dist\workspaces\MyDevon4ngApp
 ----
 
-==== oasp4js run
+==== devon4ng run
 
-In order to launch the _oasp4js_ apps devcon provides this _run_ command that can be launched even without parameters.
+In order to launch the _devon4ng_ apps devcon provides this _run_ command that can be launched even without parameters.
 
-===== _oasp4js run_ parameters
+===== _devon4ng run_ parameters
 
 The only parameter needed is the _clientpath_ that points to the client app. This is an optional parameter and if not provided devcon will use by default the directory from within the command is launched.
 
-===== _oasp4js run_ example of usage
+===== _devon4ng run_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist\workspaces\MyOasp4jsApp>devon oasp4js run
+D:\devon-dist\workspaces\MyDevon4ngApp>devon devon4ng run
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 Project starting
@@ -629,48 +681,48 @@ Or using the optional parameter _clientpath_
 
 [source,batch]
 ----
-D:\devon-dist>devon oasp4js run -clientpath D:\devon-dist\workspaces\MyOasp4jsApp
+D:\devon-dist>devon devon4ng run -clientpath D:\devon-dist\workspaces\MyDevon4ngApp
 ----
 
 In both cases, after launching the command, the app should be available through a web browser in url `http://localhost:4200`.
 
 ////
-==== oasp4js jumpstart
+==== devon4ng jumpstart
 
-This command allows users to get the Oasp4js sample app with all its dependencies included. The command downloads a zip file from Teamforge and extracts all its content in the user's environment.
+This command allows users to get the devon4ng sample app with all its dependencies included. The command downloads a zip file from Teamforge and extracts all its content in the user's environment.
 
-==== _oasp4js jumpstart_ requirements
+==== _devon4ng jumpstart_ requirements
 
 A user with permissions to download files from Team Forge repository.
 
-==== _oasp4js jumpstart_ parameters
+==== _devon4ng jumpstart_ parameters
 
-- *path*: the location for the oasp4js sample app file. Is an optional parameter, if not provided the current path will be used.
+- *path*: the location for the devon4ng sample app file. Is an optional parameter, if not provided the current path will be used.
 
 - *user*: a Team Forge user with permissions to download files from the repository at least.
 
 - *password*: the Team Forge user password.
 
-- *angularVersion*: Optional parameter to choose the Angular version in wich the sample app is based. The options are '1' to download Oasp4js sample app based on Angular 1 and '2' to download Oasp4js sample app based on Angular 2. When not provided by the user the default value for this parameter will be '1'.
+- *angularVersion*: Optional parameter to choose the Angular version in wich the sample app is based. The options are '1' to download devon4ng sample app based on Angular 1 and '2' to download devon4ng sample app based on Angular 2. When not provided by the user the default value for this parameter will be '1'.
 
-==== _oasp4js jumpstart_ example of usage
+==== _devon4ng jumpstart_ example of usage
 
 A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\>devon oasp4js jumpstart -user john -password 1234
+D:\>devon devon4ng jumpstart -user john -password 1234
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 [INFO] downloading file...
-[INFO] Downloading oasp4js-1.1.0.zip (52,76MB). It may take a few minutes.
+[INFO] Downloading devon4ng-1.1.0.zip (52,76MB). It may take a few minutes.
 [==        ] 29% downloaded
 
 [...]
 
-file unzip : D:\Temp\.\oasp4js-1.1.0\npm-shrinkwrap.json
-file unzip : D:\Temp\.\oasp4js-1.1.0\package.json
-file unzip : D:\Temp\.\oasp4js-1.1.0\README.md
+file unzip : D:\Temp\.\devon4ng-1.1.0\npm-shrinkwrap.json
+file unzip : D:\Temp\.\devon4ng-1.1.0\package.json
+file unzip : D:\Temp\.\devon4ng-1.1.0\README.md
 Done
 File successfully downloaded.
 ----
@@ -679,7 +731,7 @@ Or using optional parameters to define a different location and the Angular vers
 
 [source,batch]
 ----
-D:\>devon oasp4js jumpstart -user john -password 1234 -path D:\my\custom\location -angularVersion 2
+D:\>devon devon4ng jumpstart -user john -password 1234 -path D:\my\custom\location -angularVersion 2
 ----
 ////
 === project
@@ -688,7 +740,7 @@ The _project_ module groups the funcionalities related to the combined server + 
 
 ==== project create
 
-With this command the user can automate the creation of a combined server and client project (Sencha or oasp4js).
+With this command the user can automate the creation of a combined server and client project (Sencha or devon4ng).
 
 ===== _project create_ requirements
 
@@ -696,13 +748,13 @@ If you want to use a Sencha app as client you will need a github user with permi
 
 ===== _project create_ parameters
 
-Basically this command needs the same paremeters as the 'subcommands' that is using behind (`oasp4j create`, `oasp4js create`, `sencha workspace` and `sencha create`)
+Basically this command needs the same paremeters as the 'subcommands' that is using behind (`devon4j create`, `devon4ng create`, `sencha workspace` and `sencha create`)
 
 - *combinedprojectpath*: the path to locate the server and client projects. Is an optional parameter and if not provided by the user devcon will take as the path the directory from which the command has been launched.
 
-- *servername*, *packagename*, *groupid*, *version*: the parameters related to the Server application. You can get more details in the 'oasp4j create' command reference in this document.
+- *servername*, *packagename*, *groupid*, *version*: the parameters related to the Server application. You can get more details in the 'devon4j create' command reference in this document.
 
-- *clienttype*: the type for the client app, you can provide _oasp4js_ for Angular based client or _devon4sencha_ for Sencha based client.
+- *clienttype*: the type for the client app, you can provide _devon4ng_ for Angular based client or _devon4sencha_ for Sencha based client.
 
 - *clientname*: the name for the client app.
 
@@ -716,7 +768,7 @@ A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\devon-dist\workspaces\combined>devon project create -servername myServerApp -groupid com.capgemini.devonfw -packagename com.capgemini.devonfw.myServerApp -version 1.0 -clientname myClientApp -clienttype oasp4js
+D:\devon-dist\workspaces\combined>devon project create -servername myServerApp -groupid com.capgemini.devonfw -packagename com.capgemini.devonfw.myServerApp -version 1.0 -clientname myClientApp -clienttype devon4ng
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 serverpath is D:\devon-dist\workspaces\combined\.
@@ -746,11 +798,11 @@ Adding devon.json file to combined project...
 Combined project created successfully.
 ----
 
-With this example we have created a Server + Oasp4js app in the `D:\devon-dist\workspaces\combined` directory. So within this folder we should find:
+With this example we have created a Server + devon4ng app in the `D:\devon-dist\workspaces\combined` directory. So within this folder we should find:
 
-- _myServerApp_ folder with the `oasp4j` app.
+- _myServerApp_ folder with the `devon4j` app.
 
-- _myClientApp_ folder with the `oasp4js`app.
+- _myClientApp_ folder with the `devon4ng`app.
 
 - the `devon.json` file with the following configuration:
 [source, json]
@@ -790,8 +842,8 @@ This command will build both client and server project.
 
 ===== _project build_ requirements
 
-In order to work properly, the command must be launched from within (or pointing to) a Devon distribution (the oasp4j project type is defined in a _devon.json_ file with parameter 'type' set to 'oasp4j' in the server project ).
-The directory from where build command is fired should contain client and server project at same level, and directory should contain a _devon.json_ which should have project type as _COMBINED_,and  client  project should contain a _devon.json_ file with parameter 'type' set to  'oasp4js' or 'devon4sencha'.
+In order to work properly, the command must be launched from within (or pointing to) a Devon distribution (the devon4j project type is defined in a _devon.json_ file with parameter 'type' set to 'devon4j' in the server project ).
+The directory from where build command is fired should contain client and server project at same level, and directory should contain a _devon.json_ which should have project type as _COMBINED_,and  client  project should contain a _devon.json_ file with parameter 'type' set to  'devon4ng' or 'devon4sencha'.
 
 ==== _project build_ parameters
 
@@ -799,7 +851,7 @@ The build command takes three parameters and two of them are mandatory.
 
 - *path* : This is an optional paremaeter. It points to server project workspace and if value of this parameter not given, it takes default value as current directory.
 
-- *clienttype* : This parameter shows which type of client is integrated with server i.e oasp4js or sencha. Its a mandatory one.
+- *clienttype* : This parameter shows which type of client is integrated with server i.e devon4ng or sencha. Its a mandatory one.
 
 - *clientpath* : It should point to client directory i.e where the client code is located. Again a mandatory one.
 
@@ -809,14 +861,14 @@ A simple example of usage for this command would be the following
 
 [source,batch]
 ----
-D:\>devon project build -path D:\FIN_IDE\oasp4j-ide-all-2.0.0\samplec -clienttyp
-e oasp4js -clientpath D:\FIN_IDE\oasp4j-ide-all-2.0.0\clientdoc
+D:\>devon project build -path D:\FIN_IDE\devon4j-ide-all-2.0.0\samplec -clienttyp
+e devon4ng -clientpath D:\FIN_IDE\devon4j-ide-all-2.0.0\clientdoc
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
 projectInfo read...
-path D:\FIN_IDE\oasp4j-ide-all-2.0.0\samplecproject type OASP4J
+path D:\FIN_IDE\devon4j-ide-all-2.0.0\samplecproject type devon4j
 Completed
-path D:\FIN_IDE\oasp4j-ide-all-2.0.0\clientdocproject type OASP4JS
+path D:\FIN_IDE\devon4j-ide-all-2.0.0\clientdocproject type devon4ng
 Completed
 ----
 
@@ -828,7 +880,7 @@ This command automates all the process described in the <<Deployment on Tomcat (
 
 The command automates the packaging of the combined Server + Client project but the user must configure those apps to work properly so you need to varify that:
 
-- The client app _points_ to the server app: in Sencha projects the 'server' property of _app/Config.js_ or app/ConfigDevelopment.js_ (depending of the type of build) must point to your server app. In case of oasp4js projects we will need to configure the _baseUrl_ property of the'config.json' file to point to our server.
+- The client app _points_ to the server app: in Sencha projects the 'server' property of _app/Config.js_ or app/ConfigDevelopment.js_ (depending of the type of build) must point to your server app. In case of devon4ng projects we will need to configure the _baseUrl_ property of the'config.json' file to point to our server.
 
 - The server redirects to the client: in the server project the file `...\serverApp\server\src\main\webapp\index.jsp` should redirect to `jsclient` profile
 .index.jsp
@@ -850,9 +902,9 @@ The command automates the packaging of the combined Server + Client project but 
 
 In the example above that `devon.json` file defines a server app (_myServerApp_) that is located within the combined project directory (so we do not need to provide a path, only the folder name) and a client app (_myClientApp_) located in a Sencha workspace outside the combined project directory (so we need to provide the path).
 
-- Each 'subprojects' (server and client) must have its corresponding `devon.json` file well formed (the 'type' must be _oasp4j_ for server and for client apps _oasp4js_ or _devon4sencha_).
+- Each 'subprojects' (server and client) must have its corresponding `devon.json` file well formed (the 'type' must be _devon4j_ for server and for client apps _devon4ng_ or _devon4sencha_).
 
-- The command must be launched from within a valid Devonfw distribution.
+- The command must be launched from within a valid devonfw distribution.
 
 ===== _project deploy_ parameters
 
@@ -900,15 +952,15 @@ This command  runs the server & client project(unified build) in debug mode that
 
 ==== _project run_ requirements
 
-Please verify the _oasp4j run_ and _oasp4js run_ or _sencha run_ requirements.
+Please verify the _devon4j run_ and _devon4ng run_ or _sencha run_ requirements.
 
 ==== _project run_ parameters
 
-- *clienttype* : This parameter shows which type of client is integrated with server i.e oasp4js or sencha and its a mandatory parameter
+- *clienttype* : This parameter shows which type of client is integrated with server i.e devon4ng or sencha and its a mandatory parameter
 
-- *clienttype* : the type of the client app ('oasp4js' or 'devon4sencha').
+- *clienttype* : the type of the client app ('devon4ng' or 'devon4sencha').
 
-- *clientpath* : Location of the oasp4js app.
+- *clientpath* : Location of the devon4ng app.
 
 - *serverport* : Port to start server.
 
@@ -916,24 +968,24 @@ Please verify the _oasp4j run_ and _oasp4js run_ or _sencha run_ requirements.
 
 ==== _project run_ example of usage
 
-A simple example of usage for this command ( for client type oasp4js) would be the following
+A simple example of usage for this command ( for client type devon4ng) would be the following
 
 [source , batch]
 ----
-D:\>devon project run -clienttype oasp4js -clientpath D:\FIN_IDE\oasp4j-ide-all-
-2.0.0\workspaces\main\examples\oasp4js -serverport 8080 -serverpath D:\FIN_IDE\o
-asp4j-ide-all-2.0.0\workspaces\main\code\oasp4j\samples\server
+D:\>devon project run -clienttype devon4ng -clientpath D:\FIN_IDE\devon4j-ide-all-
+2.0.0\workspaces\main\examples\devon4ng -serverport 8080 -serverpath D:\FIN_IDE\o
+asp4j-ide-all-2.0.0\workspaces\main\code\devon4j\samples\server
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
-path before modification D:\FIN_IDE\oasp4j-ide-all-2.0.0\workspaces\main\code\oa
+path before modification D:\FIN_IDE\devon4j-ide-all-2.0.0\workspaces\main\code\oa
 sp4j\samples\server
-Server project path D:\FIN_IDE\oasp4j-ide-all-2.0.0\workspaces\main\code\oasp4j\
+Server project path D:\FIN_IDE\devon4j-ide-all-2.0.0\workspaces\main\code\devon4j\
 samples\server
 Application started
 Starting application
 ----
 
-After launching the command, a browser should be opened and will show the welcome page of the oasp4js app.
+After launching the command, a browser should be opened and will show the welcome page of the devon4ng app.
 
 
 
@@ -1014,7 +1066,7 @@ With this command we can make create new Sencha workspace by making a copy from 
 
 ===== _sencha copyworkspace_ requirements
 
-There should be a Devonfw distribution present which included the 'workspaces\examples\devon4sencha' folder
+There should be a devonfw distribution present which included the 'workspaces\examples\devon4sencha' folder
 
 ===== _sencha copyworkspace_ parameters
 
@@ -1022,7 +1074,7 @@ The _sencha copyworkspace_ command needs two parameters. Both are optional.
 
 - *workspace*: the path to the workspace. This parameter is optional. Devcon will take the current directory if not provide and in that case it will use the name 'devon4sencha'.
 
-- *distpath*: the path to a Devonfw Dist (Current directory if not provided)
+- *distpath*: the path to a devonfw Dist (Current directory if not provided)
 
 ==== sencha build
 This command builds a Sencha Ext JS6 project. Is the equivalent to the _Sencha Cmd_'s ```sencha app build```.

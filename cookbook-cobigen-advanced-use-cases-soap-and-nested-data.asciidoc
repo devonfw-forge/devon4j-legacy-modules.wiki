@@ -11,7 +11,7 @@ toc::[]
 
 
 === Introduction
-In Devonfw we have a server-side code generator called Cobigen. Cobigen is capable of creating CRUD code from an entity or generate the content of the class that defines the user permissions. Cobigen is distributed in the Devonfw distribution as an Eclipse plugin, and is available to all Devonfw developers.
+In devonfw we have a server-side code generator called Cobigen. Cobigen is capable of creating CRUD code from an entity or generate the content of the class that defines the user permissions. Cobigen is distributed in the devonfw distribution as an Eclipse plugin, and is available to all devonfw developers.
 If you want to go deeper in Cobigen you can visit the documentation of the https://github.com/devonfw/tools-cobigen/wiki/CobiGen[here]. Previous versions of CobiGen is able to generate code for REST services only.Now it is possible to generate SOAP services code with it.
 
 There are two usecases available in CobiGen:
@@ -25,7 +25,7 @@ To generate SOAP services with CobiGen follow below steps:
 
 * If you are using cobigen for first time, setup CobiGen following instructions on https://github.com/devonfw/devon-guide/wiki/getting-started-Cobigen#preparing-cobigen-for-first-use .
 * Clone latest code of CobiGen tool from https://github.com/devonfw/tools-cobigen.git 
-* Import ${workspace_path}\tools-cobigen\cobigen-templates\templates-oasp4j code in eclipse.
+* Import ${workspace_path}\tools-cobigen\cobigen-templates\templates-devon4j code in eclipse.
 * Once Cobigen is setup, we can start generating code.
 * To generate SOAP code (without nested data) you need to select below options as shown in figure:
 
@@ -44,7 +44,7 @@ Steps to generate code with CobiGen are as below:
 
 * If you are using cobigen for first time , setup cobigen following instructions on https://github.com/devonfw/devon-guide/wiki/getting-started-Cobigen#preparing-cobigen-for-first-use .
 * Clone latest code of CobiGen tool from https://github.com/devonfw/tools-cobigen.git 
-* Import ${workspace_path}\tools-cobigen\cobigen-templates\templates-oasp4j code in eclipse.
+* Import ${workspace_path}\tools-cobigen\cobigen-templates\templates-devon4j code in eclipse.
 * Once Cobigen is setup, we can start generating code.
 * To generate SOAP code with nested data you need to select below options as shown in figure:
 

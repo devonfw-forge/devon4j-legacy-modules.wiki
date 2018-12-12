@@ -13,7 +13,7 @@ For different Database Configuration we only need to give input to archetype at 
 
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=<OASP4J-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME> -DdbType=<DBTYPE>
+mvn -DarchetypeVersion=<devon4j-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=devon4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME> -DdbType=<DBTYPE>
 ---- 
 If you want to configure database such as MySQL, MS SQL or PostGre SQL, refer below sections.
 

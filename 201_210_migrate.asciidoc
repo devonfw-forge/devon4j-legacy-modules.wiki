@@ -10,17 +10,17 @@ toc::[]
 
 == Devon4Sencha
 
-In the Devonfw 2.1.0 release, the Sencha _extJS_ has been updated from release 6.0.0 to release 6.2.0 and the _Sencha Cmd_ has been updated from version 6.1.2.15 to version 6.2.1.29. 
+In the devonfw 2.1.0 release, the Sencha _extJS_ has been updated from release 6.0.0 to release 6.2.0 and the _Sencha Cmd_ has been updated from version 6.1.2.15 to version 6.2.1.29. 
 
-If you want to migrate a Sencha app created with Devonfw 2.0.1 to the new Devonfw 2.1.0 release, following two options are available:
+If you want to migrate a Sencha app created with devonfw 2.0.1 to the new devonfw 2.1.0 release, following two options are available:
 
 === Option 1 - *Keeping your previous extJS*
 
-if you want to keep your old _extJS_, copy your existing app to the _devon4sencha_ workspace, in the new Devonfw 2.1.0 release, and replace the existing _ext_ folder with the _ext_ folder of the previous Devonfw release (2.0.1).
+if you want to keep your old _extJS_, copy your existing app to the _devon4sencha_ workspace, in the new devonfw 2.1.0 release, and replace the existing _ext_ folder with the _ext_ folder of the previous devonfw release (2.0.1).
 
 === Option 2 - *Upgrade*
 
-Copy your app into the _devon4sencha_ workspace, in the new Devonfw 2.1.0 release, and go inside its directory. 
+Copy your app into the _devon4sencha_ workspace, in the new devonfw 2.1.0 release, and go inside its directory. 
 
 [source,bash]
 ----
@@ -34,7 +34,7 @@ Now, execute the _upgrade_ command:
 D:\Devon-dist_2.1.0\workspaces\examples\your-app-name> sencha app upgrade 
 ----
 
-Hereafter, you should be able to run your existing Sencha app into the _devon4sencha_ workspace of the 2.1.0 release of Devonfw.
+Hereafter, you should be able to run your existing Sencha app into the _devon4sencha_ workspace of the 2.1.0 release of devonfw.
 
 == OASP4J
 

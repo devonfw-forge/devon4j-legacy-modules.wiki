@@ -8,7 +8,7 @@ toc::[]
 
 == The Winauth-AD module
 
-This Devonfw module allows the applications to authenticate the users against an Active Directory.
+This devonfw module allows the applications to authenticate the users against an Active Directory.
 
 === Authentication with Active Directory
 
@@ -46,7 +46,7 @@ private AuthenticationManagerAD authenticationManagerAD;
 
 [NOTE]
 ====
-For previous versions of the _oasp4j_ based apps, you may find `BaseWebSecurityConfig` in a different location: `general/configuration/BaseWebSecurityConfig.java` 
+For previous versions of the _devon4j_ based apps, you may find `BaseWebSecurityConfig` in a different location: `general/configuration/BaseWebSecurityConfig.java` 
 ====
 
 Remember to add the package of the module to the `@ComponentScan` annotation in the Spring Boot main class.
@@ -67,7 +67,7 @@ auth.authenticationProvider(this.authenticationManagerAD.LdapAuthenticationProvi
 
 [NOTE]
 ====
-For previous version of _oasp4j_ apps, you won't find 'configureGlobal' method. Therefore, you should add it in the `init()` method instead (in such cases, you should find an AuthenticationManagerBuilder available in the class). 
+For previous version of _devon4j_ apps, you won't find 'configureGlobal' method. Therefore, you should add it in the `init()` method instead (in such cases, you should find an AuthenticationManagerBuilder available in the class). 
 
 [source,java]
 ----

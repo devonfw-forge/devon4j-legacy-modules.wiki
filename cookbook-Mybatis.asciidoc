@@ -43,7 +43,7 @@ Include the module dependency in your pom.xml, verifying that the _version_ matc
 
 ==== Basic implementation
 
-===== Class Diagram for Devonfw Mybatis Module
+===== Class Diagram for devonfw Mybatis Module
 
 image::images/integrating-mybatis/mybatis_devonfw_classdiagram.jpg[, width="450", link="images/integrating-mybatis/mybatis_devonfw_classdiagram.jpg"] 
 

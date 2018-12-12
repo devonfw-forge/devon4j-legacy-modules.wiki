@@ -52,7 +52,7 @@ For services that are consumed by clients with different technology _interoperab
 
 === Protocol
 
-For services there are different protocols. Those relevant for and recommended by Devonfw are listed in the following sections with examples how to implement them in Java.
+For services there are different protocols. Those relevant for and recommended by devonfw are listed in the following sections with examples how to implement them in Java.
 
 ==== REST
 
@@ -184,16 +184,16 @@ Following are important points to be considered while designing a URI:
 * Use HTTP Verb - Always use HTTP Verb like GET, PUT, and DELETE to do the operations on the resource. It is not good to use operations names in URI.
 
 The "pure" REST architecture style is more suitable for creating "scalable" systems on the open web. 
-But for usual business applications its complexity outweight its benefits, therefore the Devonfw proposes a more "pragmatic" approach to REST services.
+But for usual business applications its complexity outweight its benefits, therefore the devonfw proposes a more "pragmatic" approach to REST services.
 
 ==== HTTP Methods
 
-On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the Devonfw proposal.
+On the next table we compare the main differences between the "canonical" REST approach (or RESTful) and the devonfw proposal.
 
 .Usage of HTTP methods
 [options="header"]
 |=======================
-|*HTTP Method*|*RESTful Meaning*|*Devonfw*
+|*HTTP Method*|*RESTful Meaning*|*devonfw*
 |+GET+        .<|http://localhost:8080/UserManagement/rest/UserService/users/1
 Get User of Id 1
 (Read Only)(Read Only) .<|Read a single element.
@@ -262,8 +262,8 @@ Following are the commonly used annotations to map a resource as a web service r
 
 
 
-If you want to know more about why we have chosen these options see https://github.com/oasp/oasp4j/wiki/decision-service-framework[this]. 
-For https://github.com/oasp/oasp4j/wiki/guide-json[JSON] bindings we use http://wiki.fasterxml.com/JacksonHome[Jackson] while https://github.com/oasp/oasp4j/wiki/guide-xml[XML] binding works out-of-the-box with http://www.oracle.com/technetwork/articles/javase/index-140168.html[JAXB].
+If you want to know more about why we have chosen these options see https://github.com/devonfw/devon4j/wiki/decision-service-framework[this]. 
+For https://github.com/devonfw/devon4j/wiki/guide-json[JSON] bindings we use http://wiki.fasterxml.com/JacksonHome[Jackson] while https://github.com/devonfw/devon4j/wiki/guide-xml[XML] binding works out-of-the-box with http://www.oracle.com/technetwork/articles/javase/index-140168.html[JAXB].
 To implement a service you simply write a regular class and use JAX-RS annotations to annotate methods that shall be exposed as REST operations. Here is a simple example:
 
 [source,java]
@@ -293,7 +293,7 @@ public class TableManagementRestServiceImpl implements RestService {
   // ...
 }
 --------
-Here we can see a REST service for the https://github.com/oasp/oasp4j/wiki/architecture#business-architecture[business component] +tablemanagement+. The method _getTable_ can be accessed via HTTP GET (see _@GET_) under the URL path _tablemanagement/table/{id}_ (see _@Path_ annotations) where _{id}_ is the ID of the requested table and will be extracted from the URL and provided as parameter _id_ to the method _getTable_. It will return its result (_TableBo_) as JSON (see _@Produces_). As you can see it delegates to the <<Logic Layer,logic>> component _tableManagement_ that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the _@RolesAllowed_ for <<Devon Security Layer,security>>. The REST service implementation is a regular CDI bean that can use https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[dependency injection].
+Here we can see a REST service for the https://github.com/devonfw/devon4j/wiki/architecture#business-architecture[business component] +tablemanagement+. The method _getTable_ can be accessed via HTTP GET (see _@GET_) under the URL path _tablemanagement/table/{id}_ (see _@Path_ annotations) where _{id}_ is the ID of the requested table and will be extracted from the URL and provided as parameter _id_ to the method _getTable_. It will return its result (_TableBo_) as JSON (see _@Produces_). As you can see it delegates to the <<Logic Layer,logic>> component _tableManagement_ that contains the actual business logic while the service itself only contains mapping code and general input validation. Further you can see the _@RolesAllowed_ for <<Devon Security Layer,security>>. The REST service implementation is a regular CDI bean that can use https://github.com/devonfw/devon4j/wiki/guide-dependency-injection[dependency injection].
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
@@ -329,7 +329,7 @@ Further we define how to use the HTTP status codes for REST services properly. I
 For more details about REST service design please consult the http://restcookbook.com/[RESTful cookbook].
 
 ==== REST Exception Handling
-For exceptions a service needs to have an exception facade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according xref:http-status-codes[HTTP status code]. Therefore the OASP4J provides a generic solution via +RestServiceExceptionFacade+. You need to follow the https://github.com/oasp/oasp4j/wiki/guide-exceptions[exception guide] so that it works out of the box because the facade needs to be able to distinguish between business and technical exceptions.
+For exceptions a service needs to have an exception facade that catches all exceptions and handles them by writing proper log messages and mapping them to a HTTP response with an according xref:http-status-codes[HTTP status code]. Therefore the devon4j provides a generic solution via +RestServiceExceptionFacade+. You need to follow the https://github.com/devonfw/devon4j/wiki/guide-exceptions[exception guide] so that it works out of the box because the facade needs to be able to distinguish between business and technical exceptions.
 You need to configure it in your +beans-service.xml+ as following:
 
 [source,xml]
@@ -346,21 +346,21 @@ Now your service may throw exceptions but the facade will automatically handle t
 
 ==== Metadata
 
-OASP4J has support for the following metadata in REST service invocations:
+devon4j has support for the following metadata in REST service invocations:
 
 [options="header"]
 |=======
 |Name |Description| Further information
 |Correlation ID |A unique identifier to associate different requests belonging to the same session / action| <<Logging and Auditing,Logging guide>>
-|Validation errors |Standardized format for a service to communicate validation errors to the client| Server-side validation is documented in the link:https://github.com/oasp/oasp4j/wiki/guide-validation[Validation guide].
+|Validation errors |Standardized format for a service to communicate validation errors to the client| Server-side validation is documented in the link:https://github.com/devonfw/devon4j/wiki/guide-validation[Validation guide].
 
-The protocol to communicate these validation errors to the client is discussed at https://github.com/oasp/oasp4j/issues/218
+The protocol to communicate these validation errors to the client is discussed at https://github.com/devonfw/devon4j/issues/218
 |Pagination |Standardized format for a service to offer paginated access to a list of entities| Server-side support for pagination is documented in the <<Pagination,Data-Access Layer Guide>>.
 |=======
 
 ==== Recommendations for REST requests and responses
 
-The OASP4J proposes, for simplicity, a deviation from the REST common pattern:
+The devon4j proposes, for simplicity, a deviation from the REST common pattern:
 
 * Using +POST+ for updates (instead of +PUT+)
 * Using the payload for addressing resources on POST (instead of identifier on the +URL+)
@@ -553,9 +553,9 @@ If the error is caused by a failed validation of the entity, the above format is
 
 ==== REST Media Types
 
-The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the OASP4J recommends are https://github.com/oasp/oasp4j/wiki/guide-xml[XML] and https://github.com/oasp/oasp4j/wiki/guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
+The payload of a REST service can be in any format as REST by itself does not specify this. The most established ones that the devon4j recommends are https://github.com/devonfw/devon4j/wiki/guide-xml[XML] and https://github.com/devonfw/devon4j/wiki/guide-json[JSON]. Follow these links for further details and guidance how to use them properly. +JAX-RS+ and +CXF+ properly support these formats (+MediaType.APPLICATION_JSON+ and +MediaType.APPLICATION_XML+ can be specified for +@Produces+ or +@Consumes+). Try to decide for a single format for all services if possible and NEVER mix different formats in a service.
 
-In order to use https://github.com/oasp/oasp4j/wiki/guide-json[JSON] via http://wiki.fasterxml.com/JacksonHome[Jackson] with http://cxf.apache.org/[CXF] you need to register the factory in your +beans-service.xml+ and make +CXF+ use it as following:
+In order to use https://github.com/devonfw/devon4j/wiki/guide-json[JSON] via http://wiki.fasterxml.com/JacksonHome[Jackson] with http://cxf.apache.org/[CXF] you need to register the factory in your +beans-service.xml+ and make +CXF+ use it as following:
 
 [source,xml]
 --------
@@ -576,7 +576,7 @@ In order to use https://github.com/oasp/oasp4j/wiki/guide-json[JSON] via http://
 
 ==== REST Testing
 
-For testing REST services in general consult the https://github.com/oasp/oasp4j/wiki/guide-testing[testing guide].
+For testing REST services in general consult the https://github.com/devonfw/devon4j/wiki/guide-testing[testing guide].
 
 For manual testing REST services there are browser plugins:
 
@@ -628,15 +628,15 @@ Finally we have to register our service implementation in the spring configurati
   <jaxws:endpoint id="tableManagement" implementor="#TablemanagementWebService" address="/ws/Tablemanagement/v1_0"/>
 --------
 
-The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
+The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see https://github.com/devonfw/devon4j/wiki/guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
 
 ===== SOAP Custom Mapping
 
-In order to map custom https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see https://github.com/oasp/oasp4j/wiki/guide-xml[XML]).
+In order to map custom https://github.com/devonfw/devon4j/wiki/guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see https://github.com/devonfw/devon4j/wiki/guide-xml[XML]).
 
 ===== SOAP Testing
 
-For testing SOAP services in general consult the https://github.com/oasp/oasp4j/wiki/guide-testing[testing guide].
+For testing SOAP services in general consult the https://github.com/devonfw/devon4j/wiki/guide-testing[testing guide].
 
 For testing SOAP services manually we strongly recommend http://www.soapui.org/[SoapUI].
 
@@ -665,6 +665,6 @@ Your services are the major entry point to your application. Hence security cons
 
 ==== CSRF
 
-A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
+A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In devon4j we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
 
 For testing in development environment the CSRF protection can be disabled using the JVM option +-DCsrfDisabled=true+ when starting the application.

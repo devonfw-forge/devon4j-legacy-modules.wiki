@@ -89,7 +89,7 @@ To enable auto migration on startup (not recommended for production environment)
 
 It is set to _false_ by default via _application-default.properties_ and shall be done explicitly in production environments. In a development environment, it is set to _true_ in order to simplify development. This is also recommended for regular test environments.
 
-If you want to use Flyway, set the following property in any case to prevent _Hibernate_ from making changes in the database (pre-configured by default of OASP4J):
+If you want to use Flyway, set the following property in any case to prevent _Hibernate_ from making changes in the database (pre-configured by default of devon4j):
 
 [source, properties]
 ----

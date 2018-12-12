@@ -78,7 +78,7 @@ Entities should be simple POJOs and not contain business logic.
 
 ===== Entities and Datatypes
 
-Standard datatypes like _Integer_, _BigDecimal_, _String_, etc. are mapped automatically by JPA. Custom link:https://github.com/oasp/oasp4j/wiki/guide-datatype[datatypes] are mapped as serialized xref:blob[BLOB] by default what is typically undesired. 
+Standard datatypes like _Integer_, _BigDecimal_, _String_, etc. are mapped automatically by JPA. Custom link:https://github.com/devonfw/devon4j/wiki/guide-datatype[datatypes] are mapped as serialized xref:blob[BLOB] by default what is typically undesired. 
 In order to map atomic custom datatypes (implementations of _SimpleDatatype_) we implement an _AttributeConverter_. Here is a simple example:
 
 [source,java]
@@ -180,7 +180,7 @@ In the DAO implementation you can use the method _getEntityManager()_ to access 
 The http://www.oracle.com/technetwork/java/javaee/tech/persistence-jsp-140049.html[Java Persistence API (JPA)] defines its own query language, the java persistence query language (JPQL), which is similar to SQL but operates on entities and their attributes instead of tables and columns.
 
 ===== Static Queries
-The OASP4J advises to specify all queries in one mapping file called _orm.xml_ (located in _src/main/resources/META-INF_ directory).
+The devon4j advises to specify all queries in one mapping file called _orm.xml_ (located in _src/main/resources/META-INF_ directory).
         
 You can add the new queries to this file: 
 [source,xml]
@@ -307,7 +307,7 @@ For flexible queries it is often required to allow wildcards (especially in http
 
 ===== Pagination
 
-The OASP4J provides the method _findPaginated_ in _AbstractGenericDao_ that executes a given query (for now only QueryDSL is supported) with pagination parameters based on _SearchCriteriaTo_. So all you need to do is derive your individual search criteria objects from _SearchCriteriaTo_, prepare a QueryDSL-query with the needed custom search criterias, and call _findPaginated_. Here is an example from our sample application:
+The devon4j provides the method _findPaginated_ in _AbstractGenericDao_ that executes a given query (for now only QueryDSL is supported) with pagination parameters based on _SearchCriteriaTo_. So all you need to do is derive your individual search criteria objects from _SearchCriteriaTo_, prepare a QueryDSL-query with the needed custom search criterias, and call _findPaginated_. Here is an example from our sample application:
 
 [source,java]
 ----
@@ -342,7 +342,7 @@ For the table entity we can make a search request by accessing the REST endpoint
 
 [source,json]
 ----
-POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
+POST devon4j-sample-server/services/rest/tablemanagement/v1/table/search
 {
   "pagination": { 
     "size":2,
@@ -384,7 +384,7 @@ For retrieving a concrete page, we provide the _page_ attribute with the desired
 
 [source,json]
 ----
-POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
+POST devon4j-sample-server/services/rest/tablemanagement/v1/table/search
 {
   "pagination": { 
     "size":2, 
@@ -424,8 +424,8 @@ POST oasp4j-sample-server/services/rest/tablemanagement/v1/table/search
 
 ===== Query Meta-Parameters
 
-Queries can have meta-parameters and the OASP4J currently provides support for _timeout_.
-OASP4J provides the method _applyCriteria_ in _AbstractGenericDao_ that applies meta-parameters to a query based on _SearchCriteriaTo_.
+Queries can have meta-parameters and the devon4j currently provides support for _timeout_.
+devon4j provides the method _applyCriteria_ in _AbstractGenericDao_ that applies meta-parameters to a query based on _SearchCriteriaTo_.
 If you already use the pagination support (see above), you do not need to call _applyCriteria_ manually, as it is called internally by _findPaginated_.
 
 ==== Relationships
@@ -479,9 +479,9 @@ To make it a bidirectional one, the following code has to be added to _StaffMemb
 ----
 To make the relationship bidirectional, the tables in the database do not have to be changed. Instead the column that corresponds to the attribute _staffMember_ in class _WorkingTime_ is used, which is specified by the _mappedBy_ element of the _@OneToMany_ annotation. Hibernate will search for corresponding _WorkingTime_ objects automatically when a _StaffMember_ is loaded.
 
-The problem with bidirectional relationships is that if a _WorkingTime_ object is added to the set or list _workingTimes_ in _StaffMember_, this does not have any effect in the database unless the _staffMember_ attribute of that _WorkingTime_ object is set. That is why the OASP4J advises not to use bidirectional relationships but to use queries instead. How to do this is shown xref:queries[here]. If a bidirectional relationship should be used nevertheless, appropiate _add_ and _remove_ methods must be used.
+The problem with bidirectional relationships is that if a _WorkingTime_ object is added to the set or list _workingTimes_ in _StaffMember_, this does not have any effect in the database unless the _staffMember_ attribute of that _WorkingTime_ object is set. That is why the devon4j advises not to use bidirectional relationships but to use queries instead. How to do this is shown xref:queries[here]. If a bidirectional relationship should be used nevertheless, appropiate _add_ and _remove_ methods must be used.
 
-For 1:n and n:m relations, the OASP4J demands that (unordered) Sets and no other collection types are used, as shown in the listing above. The only exception is whenever an ordering is really needed, (sorted) lists can be used.
+For 1:n and n:m relations, the devon4j demands that (unordered) Sets and no other collection types are used, as shown in the listing above. The only exception is whenever an ordering is really needed, (sorted) lists can be used.
 For example, if _WorkingTime_ objects should be sorted by their start time, this could be done like this:
 [source,java]
 ----
@@ -521,13 +521,13 @@ Information about the relation is stored in a table called _BILL_ORDERPOSITION_ 
      
 For 1:n relationships this solution has the disadvantage that more joins (in the database system) are needed to get a Bill with all the Order's it refers to. This might have a negative impact on performance so that the solution to store a reference to the Bill row/entity in the Order's table is probably the better solution in most cases.
      
-Note that bidirectional n:m relationships are not allowed for applications based on the OASP4J. Instead a third entity has to be introduced, which "represents" the relationship (it has two n:1 relationships).
+Note that bidirectional n:m relationships are not allowed for applications based on the devon4j. Instead a third entity has to be introduced, which "represents" the relationship (it has two n:1 relationships).
 
 ===== Eager vs. Lazy Loading
 
 Using JPA/Hibernate it is possible to use either lazy or eager loading. Eager loading means that for entities retrieved from the database, other entities that are referenced by these entities are also retrieved, whereas lazy loading means that this is only done when they are actually needed, i.e. when the corresponding getter method is invoked.
         
-Application based on the OASP4J must use lazy loading per default. Projects generated with the project generator are already configured so that this is actually the case.
+Application based on the devon4j must use lazy loading per default. Projects generated with the project generator are already configured so that this is actually the case.
         
 For some entities it might be beneficial if eager loading is used. For example if every time a _Bill_ is processed, the _Order_ entities it refers to are needed, eager loading can be used as shown in the following listing:
 [source,java]
@@ -698,11 +698,11 @@ As a best practice we are using optimistic locking for regular end-user <<Servic
 
 ===== Optimistic Locking
 
-The class _io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity_ already provides optimistic locking via a _modificationCounter_ with the _@Version_ annotation. Therefore JPA takes care of optimistic locking for you. When entities are transferred to clients, modified and sent back for update you need to ensure the _modificationCounter_ is part of the game. If you follow our guides about https://github.com/oasp/oasp4j/wiki/guide-transferobject[transfer-objects] and https://github.com/oasp/oasp4j/wiki/guide-service-layer[services] this will also work out of the box.
+The class _io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity_ already provides optimistic locking via a _modificationCounter_ with the _@Version_ annotation. Therefore JPA takes care of optimistic locking for you. When entities are transferred to clients, modified and sent back for update you need to ensure the _modificationCounter_ is part of the game. If you follow our guides about https://github.com/devonfw/devon4j/wiki/guide-transferobject[transfer-objects] and https://github.com/devonfw/devon4j/wiki/guide-service-layer[services] this will also work out of the box.
 You only have to care about two things:
 
 * How to deal with optimistic locking in xref:relationships[relationships]? +
-Assume an entity _A_ contains a collection of _B_ entities. Should there be a locking conflict if one user modifies an instance of _A_ while another user in parallel modifies an instance of _B_ that is contained in the other instance? To take influence besides placing collections take a look at https://oasp.github.io/oasp4j/1.1.0/maven/apidocs/io/oasp/module/jpa/dataaccess/api/GenericDao.html#forceIncrementModificationCounter(E)[GenericDao.forceIncrementModificationCounter].
+Assume an entity _A_ contains a collection of _B_ entities. Should there be a locking conflict if one user modifies an instance of _A_ while another user in parallel modifies an instance of _B_ that is contained in the other instance? To take influence besides placing collections take a look at https://github.com/devonfw/devon4j/blob/develop/modules/jpa-dao/src/main/java/com/devonfw/module/jpa/dataaccess/api/GenericDao.java[GenericDao].
 * What should happen in the UI if an _OptimisticLockException_ occurred?
 According to KISS our recommendation is that the user gets an error displayed that tells him to do his change again on the recent data. Try to design your system and the work processing in a way to keep such conflicts rare.
 
@@ -725,7 +725,7 @@ See <<Auditing with Hibernate Envers,auditing guide>>.
 
 ==== Testing Entities and DAOs
 
-See https://github.com/oasp/oasp4j/wiki/guide-testing[testing guide].
+See https://github.com/devonfw/devon4j/wiki/guide-testing[testing guide].
 
 ==== Summary of principles
 
@@ -737,7 +737,7 @@ We strongly recommend these principles:
 
 === Database Configuration
 
-The <<OASP4J and Spring Boot Configuration,configuration>> for Spring and Hibernate is already provided by OASP4J in our sample application and the application template. So you only need to worry about a few things to customize.
+The <<devon4j and Spring Boot Configuration,configuration>> for Spring and Hibernate is already provided by devon4j in our sample application and the application template. So you only need to worry about a few things to customize.
 
 ==== Database System and Access
 
@@ -745,7 +745,7 @@ For different Database Configuration we only need to give input to archetype at 
 
 [source,bash]
 ---- 
-mvn -DarchetypeVersion=<OASP4J-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME> -DdbType=<DBTYPE>
+mvn -DarchetypeVersion=<devon4j-VERSION> -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=devon4j-template-server archetype:generate -DgroupId=<APPLICATION-GROUP-ID> -DartifactId=<APPLICATION-ARTIFACT-ID> -Dversion=<APPLICATION-VERSION> -Dpackage=<APPLICATION-PACKAGE-NAME> -DdbType=<DBTYPE>
 ---- 
 ===== Dependencies
 
@@ -804,7 +804,7 @@ flyway.locations=classpath:db/migration,classpath:db/type/mysql
 
 ===== Update database script files
 
-Devonfw has https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration.Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
+devonfw has https://flywaydb.org/getstarted/[flyway] configured. Flyway is an open-source database migration tool.It strongly favors simplicity and convention over configuration.Flyway will search for script files for corresponding database. It will parse the script files and create or update corresponding tables in a database.
 
 Generally, DDL Script file is present at location _db/type/database/V000_. For e.g _db/type/mysql/V0002_Create_RevInfo.sql
 And other script files are present at location _db/migration/1.0/.
@@ -822,7 +822,7 @@ You can see more examples of database configurations <<Database Configuration,he
 
 ==== Database Migration
 
-See https://github.com/oasp/oasp4j/wiki/guide-database-migration[database migration guide].
+See https://github.com/devonfw/devon4j/wiki/guide-database-migration[database migration guide].
 
 === Data-Access Layer Security
 

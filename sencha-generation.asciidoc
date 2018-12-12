@@ -18,7 +18,7 @@ For a new EXT JS 6 project:
 
 ===== Step 1: Devon4Sencha workspace
 
-Copy from workspaces\examples of your DevonFW distribution the devon4sencha folder into the core folder of your OASP4J project.
+Copy from workspaces\examples of your DevonFW distribution the devon4sencha folder into the core folder of your devon4j project.
 
 ____
 In windows you can use a "junction" to create a symbolic link to the devon4sencha folder instead of copying it. To leverage this NTFS feature you need to use a external tool (https://technet.microsoft.com/en-us/sysinternals/bb896768.aspx) since Windows doesn't provide an utility to create them
@@ -27,7 +27,7 @@ ____
 Using the restaurant example, the project structure will be like this:
 
 ----
-oasp4j/
+devon4j/
       samples/
               core/
                    src/main/java/
@@ -57,7 +57,7 @@ sencha generate app -ext restaurant restaurant
 image::images/devonfw-cobigen/devon_guide_cobigen9_sencha_app_gen.png[link="images/devonfw-cobigen/devon_guide_cobigen9_sencha_app_gen.png"]
 
 
-Refresh your OASP4J project (F5).
+Refresh your devon4j project (F5).
 
 ===== Step 3: Config.js and ConfigDevelopment.js
 

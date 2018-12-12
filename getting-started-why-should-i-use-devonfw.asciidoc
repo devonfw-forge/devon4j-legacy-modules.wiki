@@ -6,7 +6,7 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Why should I use Devonfw?
+== Why should I use devonfw?
 
 Devonnfw aims at providing a framework which is oriented at development of web applications based on the Java EE programming model using the Spring framework project as the default implementation.
 
@@ -65,13 +65,13 @@ image::images/introduction/devon_quality_agility.png[,width="250", link="images/
 
 ==== Everything in a single zip
 
-The Devonfw distributions is packaged in a _zip_ file that includes all the http://devonfw.github.io/index.html[Custom Tools], http://devonfw.github.io/index.html[Software] and configurations.
+The devonfw distributions is packaged in a _zip_ file that includes all the http://devonfw.github.io/index.html[Custom Tools], http://devonfw.github.io/index.html[Software] and configurations.
 
-Having all the dependencies self-contained in the distribution's _zip_ file, users don't need to install or configure anything. Just extracting the _zip_ content is enough to have a fully functional _Devonfw_.
+Having all the dependencies self-contained in the distribution's _zip_ file, users don't need to install or configure anything. Just extracting the _zip_ content is enough to have a fully functional _devonfw_.
 
-==== Devonfw, the package
+==== devonfw, the package
 
-Devonfw package provides:
+devonfw package provides:
 
  - Implementation blueprints for a modern cloud-ready server and a choice on JS-Client technologies (either open source AngularJs or a very rich and impressive solution based on commercial Sencha UI).
 
@@ -85,4 +85,4 @@ Devonfw package provides:
 
  - Support through large community + industrialization services (Standard Platform as a service) available in the iProd service catalog.
 
-To read in details about Devonfw features read <<Devonfw Modules,_here_>>
+To read in details about devonfw features read <<devonfw Modules,_here_>>

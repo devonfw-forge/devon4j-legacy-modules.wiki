@@ -20,13 +20,13 @@ If you want to create the application from scratch:
 
 [source,batch]
 ----
-mvn -DarchetypeVersion=2.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
+mvn -DarchetypeVersion=3.0.0 -DarchetypeGroupId=com.devonfw.java.templates -DarchetypeArtifactId=devon4j-template-server archetype:generate -DgroupId=com.capgemini.devonfw.application -DartifactId=tutorial -Dversion=0.1-SNAPSHOT -Dpackage=devonfw.tutorial
 ----
 - Open Eclipse and Import the new _tutorial_ project as _Existing Maven Project_
 
 If you want to know more about how to create a new application you can visit the <<Creating your First Application,Create New Application>> section.
 
-Before continue it is important to keep in mind the packaging convention that Devonfw proposes. Devonfw uses a strict packaging convention to map technical layers and business components to the code. Devonfw uses the following Java-Package schema:
+Before continue it is important to keep in mind the packaging convention that devonfw proposes. devonfw uses a strict packaging convention to map technical layers and business components to the code. devonfw uses the following Java-Package schema:
 
 [source]
 ----
@@ -41,7 +41,7 @@ In our example application we find the different classes in this packages:
 
 * Services: +devonfw.tutorial.tablemanagement.services[.<detail>]+
 
-This convention is based on the OASP4J conventions, which you can consult in the https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[OASP4J Coding conventions documentation]
+This convention is based on the devon4j conventions, which you can consult in the https://github.com/devonfw/devon4j/wiki/coding-conventions#packages[devon4j Coding conventions documentation]
 
 ==== Step 1: Add the database schema
 As first step we are going to add the database schema to our database.
@@ -79,7 +79,7 @@ We are going to create a `Table` entity and its related interface (that will be 
 
 [NOTE]
 ====
-This tutorial uses the same use-cases and scenario as the OASP4J sample application: Modelling a restaurant.
+This tutorial uses the same use-cases and scenario as the devon4j sample application: Modelling a restaurant.
 
 Do not confuse `Table` with a DB-table. In this context, we mean a table where the guests of the restaurant are seated.
 ====
@@ -297,14 +297,14 @@ We want tables to never have negative numbers, so we are going to add a validati
 [NOTE]
 ====
 You may need to solve the import of the @Min annotation by right clicking over the annotation and selecting _import javax.validation.constraints.Min_.
-You can read more about validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[the OASP4J guide about validation]
+You can read more about validation in https://github.com/devonfw/devon4j/wiki/guide-validation[the devon4j guide about validation]
 ====
 
 ==== Step 3: Create persistence layer
 
 Data Access Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named as <Entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
-For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `devonfw.tutorial.general.dataaccess.api.dao.ApplicationDao`, which was automatically generated while using the OASP4J archetype to generate your application
+For each DAO there is an interface named <Entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `devonfw.tutorial.general.dataaccess.api.dao.ApplicationDao`, which was automatically generated while using the devon4j archetype to generate your application
 
 [NOTE]
 ====
@@ -345,7 +345,7 @@ public interface TableDao extends ApplicationDao<TableEntity>, MasterDataDao<Tab
 
 Before we proceed to the implementation of this DAO interface, we will create the SQL query.
 
-OASP4J advises to specify all queries in one mapping file called _orm.xml_ located in _src/main/resources/META-INF_. So we are going to create a query to return all free tables that we will use in `TableDaoImpl`.
+devon4j advises to specify all queries in one mapping file called _orm.xml_ located in _src/main/resources/META-INF_. So we are going to create a query to return all free tables that we will use in `TableDaoImpl`.
 
 .src/main/resources/META-INF/orm.xml
 [source,xml]
@@ -437,11 +437,11 @@ As you can see _ApplicationMasterDataDaoImpl_ already implements the CRUD operat
 
 ==== Step 4: Business logic
 
-The business logic of our application is defined in the logic layer, as proposed by the OASP4J Guide.
+The business logic of our application is defined in the logic layer, as proposed by the devon4j Guide.
 
 The logic layer also maps entities from the dataaccess layer to/from transfer objects, so we do not expose internal details of the applications implementation to higher layers.
 
-In Devonfw applications, there are several different types of _Transfer Objects_ (short TO). One is the _Entity Transfer Object_ (ETO) used to transfer a representation of an Entity.
+In devonfw applications, there are several different types of _Transfer Objects_ (short TO). One is the _Entity Transfer Object_ (ETO) used to transfer a representation of an Entity.
 
 As a first step, we will define an ETO for the Table entity, to be used in the interface of our logic layer.
 
@@ -558,7 +558,7 @@ public class TableEto extends AbstractEto implements Table {
 } 
 ----
 
-In Devonfw, we define CRUD logic into a `<Entity>management` class. So we are going to create our Tablemanagement interface and implementation:
+In devonfw, we define CRUD logic into a `<Entity>management` class. So we are going to create our Tablemanagement interface and implementation:
 
 .Tablemanagement.java
 [source,java]
@@ -747,7 +747,7 @@ At this point we have defined all the necessary classes in the logic layer, so w
 
 ===== Secure the application
 
-OASP4J proposes role-based authorization to cope with the authorization of executing use cases of an application. OASP4J use the _JSR250_ annotations, mainly _@RolesAllowed_, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
+devon4j proposes role-based authorization to cope with the authorization of executing use cases of an application. devon4j use the _JSR250_ annotations, mainly _@RolesAllowed_, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
 
 So, finally, we have to create a class to declare the actual roles we use as values for the `@RolesAllowed` annotation:
 
@@ -779,7 +779,7 @@ Web applications need to get data from the server, so we have to expose the meth
 
 This is an example of a REST API for our `Table` use case using JAX-RS.
 
-Also note that the implementation does not follow the dogmatic _RESTFUL_ approach as Devonfw proposes a more pragmatic way to use REST. Please refer to the guide <<Service Layer,Creating Rest Service>> for more information on the subject.
+Also note that the implementation does not follow the dogmatic _RESTFUL_ approach as devonfw proposes a more pragmatic way to use REST. Please refer to the guide <<Service Layer,Creating Rest Service>> for more information on the subject.
  
 .TablemanagementRestServiceImpl.java
 [source,java]
@@ -964,7 +964,7 @@ http://<server>:<port>/application-name/services/rest/tablemanagement/v1/table/
 
 ===== DTO conversion
 
-In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP4J we have a mechanism to convert the entities into DTOs.
+In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in devon4j we have a mechanism to convert the entities into DTOs.
 
 This is an example of how to convert an entity into a DTO:
 
@@ -1199,7 +1199,7 @@ In this case, we have used QueryDSL to create the query. You can read more about
 
 ==== Step 7: Sort the results
 
-In OASP4J exists a special TO (Transfer Object) called ´OrderByTo` to transmit sorting parameters from client to server. This is the JSON format that the server expects when using this TO:
+In devon4j exists a special TO (Transfer Object) called ´OrderByTo` to transmit sorting parameters from client to server. This is the JSON format that the server expects when using this TO:
 
 [source,javascript]
 ----
@@ -1220,9 +1220,9 @@ In OASP4J exists a special TO (Transfer Object) called ´OrderByTo` to transmit 
 
 ----
 
-Devonfw proposes to use POST as the HTTP method for endpoints implementing search or pagination support.
+devonfw proposes to use POST as the HTTP method for endpoints implementing search or pagination support.
 
-By default, in Devonfw, `SearchCriteriaTo` class is already embedding this sorting TO, so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification.
+By default, in devonfw, `SearchCriteriaTo` class is already embedding this sorting TO, so we only need to manage sorting in `TableDaoImpl.java` because our pagination method does not need any modification.
 
 If our method needs sorting but not pagination we need to manually add to our own transfer object the following variable (and its setter and getter methods):
 

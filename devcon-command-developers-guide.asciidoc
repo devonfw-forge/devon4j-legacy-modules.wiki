@@ -10,7 +10,7 @@ toc::[]
 
 === Introduction
 
-<<Devcon User Guide,Devcon>> is a cross-platform command line and GUI tool written in Java that provides many automated tasks around the full life-cycle of Devonfw applications.
+<<Devcon User Guide,Devcon>> is a cross-platform command line and GUI tool written in Java that provides many automated tasks around the full life-cycle of devonfw applications.
 
 The structure of Devcon is formed by two main elements: _modules_ and _commands_.
 
@@ -31,7 +31,7 @@ image::images/devcon/devcon-structure-gui.png[,width="450", link="images/devcon/
 
 The available modules appear in the window bar and clicking over each module a drop down menu shows the list of commands grouped under a particular module.
 
-As showed above the module _oasp4j_ has four commands related to the _oasp4j_ projects: _create_, _build_, _run_ and _deploy_. Each command takes care of an specific task within the context of that particular module.
+As showed above the module _devon4j_ has four commands related to the _devon4j_ projects: _create_, _build_, _run_ and _deploy_. Each command takes care of an specific task within the context of that particular module.
 
 === Creating your own Devcon modules
 
@@ -104,9 +104,9 @@ Now is time to define the command _extract_ of our new module _file_. In this ca
 - *@Command* annotation with attributes:
 	* _name_: for the command name.
 	* _description_: for the command description that will be shown to the users.
-	* _context_: the context in which the command is expected to be launched regarding a project. E.g. think in the _oasp4j run_ command. In this case the _run_ command of the _oasp4j_ module needs to be launched within the context of an _oasp4j_ project. We will define that context using this _context_ attribute. The options are:
+	* _context_: the context in which the command is expected to be launched regarding a project. E.g. think in the _devon4j run_ command. In this case the _run_ command of the _devon4j_ module needs to be launched within the context of an _devon4j_ project. We will define that context using this _context_ attribute. The options are:
 		** _NONE_: if the command doesn't need to be launched within a project context.
-		** _PROJECT_: if the command is expected to be launched within a project (oasp4j, oasp4js or Sencha). In theese cases this context definition will automatically provide a default _path_ parameter to the command parameters alongside some extra project info (see the _oasp4j run_ implementation.).
+		** _PROJECT_: if the command is expected to be launched within a project (devon4j, devon4js or Sencha). In theese cases this context definition will automatically provide a default _path_ parameter to the command parameters alongside some extra project info (see the _devon4j run_ implementation.).
 		** _COMBINEDPROJECT_: if the command needs to be launched within a combined (server & client) project.
 	* _proxyParams_: in case you need to configure a proxy this attribute will inject automatically a _host_ and _port_ parameters as part of the parameters of your command.
 	* _sort_: see the _sort_ attribute in the previous section.
@@ -287,9 +287,9 @@ Also in the _commands.json_ file we will define the commands of the module and i
 	* _name_: for the command name.
 	* _path_: path to the _js_ file that contains the logic of the module. If this is located in the same folder than the _commands.json_ file we can provide only the name of the file, without the path.
 	* _description_: for the command description that will be shown to the users.
-	* _context_: the context in which the command is expected to be launched regarding a project. E.g. the _run_ command of the _oasp4j_ module needs to be launched within the context of an _oasp4j_ project. The options to define the context are:
+	* _context_: the context in which the command is expected to be launched regarding a project. E.g. the _run_ command of the _devon4j_ module needs to be launched within the context of an _devon4j_ project. The options to define the context are:
 		** _NONE_: if the command doesn't need to be launched within a project context.
-		** _PROJECT_: if the command is expected to be launched within a project (oasp4j, oasp4js or Sencha). In theese cases this context definition will automatically provide a default _path_ parameter to the command parameters alongside some extra project info (see the _oasp4j run_ implementation.).
+		** _PROJECT_: if the command is expected to be launched within a project (devon4j, devon4js or Sencha). In theese cases this context definition will automatically provide a default _path_ parameter to the command parameters alongside some extra project info (see the _devon4j run_ implementation.).
 		** _COMBINEDPROJECT_: if the command needs to be launched within a combined (server & client) project.
 	* _proxyParams_: in case your command needs to configure a proxy, this attribute will inject automatically a _host_ and _port_ parameters as part of the parameters of your command.
 	* _sort_: see the _sort_ attribute in the previous section.
@@ -354,7 +354,7 @@ In our example we are going to add two parameters, a first one that will be show
                         "description": "this is my second parameter",
                         "optional":true,
                         "sort": -1,
-			"inputType" : {"name":"list", "values":["devonfw", "oasp4j", "cobigen", "devcon"]}
+			"inputType" : {"name":"list", "values":["devonfw", "devon4j", "cobigen", "devcon"]}
 			}
 		]
 	}],
@@ -510,10 +510,10 @@ List of available modules:
 > dist: Module with general tasks related to the distribution itself
 > doc: Module with tasks related with obtaining specific documentation
 > file: custom devcon module
-> github: Module to get Github repositories related to Devonfw.
+> github: Module to get Github repositories related to devonfw.
 > help: This module shows help info about devcon
 > myJSmodule: test module
-> oasp4j: Oasp4j(server project) related commands
+> devon4j: devon4j(server project) related commands
 > oasp4js: Module to automate tasks related to oasp4js
 > project: Module to automate tasks related to the devon projects (server + client)
 > sencha: Commands related with Ext JS6/Devon4Sencha projects

@@ -6,27 +6,27 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Devonfw Introduction
+== devonfw Introduction
 
-image::images/devonfw-small.png[,align="center",width="200",Devonfw, link="images/devonfw-small.png"]
+image::images/devonfw-small.png[,align="center",width="200",devonfw, link="images/devonfw-small.png"]
 
-Welcome to *Devonfw*, the Devon Framework. This is a product of the CSD industrialization effort to bring a standardized platform for custom software development within Capgemini APPS2. This platform is aimed at engagements where clients do not force the use of a determined technology so we can offer a better alternative coming from our experience as a group.
+Welcome to *devonfw*, the Devon Framework. This is a product of the CSD industrialization effort to bring a standardized platform for custom software development within Capgemini APPS2. This platform is aimed at engagements where clients do not force the use of a determined technology so we can offer a better alternative coming from our experience as a group.
 
 http://devonfw.github.io/index.html[Devon framework] is a development platform aiming for standardization of processes and productivity boost, that provides an architecture blueprint for Java/JavaScript applications, alongside a set of tools to provide a fully functional _out-of-the-box_ development environment.
 
 === Building Blocks of the Platform
 
-image::images/introduction/devon_buildingblocks.png[,width="650",Devonfw Building blocks,link="images/introduction/devon_buildingblocks.png"]
+image::images/introduction/devon_buildingblocks.png[,width="650",devonfw Building blocks,link="images/introduction/devon_buildingblocks.png"]
 
-Devonfw uses a state-of-the-art open source core reference architecture for the server (today considered as commodity in the IT-industry) and on top of it an ever increasing number of high-value assets that are developed by Capgemini.
+devonfw uses a state-of-the-art open source core reference architecture for the server (today considered as commodity in the IT-industry) and on top of it an ever increasing number of high-value assets that are developed by Capgemini.
 
-=== Devonfw Technology Stack
+=== devonfw Technology Stack
 
-Devonfw is composed of an Open Source part that can be freely used by other people and proprietary addons which are Capgemini IP and can be used only in Capgemini engagements.The Open Source part of Devonfw is called _The Open Application Standard Platform_ (OASP) . It consist of
+devonfw is composed of an Open Source part that can be freely used by other people and proprietary addons which are Capgemini IP and can be used only in Capgemini engagements.The Open Source part of devonfw is called _The Open Application Standard Platform_ (OASP) . It consist of
 
 ==== Back-end solutions
 
-- https://github.com/oasp/oasp4j[_OASP4J_]: server implemented with Java. The OASP platform provides an implementation for Java based on https://spring.io/[Spring] and https://projects.spring.io/spring-boot/[Spring Boot].
+- https://github.com/devonfw/devon4j[_devon4j_]: server implemented with Java. The OASP platform provides an implementation for Java based on https://spring.io/[Spring] and https://projects.spring.io/spring-boot/[Spring Boot].
 
 - https://github.com/oasp/oasp4fn[_OASP4FN_]: serverless implementation based on https://nodejs.org/en/[node.js].
 
@@ -34,7 +34,7 @@ Devonfw is composed of an Open Source part that can be freely used by other peop
 
 ==== Front-end solutions
 
-For client applications, _Devonfw_ includes two possible solutions based on _JavaScript_:
+For client applications, _devonfw_ includes two possible solutions based on _JavaScript_:
 
 - https://github.com/oasp/oasp4js-ng-project-seed[OASP4JS]: the _OASP_ implementation based on https://angular.io/[Angular] framework.
 
@@ -54,7 +54,7 @@ Check out the links for more details.
 
 - _Node_: a Node js environment configured and ready to be used within the distribution.
 
-- _Sencha_: Devonfw also includes a installation of the _Sencha Cmd_ tool.
+- _Sencha_: devonfw also includes a installation of the _Sencha Cmd_ tool.
 
 - _Sonarqube_: a code quality tool.
 
@@ -62,7 +62,7 @@ Check out the links for more details.
 
 ==== Devcon
 
-For project management and other life-cycle related tasks, _Devonfw_ provides also https://github.com/devonfw/devcon[Devcon], a command line and graphic user interface cross platform tool.
+For project management and other life-cycle related tasks, _devonfw_ provides also https://github.com/devonfw/devcon[Devcon], a command line and graphic user interface cross platform tool.
 
 With _Devcon_, users can automate the creation of new projects (both server and client), build and run those and even, for server projects, deploy locally on Tomcat.
 
@@ -72,13 +72,13 @@ All those tasks can be done manually using _Maven_, _Tomcat_, _Sencha Cmd_, _Bow
 
 ==== Cobigen
 
-_Cobigen_ is a code generator included in the context of _Devonfw_ that allows users to generate all the structure and code of the components, helping to save a lot of time wasted in repetitive tasks.
+_Cobigen_ is a code generator included in the context of _devonfw_ that allows users to generate all the structure and code of the components, helping to save a lot of time wasted in repetitive tasks.
 
 image::images/cobigen.png[,width="550", link="images/devon/cobigen.png"]
 
-=== Devonfw Modules
+=== devonfw Modules
 
-As a part of the goal of productivity boosting, _Devonfw_ also provides a set of _modules_ to the developers, created from real projects requirements, that can be connected to projects for saving all the work of a new implementation.
+As a part of the goal of productivity boosting, _devonfw_ also provides a set of _modules_ to the developers, created from real projects requirements, that can be connected to projects for saving all the work of a new implementation.
 
 The current available modules are:
 
@@ -96,4 +96,4 @@ The current available modules are:
 
 - _winauth single sign on_: module that allows applications to authenticate the users by the Windows credentials.
 
-Find more about devonfw <<Devonfw Outline,_here_>>.
+Find more about devonfw <<devonfw Outline,_here_>>.

@@ -8,7 +8,7 @@ toc::[]
 
 == Running Sample Application
 
-Devonfw showcases "My Thai Start" as a sample application, which has the most common features of a Devonfw application and its proposed best practices. The sample application also serves as a final test to make sure that your environment is setup correctly. Devonfw distribution comes with a latest Master version of My Thai Star application. 
+devonfw showcases "My Thai Start" as a sample application, which has the most common features of a devonfw application and its proposed best practices. The sample application also serves as a final test to make sure that your environment is setup correctly. devonfw distribution comes with a latest Master version of My Thai Star application. 
 
 === Basics of My Thai Star
 
@@ -16,13 +16,13 @@ The _My Thai Star_ application is a solution for managing the online booking and
 
 image::images/running-sample-application/mts.png[,width="650", link="images/running-sample-application/mts.png"]
 
-Setup Devonfw environment and follow the below steps:
+Setup devonfw environment and follow the below steps:
 
 === Running My Thai Star
 
 ==== Server
 
-All Spring boot application have their own embedded Tomcat server. This feature help us to deploy the application in the develop time without the need to create an server. To run the application with this mode, you need to open Eclipse of your Devonfw distribution and perform the following steps:
+All Spring boot application have their own embedded Tomcat server. This feature help us to deploy the application in the develop time without the need to create an server. To run the application with this mode, you need to open Eclipse of your devonfw distribution and perform the following steps:
 
 ===== Step 1: Import the project
 
@@ -162,7 +162,7 @@ The simple way to run the My Thai Star Angular client is using npm or yarn comma
 
 [source,bash]
 ----
-$ npm run serve                     # OASP4J server
+$ npm run start                     # devon4j server
 ----
 
 If everything goes well, the console output will be something like this:
@@ -173,7 +173,7 @@ Alternatively, you can also run using yarn.
 
 [source,bash]
 ----
-$ yarn serve                    # OASP4J server
+$ yarn start                        # devon4j server
 ----
 
 ===== Step 3: Test the application
@@ -193,4 +193,4 @@ and you can see MyThaiStar client running! You can login to the application usin
 
 Also shown below:
 
-image::images/running-sample-application/my-thai-start-longin.png[, link="images/running-sample-application/my-thai-start-longin.png"]
+image::images/running-sample-application/my-thai-start-login.png[, link="images/running-sample-application/my-thai-start-login.png"]

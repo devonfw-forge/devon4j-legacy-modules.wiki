@@ -40,11 +40,11 @@ sudo mount -t vboxsf dockershare /dockershare
 cd /dockershare/
 ....
 
-If there are files in this folder on your Windows host, you can see them with `ls`. To manually create a container with the sample application, copy a bootable `oasp4j-sample-server.war` in the shared folder. Docker uses `Dockerfile` to create images, which can be started as containers. Therefore, create a file called `Dockerfile` (no ending) in the shared folder, with the following content:
+If there are files in this folder on your Windows host, you can see them with `ls`. To manually create a container with the sample application, copy a bootable `devon4j-sample-server.war` in the shared folder. Docker uses `Dockerfile` to create images, which can be started as containers. Therefore, create a file called `Dockerfile` (no ending) in the shared folder, with the following content:
 
 ....
 FROM java:openjdk-7-jre
-COPY /oasp4j-sample-server.war ../oasp4j-sample-server.war
+COPY /devon4j-sample-server.war ../devon4j-sample-server.war
 EXPOSE 8080
 ....
 

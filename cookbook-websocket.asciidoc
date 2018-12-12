@@ -13,7 +13,7 @@ WebSocket is a protocol providing full-duplex communication channels over a sing
 The WebSocket Protocol is an independent TCP-based protocol. Its only relationship to HTTP is that its handshake is interpreted by HTTP servers as an Upgrade request. The WebSocket protocol makes more interaction between a browser and a website possible, facilitating the real-time data transfer from and to the server. For more information you can visit https://en.wikipedia.org/wiki/WebSocket[wikipedia].
 
 === WebSocket configuration
-In Devonfw a websocket endpoint is configured within the business package as a Spring configuration class. We can find an example in the _salesmanagement_ use case of the OASP4J example application.
+In devonfw a websocket endpoint is configured within the business package as a Spring configuration class. We can find an example in the _salesmanagement_ use case of the devon4j example application.
  
 [source, java]
 ----

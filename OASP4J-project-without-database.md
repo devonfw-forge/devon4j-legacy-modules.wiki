@@ -1,4 +1,4 @@
-OASP4J application template is made up with database , Restful webservice and security package. If someone don't want database in his oasp4j template application , he can follow the below steps to run the oasp4j application without database and without having any error.
+devon4j application template is made up with database , Restful webservice and security package. If someone don't want database in his devon4j template application , he can follow the below steps to run the devon4j application without database and without having any error.
 
 ### Add Property  
 src->main->resources-> application.properties 
@@ -23,7 +23,7 @@ Remove @name from Dao package class , which are related with dao class and from 
 
 #### Remove dataaccess package
 
-Another option is to disable the database , remove the database package and it's implementation class from OASP4J template application.
+Another option is to disable the database , remove the database package and it's implementation class from devon4j template application.
    
  #### Remove the dependences
  Remove the all dependency from the pom.xml file ,  that related with database . 

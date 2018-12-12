@@ -46,7 +46,7 @@ Url will be in form
 ----
 <service root>/locales/<locale>
 For example:
-http://localhost:8081/oasp4j-sample-server/services/rest/i18n/locales/en_US
+http://localhost:8081/devon4j-sample-server/services/rest/i18n/locales/en_US
 ----
 
 Filters:
@@ -108,7 +108,7 @@ File in config.properties file will have below property:
 i18n.input.name=mmm
 ----
 
-To enable i18n functionality in oasp4j based application we need to follow below steps:
+To enable i18n functionality in devon4j based application we need to follow below steps:
 - Maven clean and build your application
 - Maven clean build devonfw-i18n with below dependency commented:
 
@@ -121,7 +121,7 @@ To enable i18n functionality in oasp4j based application we need to follow below
 </dependency>
 ----
 
-- Add following starter to your oasp4j application. Verify that the _version_ matches the last available version of the module:
+- Add following starter to your devon4j application. Verify that the _version_ matches the last available version of the module:
 
 [source,xml]
 ----
@@ -163,7 +163,7 @@ image::images/devonfw-i18n/code_springbootapp.png[,width="350",code springbootap
 Available modules are "mmm" and "standard".
 Note: You can create add module as well. Refer to section add own module in i18n.
 
-- Once above changes are done clean build your project in eclipse and launch SpringBootApp.java. User can view i18n REST service in available REST webservices (http://localhost:8081/oasp4j-sample-server/services/rest/)
+- Once above changes are done clean build your project in eclipse and launch SpringBootApp.java. User can view i18n REST service in available REST webservices (http://localhost:8081/devon4j-sample-server/services/rest/)
 
 - To test i18n REST service, the general format of the service will be as follows:
 
@@ -171,7 +171,7 @@ Note: You can create add module as well. Refer to section add own module in i18n
 ----
 <service root>/locale/<locale indicator>
 
-eg. localhost:8081/oasp4j-sample-server/services/rest/i18n/locales/en_US
+eg. localhost:8081/devon4j-sample-server/services/rest/i18n/locales/en_US
 ----
 
 ===== Standard library (i18n module use com.google.code.gson to convert java property file to json)
@@ -194,11 +194,11 @@ To add own module in i18n user needs to follow below step:
 3. In config.properties set
 i18n.input.name =USER_MODULE_NAME
 4. In class com.devonfw.module.i18n.logic.impl.I18nImpl modify getResourceObject() method add your switch case in it. 
-5. Clean and build your application and launch SpringBootApp.java. You can view i18n REST service in available REST webservices (http://localhost:8081/oasp4j-sample-server/services/rest/)
+5. Clean and build your application and launch SpringBootApp.java. You can view i18n REST service in available REST webservices (http://localhost:8081/devon4j-sample-server/services/rest/)
 6. To test i18n REST service, the general format of the service will be as follows:
 
 [source,xml]
 ----
 <service root>/locale/<locale indicator>
-eg. localhost:8081/oasp4j-sample-server/services/rest/i18n/locales/en_US
+eg. localhost:8081/devon4j-sample-server/services/rest/i18n/locales/en_US
 ----

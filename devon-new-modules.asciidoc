@@ -80,24 +80,24 @@ We can also use the _properties_ file of our module to provide to the user some 
 
 === Documentation
 
-Every Devonfw module has its own wiki page on the https://github.com/devonfw/devon-guide[devon-guide Github repository]. The new modules should be documented using its own new page and detailing the installation and usage of the module.
+Every devonfw module has its own wiki page on the https://github.com/devonfw/devon-guide[devon-guide Github repository]. The new modules should be documented using its own new page and detailing the installation and usage of the module.
 
-=== Coherence with current Devonfw modules
+=== Coherence with current devonfw modules
 
-Try to be coherent with the resources and style of the Devonfw modules code and solutions. Take a look to the official _oasp_ documentation to have an idea of how to address the main solutions:
+Try to be coherent with the resources and style of the devonfw modules code and solutions. Take a look to the official _oasp_ documentation to have an idea of how to address the main solutions:
 
-- https://github.com/oasp/oasp4j/wiki/guide-logging[Logging]
+- https://github.com/devonfw/devon4j/wiki/guide-logging[Logging]
 
-- https://github.com/oasp/oasp4j/wiki/guide-dependency-injection[Dependency Injection]
+- https://github.com/devonfw/devon4j/wiki/guide-dependency-injection[Dependency Injection]
 
-- https://github.com/oasp/oasp4j/wiki/guide-configuration[Spring Boot Configuration]
+- https://github.com/devonfw/devon4j/wiki/guide-configuration[Spring Boot Configuration]
 
 === Distribution
 
 The https://github.com/devonfw/devon[Devon project on Github] is the place where the source code of the modules is stored.
 
-As artifacts, the Devonfw modules will be available in both Nexus and Artifactory repositories.
+As artifacts, the devonfw modules will be available in both Nexus and Artifactory repositories.
 
 === How to contribute
 
-To provide a new Devonfw module you can fork the the https://github.com/devonfw/devon[Devon project on Github] and work over this creating your module functionalities, try to do it in a descriptive named branch. Once you are done you can push the changes to your fork and create a Pull Request that will be tested and validated by the Devonfw Core Team. Once your Pull Request is accepted your module will be part of the Devonfw official modules. 
+To provide a new devonfw module you can fork the the https://github.com/devonfw/devon[Devon project on Github] and work over this creating your module functionalities, try to do it in a descriptive named branch. Once you are done you can push the changes to your fork and create a Pull Request that will be tested and validated by the devonfw Core Team. Once your Pull Request is accepted your module will be part of the devonfw official modules. 

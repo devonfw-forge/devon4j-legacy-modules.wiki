@@ -1,8 +1,8 @@
 ### Getting the archetype
-Download the archetype from [here](https://github.com/devonfw/oasp4j-template-client-server) and save it to Devonfw distribution's _workspaces/main_ folder.
+Download the archetype from [here](https://github.com/devonfw/oasp4j-template-client-server) and save it to devonfw distribution's _workspaces/main_ folder.
 
 ### Installing the archetype
-Open the Devonfw console by executing the batch file console.bat from the Devonfw distribution. It is a pre-configured console which automatically uses the software and configuration provided by the Devonfw distribution.  
+Open the devonfw console by executing the batch file console.bat from the devonfw distribution. It is a pre-configured console which automatically uses the software and configuration provided by the devonfw distribution.  
 
 In the console, Go to  
 
@@ -56,7 +56,7 @@ By Default, auto validation of Javascript files is enabled in Eclipse. For clien
 
 1. Open pom.xml, under _properties_ set the following
 
-   a. _sencha.cmd.version_. This is the Sencha cmd version for your distribution. You can find it in   _software\Sencha\Cmd\default_ of your Devonfw distribution.  
+   a. _sencha.cmd.version_. This is the Sencha cmd version for your distribution. You can find it in   _software\Sencha\Cmd\default_ of your devonfw distribution.  
    b. _dist.path_. This is the absolute path to your distribution  
    
 Example shown below
@@ -66,8 +66,8 @@ Example shown below
 
 **Create Sencha base appllication**
 
-1. Open the Devonfw console by executing the batch file console.bat from the Devonfw distribution.
-2. Go to Sencha SDK which is located at _software\Sencha\Cmd\default\repo\extract\ext\6.2.0.981_ in your Devonfw distribtion. Note: _6.2.0.981_ is SDK version, so this maybe different depending on the SDK version in your distribution.
+1. Open the devonfw console by executing the batch file console.bat from the devonfw distribution.
+2. Go to Sencha SDK which is located at _software\Sencha\Cmd\default\repo\extract\ext\6.2.0.981_ in your devonfw distribtion. Note: _6.2.0.981_ is SDK version, so this maybe different depending on the SDK version in your distribution.
 3. Execute the following command
 
    **sencha generate app <app_name> <path_to_client_module_webapps>**

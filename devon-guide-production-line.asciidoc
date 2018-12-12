@@ -46,7 +46,7 @@ To implement the Production Line in your project, you only need:
 - A Production Line instance.
 - A Remote Linux host for deployment.
 
-=== Devonfw Continuous Delivery infrastructure
+=== devonfw Continuous Delivery infrastructure
 
 ==== Tools
 
@@ -59,13 +59,13 @@ https://www.gerritcodereview.com/[Gerrit] is a code collaboration tool. It hosts
 Gerrit can be placed in between the repository and the user’s code push request to provide the ability to discuss a change before submitting.
 
 ===== Jenkins
-https://jenkins.io/[Jenkins] is an automation engine with a great plugin ecosystem to support the majority of the tools surrounding _continuous integration_, _automated testing_ or _continuous delivery_. It provides tools for scheduling and automating the whole build process for the Devonfw apps managing the trigger and build processes.
+https://jenkins.io/[Jenkins] is an automation engine with a great plugin ecosystem to support the majority of the tools surrounding _continuous integration_, _automated testing_ or _continuous delivery_. It provides tools for scheduling and automating the whole build process for the devonfw apps managing the trigger and build processes.
 
 ===== SonarQube
 http://www.sonarqube.org/[SonarQube] is a tool for continuous inspection of code quality, preventing redundancies, complexity and aiming to approach to the code conventions and good practices. It performs static code analysis and allows gathering reports of the various tests performed on the application. Provides a single point with web GUI, where developers can check the test results.
 
 ===== Maven
-https://maven.apache.org/[Maven] is a build automation tool used primarily for the Java projects. Was originally created to achieve a clear definition of how to build an ANT project. Over the time, thanks to the community support and its plugin system, it evolved into a fully functional JAVA project management system. Within the _continuous integration_, the build process of the Devonfw applications is executed through Maven and only initiated by Jenkins.
+https://maven.apache.org/[Maven] is a build automation tool used primarily for the Java projects. Was originally created to achieve a clear definition of how to build an ANT project. Over the time, thanks to the community support and its plugin system, it evolved into a fully functional JAVA project management system. Within the _continuous integration_, the build process of the devonfw applications is executed through Maven and only initiated by Jenkins.
 
 ===== Nexus
 http://www.sonatype.org/nexus/[Nexus] is a repository providing centralized storage place for the JAVA artifacts – JAR / WAR files containing built applications.
@@ -78,9 +78,9 @@ https://www.docker.com/[Docker] is a lightweight virtualization software allowin
 
 ==== Schema
 
-The _continuous delivery_ concept is applied in the context of Devonfw apps with Jenkins as the core of the process and the rest of tools surrounding it.
+The _continuous delivery_ concept is applied in the context of devonfw apps with Jenkins as the core of the process and the rest of tools surrounding it.
 
-The following schema shows the infrastructure of the tools used for the Devonfw Continuous Integration and their relations.
+The following schema shows the infrastructure of the tools used for the devonfw Continuous Integration and their relations.
 
 image::images/productionline/pl-schema.png[,width="450", link="images/productionline/pl-schema.png"]
 
@@ -93,12 +93,12 @@ image::images/productionline/pl-schema.png[,width="450", link="images/production
 If some of these stages fails or doesn't fit few requirements, all the process can be frozen until a solution is included in the content of the project. Once this happens, complete process will start again.
 
 
-=== Production Line implementation for Devonfw projects
+=== Production Line implementation for devonfw projects
 
 ==== Continuous Delivery Pipeline
 While preparing the process of the automated build and testing, a good practice is to organize the development processes of the project in the form of the pipeline, that provides a clear view of its stages. This pipeline is reflected in Jenkins job stages and facilitates organization and issue identification.
 
-Below, you can find the _continuous delivery_ pipeline used in a basic Devonfw app:
+Below, you can find the _continuous delivery_ pipeline used in a basic devonfw app:
 
 image::images/productionline/pl-pipeline.png[,width="450", link="images/productionline/pl-pipeline.png"]
 
@@ -119,4 +119,4 @@ Using the Pipeline plugin, it is possible to implement the Continuous Delivery p
 
 This approach allows easy scalability and replicability of Jenkins implementation.
 
-So, thanks to the Production Line the _continuous delivery_ methodology can be included as part of the development of a Devonfw project achieving reliable releases, faster time to market, higher quality, lower costs and ultimately better products.
+So, thanks to the Production Line the _continuous delivery_ methodology can be included as part of the development of a devonfw project achieving reliable releases, faster time to market, higher quality, lower costs and ultimately better products.

@@ -1,0 +1,283 @@
+:toc: macro
+
+:doctype: book
+:reproducible:
+:source-highlighter: rouge
+:listing-caption: Listing
+
+= devonfw Guide
+v3.0.0
+Written by the devonfw community. This documentation is licensed under the Creative Commons License (Attribution-NoDerivatives 4.0 International).
+
+toc::[]
+
+:numbered:
+== Quick Start with devonfw
+
+include::Getting-started-what-is-devonfw.asciidoc[]
+
+include::getting-started-why-should-i-use-devonfw.asciidoc[]
+
+include::getting-started-download-and-setup.asciidoc[]
+
+include::getting-started-running-sample-application.asciidoc[]
+
+== Getting Started Guides
+
+=== Service Layers
+
+==== devon4j
+
+include::getting-started-introduction-to-devon4j.asciidoc[]
+
+include::getting-started-configuring-and-running-devon4j-application.asciidoc[]
+
+== Getting Started Guides
+
+=== Client Layers
+
+==== devon4ng
+
+include::Client-GUI-Angular-Introduction-to-devon4ng.asciidoc[]
+
+include::Client-GUI-Angular-download-and-setup-devon4ng.asciidoc[]
+
+include::Client-GUI-Angular-run-devon4ng.asciidoc[]
+
+== Topical Guides for devonfw
+
+=== A Closer Look
+
+include::getting-started-knowing-more-about-devonfw.asciidoc[]
+
+include::devcon-user-guide.asciidoc[]
+
+include::getting-started-the-devon-ide.asciidoc[]
+
+include::getting-started-creating-new-devonfw-devon4j-application.asciidoc[]
+
+include::Client-GUI-Angular-design-jump-the-queue.asciidoc[]
+
+include::getting-started-distribution-structure.asciidoc[]
+
+include::getting-started-database-configuration.asciidoc[]
+
+include::getting-started-crud-operations.asciidoc[]
+
+include::getting-started-bean-mapping-using-dozer.asciidoc[]
+
+include::getting-started-writing-unittest-cases.asciidoc[]
+
+include::getting-started-logging-and-auditing.asciidoc[]
+
+include::getting-started-Cobigen.asciidoc[]
+
+include::getting-started-transfer-objects.asciidoc[]
+
+include::getting-started-deployment-on-tomcat.asciidoc[]
+
+== Cookbook
+
+=== devonfw Modules
+
+include::cookbook-reporting-module.asciidoc[]
+
+include::cookbook-winauth-ad-module.asciidoc[]
+
+include::cookbook-winauth-sso-module.asciidoc[]
+
+include::cookbook-i18n-module.asciidoc[]
+
+include::cookbook-i18n-resource-converter.asciidoc[]
+
+include::cookbook-async-module.asciidoc[]
+
+include::cookbook-integration-module.asciidoc[]
+
+include::devon-microservices.asciidoc[]
+
+include::cookbook-compose-for-redis-module.asciidoc[]
+
+== Cookbook
+
+=== Advanced Topics
+
+include::cookbook-security-layer.asciidoc[]
+
+include::getting-started-Data-Access-Layer.asciidoc[]
+
+include::getting-started-flyway-database-migration.asciidoc[]
+
+include::getting-started-logic-layer.asciidoc[]
+
+include::getting-started-Creating-Rest-Service.asciidoc[]
+
+include::cookbook-JAX-WS-WebServices.asciidoc[]
+
+include::cookbook-batch-layer.asciidoc[]
+
+include::cookbook-spring-data.asciidoc[]
+
+include::cookbook-websocket.asciidoc[]
+
+include::cookbook-File-Upload-and-Download.asciidoc[]
+
+include::cookbook-dockerization.asciidoc[]
+
+include::devon-guide-production-line-for-beginners.asciidoc[]
+
+include::devon-guide-production-line.asciidoc[]
+
+include::devon-in-bluemix.asciidoc[]
+
+include::Configuring-&-Running-Bootified-WAR.asciidoc[]
+
+include::cookbook-Deployment-on-Wildfly.asciidoc[]
+
+include::cookbook-Deployment-on-WebSphere.asciidoc[]
+
+include::Deployment-on-WebLogic.asciidoc[]
+
+include::cookbook-cobigen-advanced-use-cases-soap-and-nested-data.asciidoc[]
+
+include::Compatibility-guide-for-Java7-Java8-and-Tomcat7-Tomcat8.asciidoc[]
+
+include::Dockerfile-for-the-maven-based-spring.io-projects.asciidoc[]
+
+include::cookbook-devon-jhipster-module.asciidoc[]
+
+include::Cookbook-OSS-Compliance.asciidoc[]
+
+== Topical Guides for Service Layers
+
+== devon4j
+
+=== A Closer Look
+
+include::devon4j-creating-new-devon4j-application.asciidoc[]
+
+include::devon4j-application-structure.asciidoc[]
+
+include::devon4j-architecture.asciidoc[]
+
+include::devon4j-components.asciidoc[]
+
+include::devon4j-layers.asciidoc[]
+
+include::getting-started-understanding-devon4j-spring-boot-config.asciidoc[]
+
+include::devon4j-validations.asciidoc[]
+
+include::devon4j-testing.asciidoc[]
+
+include::devon4j-deployment.asciidoc[]
+
+== devon4j
+
+=== Cookbook
+
+include::devon4j-project-without-database.asciidoc[]
+
+include::devon4j-creating-own-components.asciidoc[]
+
+include::devon4j-creating-own-components-with-cobigen.asciidoc[]
+
+include::devon4j-addons.asciidoc[]
+
+include::Spring-boot-admin-Integration-with-devon4j.asciidoc[]
+
+== Topical Guides for Client Layers
+
+== devon4ng
+
+=== A Closer Look
+
+include::Client-GUI-Angular-Create-New-devon4ng-Application.asciidoc[]
+
+include::Client-GUI-Angular-devon4ng-app-structure.asciidoc[]
+
+include::Client-GUI-Angular-devon4ng-architecture.asciidoc[]
+
+include::Client-GUI-Angular-devon4ng-managing-angular-components.asciidoc[]
+
+include::Client-GUI-Angular-devon4ng-managing-angular-services.asciidoc[]
+
+include::Client-GUI-Angular-devon4ng-deployment.asciidoc[]
+
+== devon4ng
+
+=== Cookbook
+
+include::devon4ng-npm-yarn-workflow.asciidoc[]
+
+include::devon4ng-angular-i18n.asciidoc[]
+
+include::Client-GUI-Angular-a11y-accessibility.asciidoc[]
+
+include::Client-GUI-Angular-Update-Angular-CLI.asciidoc[]
+
+include::Client-GUI-Angular-Add-Electron.asciidoc[]
+
+== MrChecker end to end test
+
+include::mrchecker-mts.asciidoc[]
+
+include::mrchecker-in-production-line.asciidoc[]
+
+== IDE and Project Setup with Eclipse Oomph
+
+include::Oomph_ide-setup-oomph.asciidoc[]
+
+include::Oomph_devon-ide-oomph.asciidoc[]
+
+include::Oomph_working-with-oomph.asciidoc[]
+
+include::Oomph_oomph-basics.asciidoc[]
+
+include::Oomph_adding-content.asciidoc[]
+
+include::Oomph_product.asciidoc[]
+
+include::Oomph_project.asciidoc[]
+
+include::Oomph_troubleshooting.asciidoc[]
+
+== Contributing
+
+include::Contributing-Wiki.asciidoc[]
+
+include::Contributing-Code.asciidoc[]
+
+include::Contributing-Development-Guidelines.asciidoc[]
+
+include::Contributing-Git-Fork-Guide.asciidoc[]
+
+include::Contributing-Code-of-Conduct.asciidoc[]
+
+== Appendix
+
+include::release-notes-version-3.0.asciidoc[]
+
+include::release-notes-version-2.4.asciidoc[]
+
+include::release-notes-version-2.3.asciidoc[]
+
+include::release-notes-version-2.2.asciidoc[]
+
+include::release-notes-version-2.1.asciidoc[]
+
+include::devon-guide-frequently-asked-questions.asciidoc[]
+
+include::devon-guide-working-with-git-and-github.asciidoc[]
+
+include::devon-guide-devonfw-dist-developers-guide.asciidoc[]
+
+include::devcon-command-reference.asciidoc[]
+
+include::devcon-command-developers-guide.asciidoc[]
+
+include::devon-guide-Devon-Module-Developer-Guide.asciidoc[]
+
+include::components-list.asciidoc[]
+
+include::devon-guide-devonfw-dist-user-guide-for-linux.asciidoc[]

@@ -6,7 +6,7 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-= Devonfw Guide 
+= devonfw Guide 
 Jhonatan Core <jhcore@capgemini.com>
 v2.0.0
 
@@ -16,19 +16,19 @@ v2.0.0
 
 [preface]
 == Document Description
-https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
 It massively speeds up development, reduces risks and helps you to deliver better results.
 
-This document contains the complete compendium of the https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_]. From this link you will also find the latest release or nightly snapshot of this documentation.
+This document contains the complete compendium of the https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_]. From this link you will also find the latest release or nightly snapshot of this documentation.
 
 **Current versions:**
 
-* https://coconet.capgemini.com/sf/frs/do/downloadFile/projects.apps2_devon/frs.devon_distribution.1_0_0/frs43015?dl=1[Devonfw Tutorial - v1.0.0] 
-* Devonfw - v2.0.0
+* https://coconet.capgemini.com/sf/frs/do/downloadFile/projects.apps2_devon/frs.devon_distribution.1_0_0/frs43015?dl=1[devonfw Tutorial - v1.0.0] 
+* devonfw - v2.0.0
 
 **Authors:**
   
-https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] Team, Capgemini  
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_] Team, Capgemini  
 
 :leveloffset: 1
 [preface]

@@ -14,7 +14,7 @@ toc::[]
 * Add *copyright statement* to each and every source code file of the repository. You can copy it from https://github.com/devonfw/devon/blob/develop/modules/SpringData/src/main/java/com/capgemini/devonfw/module/common/GenericRepository.java[this example]. For doing this there are multiple tools. We can use http://marketplace.eclipse.org/content/eclipse-copyright-generator[Eclipse Copyright Generator plugin] to do the same.
 ** This plugin adds a new Panel in the preferences (global or project based) with: `Menu > Windows > Preferences > General > Copyright`.
 ** A Menu `Menu > Project > Apply Copyright`. This wizard provide a lot of options and some default template for Open-Source licence. 
-* Change copyright footer in the wiki (if present) to include https://creativecommons.org/licenses/[Creative Commons License (Attribution-NoDerivatives 4.0 International)]. Copy text from https://github.com/oasp-forge/oasp4j-wiki/wiki/_Footer/_edit[here].
+* Change copyright footer in the wiki (if present) to include https://creativecommons.org/licenses/[Creative Commons License (Attribution-NoDerivatives 4.0 International)]. Copy text from https://github.com/devonfw/devon4j/wiki/_Footer/_edit[here].
 * All source files should be *consistent* - follow same pattern for any usage so new contributor will follow the same.
 * Make a list of all dependencies (libraries) including transitive dependencies with its versions and licenses. Verify that these licenses are fitting the requirements for open source and comply with your license (see above). 
 * Create a document with any prerequisite setup (`Readme.adoc` file in repository root). Also include examples wherever necessary.

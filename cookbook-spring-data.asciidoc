@@ -6,7 +6,7 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Integrating Spring Data in OASP4J
+== Integrating Spring Data in devon4j
 
 === Introduction
 
@@ -21,8 +21,8 @@ To integrate Spring Data in devonfw, there can be two approaches as stated below
 
 The more feasible approach will be option 2  i.e to integrate it into an existing core project instead of creating a new module. Below are the reasons for not preferring a creation of a different module supporting spring data:
 
-* It does not follow KISS (Keep it simple, stupid) principle. In the existing structure of sample application, Entity classes along with some abstract implementation classes are included in oasp4j-samples-core project. You need to refer these classes while implementing spring-data. If you try to refer it in different module, it will become complex to compare it to the first approach. 
-* If you integrate Spring Data in oasp4j, you need to annotate SpringBootApp.java class with @Enablejparepositories. If you create a different module, it will not be possible, as SpringBootApp class is in the core module.
+* It does not follow KISS (Keep it simple, stupid) principle. In the existing structure of sample application, Entity classes along with some abstract implementation classes are included in My Thai Star core project. You need to refer these classes while implementing spring-data. If you try to refer it in different module, it will become complex to compare it to the first approach. 
+* If you integrate Spring Data in devon4j, you need to annotate SpringBootApp.java class with @Enablejparepositories. If you create a different module, it will not be possible, as SpringBootApp class is in the core module.
 
 === Existing Structure of Data Access Layer
 
@@ -39,7 +39,7 @@ image::images/Integrating-Spring-Data/Structure_With_Spring_Data.JPG[, width="45
 
 Below are the steps, to integrate Spring Data in the data access layer:
 
-* Add dependency for Spring Data in pom.xml of oasp4j-samples-core project
+* Add dependency for Spring Data in pom.xml of devon4j Core project
 
 [source,xml]
 --------

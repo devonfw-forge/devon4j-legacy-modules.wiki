@@ -8,11 +8,11 @@ toc::[]
 
 == Deployment on WebLogic
 
-Make the following changes to OASP4J Server-client application for deployment on WebLogic:
+Make the following changes to devon4j Server-client application for deployment on WebLogic:
 
 === Steps
 
-1. Create an empty **_weblogic.xml_** file under directory _oasp4j/samples/server/src/main/webapp/WEB-INF/_ and paste the code below into it. _weblogic.xml_  set application deployment configurations for WebLogic server.
+1. Create an empty **_weblogic.xml_** file under directory _devon4j/samples/server/src/main/webapp/WEB-INF/_ and paste the code below into it. _weblogic.xml_  set application deployment configurations for WebLogic server.
 
 [source,xml]
 ----
@@ -79,11 +79,11 @@ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http:/
 
 5. Enable CORS.
    * Set _corsEnabled_ to _true_ in _BaseWebSecurityConfig_.
-   * Set _security.cors.enabled_ to _true_ in _/oasp4j-sample-core/src/main/resources/application.properties_.
+   * Set _security.cors.enabled_ to _true_ in _/devon4j-sample-core/src/main/resources/application.properties_.
 6. Change server details in _ExtSample/app/Config.js_ accroding to WebLogic server.
 
 === Packaging
 
-1. Package your application by Executing the command below from within oasp4j/samples project
+1. Package your application by Executing the command below from within devon4j/samples project
 
    > mvn clean package -P-embedded,jsclient

@@ -13,18 +13,18 @@ toc::[]
 
 ==== Data Base
 
-===== Can you connect two databases in a single OASP4J project ?
+===== Can you connect two databases in a single devon4j project ?
 
-You can create two _Spring_ active profiles, one for each database, in `oasp4j\samples\core\src\main\resources\config`. If , for instance , the databases that you are using are _MYSQL_ and _MSSQL_ , you can create two Spring active profiles namely `application-myssql.properties` and `application-mssql.properties` and follow the instructions below
+You can create two _Spring_ active profiles, one for each database, in `devon4j\samples\core\src\main\resources\config`. If , for instance , the databases that you are using are _MYSQL_ and _MSSQL_ , you can create two Spring active profiles namely `application-myssql.properties` and `application-mssql.properties` and follow the instructions below
 
 1. Define connection details in `application-mysql.properties` and `application-mssql.properties`. Make sure the entry for flyway is not present in the files.
 
-2. Comment the entry 'spring.profiles.active=h2mem' in `oasp4j\samples\core\src\main\resources\application.properties`.
+2. Comment the entry 'spring.profiles.active=h2mem' in `devon4j\samples\core\src\main\resources\application.properties`.
 
 3. Add the entries for the spring active profiles that you have created.
 `spring.profiles.active=mysql,mssql`.
 
-4. Comment the entry `spring.profiles.active=junit` in `oasp4j\samples\core\src\test\resources\`.
+4. Comment the entry `spring.profiles.active=junit` in `devon4j\samples\core\src\test\resources\`.
 
 ==== Security
 
@@ -81,7 +81,7 @@ Now, run the app (Right click over _SpringBootApp.java_ class and select _Run As
 
 [source,url]
 ----
-http://localhost:8081/oasp4j-sample-server/services/rest/tablemanagement/v1/table/101
+http://localhost:8081/devon4j-sample-server/services/rest/tablemanagement/v1/table/101
 ----
 
 Should return a response similar to
@@ -336,4 +336,4 @@ For example:
 
 Take into account that, for an app deployed to a traditional web server (WAR/EAR packaged), it is usually prepended with the context name of the application, for example:
 
-  http://oasp-ci.cloudapp.net/oasp4j-sample/services/rest/tablemanagement/v1/table
+  http://oasp-ci.cloudapp.net/devon4j-sample/services/rest/tablemanagement/v1/table

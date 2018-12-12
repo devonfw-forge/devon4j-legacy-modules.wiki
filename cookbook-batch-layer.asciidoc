@@ -10,9 +10,9 @@ toc::[]
 
 We understand batch processing as bulk-oriented, non-interactive, typically long running execution of tasks. For simplicity we use the term batch or batch job for such tasks in the following documentation. 
 
-OASP4J uses link:http://projects.spring.io/spring-batch/[Spring Batch] as batch framework. 
+devon4j uses link:http://projects.spring.io/spring-batch/[Spring Batch] as batch framework. 
 
-This guide explains how Spring Batch is used in OASP4J applications. Please note that it is not yet, fully consistent concerning batches with the sample application. You should adhere to this guide for now.
+This guide explains how Spring Batch is used in devon4j applications. Please note that it is not yet, fully consistent concerning batches with the sample application. You should adhere to this guide for now.
 
 === Batch architecture
 
@@ -22,7 +22,7 @@ In this chapter we will describe the overall architecture (especially concerning
 
 Batches are implemented in the batch layer. The batch layer is responsible for batch processes, whereas the business logic is implemented in the logic layer. Compared to the <<Details on Rest Service,service layer>> you may understand the batch layer just as a different way of accessing the business logic.
 From a component point of view each batch is implemented as a subcomponent in the corresponding business component.
-The business component is defined by the link:https://github.com/oasp/oasp4j/wiki/architecture#business-architecture[business architecture].
+The business component is defined by the link:https://github.com/devonfw/devon4j/wiki/architecture#business-architecture[business architecture].
 
 Let's make an example for that. The sample application implements a batch for exporting bills. This bill-export-batch belongs to the sales management business component.
 So the bill-export-batch is implemented in the following package:
@@ -52,7 +52,7 @@ It is a typical design decision you have to take when designing your specific ba
 [[start-and-stop-batch]]
 ===== Starting and Stopping Batches
 
-Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. However, it is not yet fully compatible with Spring Boot. For those using Spring Boot OASP4J provides the `SpringBootBatchCommandLine` with similar functionalities.
+Spring Batch provides a simple command line API for execution and parameterization of batches, the `CommandLineJobRunner`. However, it is not yet fully compatible with Spring Boot. For those using Spring Boot devon4j provides the `SpringBootBatchCommandLine` with similar functionalities.
 
 Both execute batches as a "simple" standalone process (instantiating a new JVM and creating a new _ApplicationContext_).
 
@@ -66,7 +66,7 @@ The location of the JavaConfig classes (usually annotated with _@Configuration_ 
 
 The CommandLineJobRunner only accepts one class/file, which must contain everything needed to run a job (potentially by referencing other classes/files), the SpringBootBatchCommandLine, however, expects that there are two paths given: one for the general batch setup and one for the XML file containing the batch job to be executed.
 
-There is an example of a general batch setup for Spring Boot in the samples/core (oasp4j-sample-core) project, class SpringBootBatchApp, which also imports the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]. Note that SpringBootBatchApp deactivates the evaluation of annotations used for authorization, especially the @RolesAllowed annotation. You should of course make sure that only authorized users can start batches, but once the batch is started there is usually no need to check any authorization.
+There is an example of a general batch setup for Spring Boot in link:https://github.com/devonfw/my-thai-star[My Thai Star] project, class SpringBootBatchApp, which also imports the general configuration class introduced in the chapter on the xref:general-configuration[general configuration]. Note that SpringBootBatchApp deactivates the evaluation of annotations used for authorization, especially the @RolesAllowed annotation. You should of course make sure that only authorized users can start batches, but once the batch is started there is usually no need to check any authorization.
 
 *jobName*
 
@@ -113,7 +113,7 @@ In real world scheduling of batches is not as simple as it first might look like
 * Input files or those created by batches have to be copied from one node to another.
 * Scheduling batch executing could get complex easily (quarterly jobs, run job on first workday of a month, ...)
 
-For Devonfw we propose the batches themselves should not mess around with details of batch administration.
+For devonfw we propose the batches themselves should not mess around with details of batch administration.
 Likewise your application should not do so.
 
 Batch administration should be externalized to a dedicated batch administration service or scheduler.
@@ -200,7 +200,7 @@ For configuring batches, we recommend not to use annotations (would not work ver
 
 For explanations on how these XML files are build in general, have a look at the http://docs.spring.io/spring/docs/current/spring-framework-reference/html/beans.html#beans-beanfactory[spring documentation].
 
-There is, however, some general configuration needed for all batches, for which we use JavaConfig, as it is also used for the setup of all other layers. You can find an example of such a configuration in the example application (_oasp4j-samples-core_ project): BeansBatchConfig. In this section, we will explain the most important parts of this class.
+There is, however, some general configuration needed for all batches, for which we use JavaConfig, as it is also used for the setup of all other layers. You can find an example of such a configuration in the example application (My Thai Star - Batch Module): BeansBatchConfig. In this section, we will explain the most important parts of this class.
 
 The _jobRepository_ is used to update the meta data tables.
 
@@ -212,7 +212,7 @@ The _jobExplorer_ offers methods for reading from the meta data tables in additi
 
 The _jobLauncher_ is used to actually start batches.
 
-We use our own implementation (JobLauncherWithAdditionalRestartCapabilities) here, which can be found in the module modules/batch (oasp4j-batch). It enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details).
+We use our own implementation (JobLauncherWithAdditionalRestartCapabilities) here, which can be found in the module modules/batch (devon4j-batch). It enables a special form of restarting a batch ("restart from scratch", see the section on xref:restarts[restarts] for further details).
 
 The _jobRegistry_ is basically a map, which contains all batch jobs. It is filled by the bean of type JobRegistryBeanPostProcessor automatically.
 
@@ -423,7 +423,7 @@ The approach of using pagination for ItemReader's should not be used when items 
 
 A simple solution for such scenarios would be to introduce a new flag 'processed' for the entities read if that is an option (as it is also done in the example batch). The query should be rewritten then so that only unprocessed items are read (additionally limiting the result set size to the number of items to be processed in the current chunk, but not more).
 
-Note that most of the standard implementations provided by Spring Batch do not fit to the layering approach in OASP4J applications, as these mostly require direct access to an EntityManager or a JDBC connection for example.  You should think twice when using them an break the layering concept.
+Note that most of the standard implementations provided by Spring Batch do not fit to the layering approach in devon4j applications, as these mostly require direct access to an EntityManager or a JDBC connection for example.  You should think twice when using them an break the layering concept.
 
 ===== Reading from Files
 
@@ -832,7 +832,7 @@ Note that when using the +launchJob()+ method, the batch execution will never be
 
 This is not true for the method +launchJob(JobParameters)+ however, which will result in an exception if the test is executed twice or a batch is executed in two different tests with the same parameters.
 
-We will add methods for appropriately handling this situation in future releases of Devonfw. Until then you can help yourself by using the method +getUniqueJobParameters()+ and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
+We will add methods for appropriately handling this situation in future releases of devonfw. Until then you can help yourself by using the method +getUniqueJobParameters()+ and then add all required parameters to those parameters returned by the method (as shown in the section on xref:parameters[parameters]). 
 
 Also note that even if skips occurred, the ExitStatus is still COMPLETED. That is one reason why you should always checks weather the batch did what it was supposed to do or not.
 

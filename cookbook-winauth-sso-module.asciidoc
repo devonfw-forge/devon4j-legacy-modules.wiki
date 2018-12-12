@@ -8,7 +8,7 @@ toc::[]
 
 == The Winauth-SSO module
 
-This Devonfw module allows the applications to authenticate the users using the Windows credentials. The basic result is that the login is made automatically through the browser avoiding the login form (in some browsers like _Firefox_, you may need to authenticate once).
+This devonfw module allows the applications to authenticate the users using the Windows credentials. The basic result is that the login is made automatically through the browser avoiding the login form (in some browsers like _Firefox_, you may need to authenticate once).
 
 === Single Sign On
 
@@ -56,7 +56,7 @@ public abstract class BaseWebSecurityConfig extends WebSecurityConfigurerAdapter
 
 [NOTE]
 ====
-For previous versions of the _oasp4j_ based apps, you may find `BaseWebSecurityConfig` in a different location: `general/configuration/BaseWebSecurityConfig.java`. 
+For previous versions of the _devon4j_ based apps, you may find `BaseWebSecurityConfig` in a different location: `general/configuration/BaseWebSecurityConfig.java`. 
 ====
 
 ===== Step 3: Define the security entry point and filter

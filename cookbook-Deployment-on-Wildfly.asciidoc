@@ -54,8 +54,8 @@ image::images/devonfw-deployment/wildfly/tutorial_devon_administration_deploymen
 
 *Execute below mentioned steps to create .war file :*
 
-* start a new oasp4j project from the template
-mvn -DarchetypeVersion=2.5.0 -DarchetypeGroupId=io.oasp.java.templates -DarchetypeArtifactId=oasp4j-template-server archetype:generate -DgroupId=io.oasp.application -DartifactId=sampleProj -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleProj
+* start a new devon4j project from the template
+mvn -DarchetypeVersion=3.0.0 -DarchetypeGroupId=com.devonfw.java.templates -DarchetypeArtifactId=devon4j-template-server archetype:generate -DgroupId=io.devonfw.application -DartifactId=sampleProj -Dversion=0.1-SNAPSHOT -Dpackage=io.oasp.application.sampleProj
 
 * On SpringBootApp.java 
 - Remove the exclude=xxxx option on the @SpringBootApplication annotation

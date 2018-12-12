@@ -6,7 +6,7 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Devonfw Dist IDE Developers Guide
+== devonfw Dist IDE Developers Guide
 
 === Windows
 
@@ -19,7 +19,7 @@ In this section, we focus on
 ==== Downloading the OASP IDE
 
 To create the new Devon distribution, you need to start from the last OASP-IDE distribution, that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here].
-Now, you have an OASP .zip file, so the next step is to extract the file in a folder of your local machine. After extracting the oasp4j-ide-all.zip, rename it to fit to your new devon version.
+Now, you have an OASP .zip file, so the next step is to extract the file in a folder of your local machine. After extracting the devon4j-ide-all.zip, rename it to fit to your new devon version.
 
 ==== Addition of Plugins
 
@@ -195,7 +195,7 @@ You need to include following:
 
 * Devon Sample
 * devon4sencha Sample
-* oasp4j sample
+* devon4j sample
 * oasp4js sample.
 
 *1. Create a examples directory*
@@ -209,7 +209,7 @@ To download the examples of the apps, clone the Devon repositories. To achieve t
 Once the git client is installed on your local machine, launch it and access the created examples folder or from the windows explorer in the examples folder and right click on the mouse, open the _Git Bash Here_ option.
 
 In the Git Bash window, use the clone option to get the last version of each of the sample repositories:
-For *devon* sample:
+For *devonfw* sample:
 [source,xml]
 ----
 ...workspaces\examples>git clone https://github.com/devonfw/devon.git
@@ -223,14 +223,14 @@ For *Sencha* sample:
 For *oasp server* sample:
 [source,xml]
 ----
-...workspaces\examples>git clone https://github.com/oasp/oasp4j.git
+...workspaces\examples>git clonehttps://github.com/devonfw/devon4j.git
 ----
 
-Now, you need to reset to the last stable release. To do so, in the oasp4j project in github, go to releases tab or go directly from this https://github.com/oasp/oasp4j/releases[link], copy the number related to the commit of the last release and in the git console go into the oasp4j just created directory and type the following command (replacing the {last-release-commit-number} by the number copied from github)
+Now, you need to reset to the last stable release. To do so, in the devon4j project in github, go to releases tab or go directly from this https://github.com/oasp/devon4j/releases[link], copy the number related to the commit of the last release and in the git console go into the devon4j just created directory and type the following command (replacing the {last-release-commit-number} by the number copied from github)
 
 [source,xml]
 ----
-...workspaces\examples\oasp4j>git reset --hard {last-release-commit-number}
+...workspaces\examples\devon4j>git reset --hard {last-release-commit-number}
 ----
 
 For *oasp client* sample:
@@ -282,7 +282,7 @@ For example, consider you are creating distribution for the next version release
 
 ==== Update Components List
 
-As part of the process of updating documentation, we must update the <<List of Components,Component List>> (**Java Libraries Table**). To do so, from sample root project we can use the `mvn dependency:analyse-report` command that will generate for us a list with all the libraries used in the Oasp4j project alongside other info like the version. The output files with the data will be stored in the `target` directory of each project.
+As part of the process of updating documentation, we must update the <<List of Components,Component List>> (**Java Libraries Table**). To do so, from sample root project we can use the `mvn dependency:analyse-report` command that will generate for us a list with all the libraries used in the devon4j project alongside other info like the version. The output files with the data will be stored in the `target` directory of each project.
 
 The rest of the components metadata info (Modules, included Tools) must be updated manually.
 
@@ -294,7 +294,7 @@ Add a simple .txt file named changelog, which contains information about new enh
 
 Once all above mentioned steps are performed, verify the zip ,by running all apps present in examples directory.
 For running Sencha, its already mentioned in this document above.
-For verifying oasp4j and devon , go to sample projects respectively, and launch console.bat and traverse to sample server project and fire the below maven command:
+For verifying devon4j and devon , go to sample projects respectively, and launch console.bat and traverse to sample server project and fire the below maven command:
 
 [source,xml]
 ----
@@ -329,7 +329,7 @@ For Linux, you need to follow the steps mentioned below.
 To create the new Devon distribution, you need to start from the latest OASP-IDE distribution that can be found https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[here].
 In this link, you will get OASP-IDE distribution for _Windows OS_ .
 So, you need to align this linux devon distribution with Windows version.
-Now, you have an OASP .zip file. Thus, the next step is to extract the file in a folder of your local machine. After extracting the oasp4j-ide-all.zip, you can rename it to fit to your new devon version. Now, execute below command from extracted directory:
+Now, you have an OASP .zip file. Thus, the next step is to extract the file in a folder of your local machine. After extracting the devon4j-ide-all.zip, you can rename it to fit to your new devon version. Now, execute below command from extracted directory:
 
 [source,xml]
 ----
@@ -470,7 +470,7 @@ You need to include following:
 
 * Devon Sample
 * devon4sencha Sample
-* oasp4j Sample
+* devon4j Sample
 * oasp4js Sample
 
 *1. Create a examples directory*
@@ -499,14 +499,14 @@ For *Sencha* sample:
 For *oasp server* sample:
 [source,xml]
 ----
-...workspaces\examples>git clone https://github.com/oasp/oasp4j.git
+...workspaces\examples>git clone https://github.com/devonfw/devon4j.git
 ----
 
-Now, you need to reset to the last stable release. To do so, in the oasp4j project in github, go to releases tab or go directly from this https://github.com/oasp/oasp4j/releases[link], copy the number related to the commit of the last release and in the git console go into the oasp4j just created directory and type the following command (replacing the {last-release-commit-number} by the number copied from github)
+Now, you need to reset to the last stable release. To do so, in the devon4j project in github, go to releases tab or go directly from this https://github.com/devonfw/devon4j/releases[link], copy the number related to the commit of the last release and in the git console go into the devon4j just created directory and type the following command (replacing the {last-release-commit-number} by the number copied from github)
 
 [source,xml]
 ----
-...workspaces\examples\oasp4j>git reset --hard {last-release-commit-number}
+...workspaces\examples\devon4j>git reset --hard {last-release-commit-number}
 ----
 
 For *oasp client* sample:
@@ -558,7 +558,7 @@ Add a simple .txt file named changelog, which contains information about new enh
 
 Once all above mentioned steps are performed, verify the zip ,by running all apps present in examples directory.
 For running Sencha, its already mentioned in this document above.
-For verifying oasp4j and devon , go to sample projects respectively, and launch console.bat and traverse to sample server project and fire the below maven command:
+For verifying devon4j and devon , go to sample projects respectively, and launch console.bat and traverse to sample server project and fire the below maven command:
 
 [source,xml]
 ----

@@ -8,9 +8,9 @@ toc::[]
 
 == Download and Setup
 
-In this section, you will learn how to setup the Devonfw environment and start working on first project based on Devonfw.
+In this section, you will learn how to setup the devonfw environment and start working on first project based on devonfw.
 
-The Devonfw environment contains all software and tools necessary to develop the applications with Devonfw.
+The devonfw environment contains all software and tools necessary to develop the applications with devonfw.
 
 === Prerequisites
 
@@ -18,10 +18,10 @@ In order to setup the environment, following are the prerequisites:
 
 * Internet connection (including details of your proxy configuration, if necessary)
 * 2GB of free disk space
-* The ZIP containing the latest Devonfw distribution
+* The ZIP containing the latest devonfw distribution
 
 === Download
-The Devonfw distributions can be obtained from the https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[TeamForge releases library] and are packaged in a _zip_ file that includes all the needed tools, software and configurations
+The devonfw distributions can be obtained from the https://coconet.capgemini.com/sf/frs/do/listReleases/projects.apps2_devon/frs.devon_distribution[TeamForge releases library] and are packaged in a _zip_ file that includes all the needed tools, software and configurations
 
 image::images/devconlogo_imgonly.png[,width="50"]
 .*Using devcon*
@@ -31,20 +31,20 @@ After a successful installation, you can initialize it with the command `devon d
 
 === Setup the workspace
 
-1. Unzip the Devonfw distribution into a directory of your choice. *The path to the Devonfw distribution directory should contain no spaces*, to prevent problems with some of the tools.
+1. Unzip the devonfw distribution into a directory of your choice. *The path to the devonfw distribution directory should contain no spaces*, to prevent problems with some of the tools.
 
 1. Run the batch file "create-or-update-workspace.bat".
 
 image::images/download-install/devon_guide_environment_setup_1_create_workspace.png[, width="350", devon_guide_environment_setup_1_create_workspace, link="images/download-install/devon_guide_environment_setup_1_create_workspace.png"]
 
-This will configure the included tools like Eclipse with the default settings of the Devonfw distribution.
+This will configure the included tools like Eclipse with the default settings of the devonfw distribution.
 
 The result should be as seen below
 
 image::images/download-install/devon_guide_environment_setup_2_create_workspace.png[, width="450", link="images/download-install/devon_guide_environment_setup_2_create_workspace.png"]
 [start=3]
 
-*The working Devonfw environment is ready!!!*
+*The working devonfw environment is ready!!!*
 
 *Note* : If you use a proxy to connect to the Internet, you have to manually configure it in Maven, Sencha Cmd and Eclipse. Next section explains about it.
 

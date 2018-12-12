@@ -111,7 +111,7 @@ Let’s imagine the code is hosted on GitHub, and that it’s based on Maven. Bu
 * Copy the JAR/WAR from the previous stage; run it with java -JAR/WAR .
 
 ==== 1. Create the Dockerfile
-This docker build file can be used for building any oasp4j web app with the following 
+This docker build file can be used for building any devon4j web app with the following 
 features:
 
 *   The source code is hosted on GitHub.

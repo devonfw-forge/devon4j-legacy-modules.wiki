@@ -49,12 +49,12 @@ toc::[]
     <targetPath>static/jsclient</targetPath>
 ----
 
-7. Set Application context path to **_oasp4j-sample-server_** in _/oasp4j-sample-core/src/main/resources/application.properties_ and _/oasp4j-sample-core/src/test/resources/config/application.properties_ like below
+7. Set Application context path to **_devon4j-sample-server_** in _/devon4j-sample-core/src/main/resources/application.properties_ and _/devon4j-sample-core/src/test/resources/config/application.properties_ like below
 
 [source,java]
 ----
-    server.context-path=/oasp4j-sample-server
+    server.context-path=/devon4j-sample-server
 ----
 8. Access application on following link.
 
-   >http://localhost:8080/oasp4j-sample-server
+   >http://localhost:8080/devon4j-sample-server

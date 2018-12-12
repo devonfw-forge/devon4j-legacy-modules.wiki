@@ -1,26 +1,54 @@
-= Devonfw Features
+= devonfw Features
 
 The following list shows the features of devonfw.
 
 Disclaimer: The list is most probably incomplete, please help to complete it. Further this is just an intermediate page as we want to have this in a nicer form on the official devonfw homepage.
 
 * General
-** http://www.devonfw.com/[Devonfw Homepage]
+** http://www.devonfw.com/[devonfw Homepage]
 ** https://github.com/devonfw/devon-methodology[Methodology] (Design, etc.)
 ** https://github.com/oasp/my-thai-star[Demo-App]
+** https://github.com/devonfw/devonfw-security/wiki[Security] (OWASP ASVS), some other https://github.com/devonfw/devon-enterprise/wiki/guide-security-pdf[Security Guidelines]
+** https://github.com/devonfw/microservices-book/wiki[Microservices Book]
+** https://github.com/devonfw/we-dev-on[Newsletter]
 * Tools
 ** https://github.com/devonfw/tools-cobigen/#cobigen-code-based-incremental-generator[CobiGen] (incremental Code-Generator)
-** https://github.com/devonfw/devon/wiki/Cookbook-OSS-Compliance[OSS-Compliance] and https://troom.capgemini.com/sites/vcc/engineering/Cross Cutting/Open Source/OSS-Inventory[OSS-Inventory]
-** https://github.com/oasp/oasp4j-ide/wiki[IDE] and https://github.com/devonfw/devon-ide/wiki/mgmt_ide-setup-oomph[OOMPH]
-** 
-* Java: https://github.com/oasp/oasp4j/[OASP4J] 
-** https://github.com/oasp/oasp4j/wiki[Documentation/Guides] (https://oasp.github.io/assets/PDF/OASP4J.pdf[PDF])
-*** https://github.com/oasp/oasp4j/wiki/guide-rest[REST serivces] (https://github.com/oasp/oasp4j/wiki/guide-service-client[Client])
-*** https://github.com/oasp/oasp4j/wiki/guide-soap[SOAP services] (https://github.com/oasp/oasp4j/wiki/guide-service-client[Client])
-*** https://github.com/oasp/oasp4j/wiki/guide-jpa[JPA]
-*** https://github.com/oasp/oasp4j/wiki/guide-security[Security]
-*** https://github.com/oasp/oasp4j/wiki/guide-validation[Validation]
+** https://github.com/devonfw/devon/wiki/Cookbook-OSS-Compliance[OSS-Compliance] and https://troom.capgemini.com/sites/vcc/engineering/Cross%20Cutting/Open%20Source/OSS-Inventory[OSS-Inventory]
+** https://github.com/devonfw/devon4j-ide/wiki[IDE] and https://github.com/devonfw/devon-ide/wiki/mgmt_ide-setup-oomph[OOMPH]
+** https://github.com/devonfw/devonfw-testing#install[MrChecker] (End-to-end testing framework)
+** https://github.com/devonfw/devon/wiki/devcon-user-guide[Devcon] (Console/CLI for devonfw)
+** https://github.com/oasp/oasp-docgen/wiki[DocGen] (Documentation Generator for AsciiDoc to PDF on top of asciidoctor)
+** https://github.com/oasp/asciidoc-link-checker[LinkChecker] (Verifies links in documentation)
+** https://github.com/oasp-forge/sonarqube-devon-plugin[sonarqube-devon-plugin] (to validate devonfw architecture in SonarQube)
+** https://github.com/devonfw/tools-depman[DepMan] (Analyzes and visualized dependencies between apps/microservices)
+* Java: https://github.com/devonfw/devon4j/[devon4j] 
+** https://github.com/devonfw/devon4j/wiki[Documentation/Guides] (https://repo.maven.apache.org/maven2/com/devonfw/java/doc/devon4j-doc/[PDF])
+*** https://github.com/devonfw/devon4j/wiki/guide-rest[REST serivces] (https://github.com/devonfw/devon4j/wiki/guide-service-client[Client])
+*** https://github.com/devonfw/devon4j/wiki/guide-soap[SOAP services] (https://github.com/devonfw/devon4j/wiki/guide-service-client[Client])
+*** https://github.com/devonfw/devon4j/wiki/guide-jpa[JPA]
+*** https://github.com/devonfw/devon4j/wiki/guide-security[Security]
+*** https://github.com/devonfw/devon4j/wiki/guide-validation[Validation]
+*** https://github.com/devonfw/devon-nosql[NoSQL] (Experimental draft!)
 ** https://github.com/oasp/oasp-tutorial-sources/wiki[Tutorial]
-* Angular: https://github.com/oasp/oasp4js/[OASP4JS]
-
+** https://coconet.capgemini.com/sf/docman/do/listDocuments/projects.apps2_devon/docman.root.devonfw.training.training_material.specific.backend.java[Training]
+** https://github.com/devonfw/devon4j/wiki/guide-security[Security]
+* Angular
+** https://github.com/oasp/oasp4js/[OASP4JS]
 ** https://github.com/oasp/oasp-tutorial-sources/wiki[Tutorial]
+** https://github.com/devonfw/ng-training#angular-training-powered-by-devonfw[Training] (http://www.devonfw.com/ng-training[Slides])
+** https://github.com/oasp/oasp4js-ng-project-seed[App template]
+* .NET/C#: https://github.com/oasp/oasp4net/tree/develop[OASP4NET]
+** http://oasp4net.github.io[Documentation]
+** https://www.nuget.org/packages?q=oasp[Nuget packages]
+* Node.js
+** https://github.com/oasp/oasp4fn/[OASP4FN]
+** https://github.com/oasp/oasp4fn-application-template[App template]
+* Mobile
+** https://github.com/oasp/oasp4x[OASP4X] (Xamarin)
+** https://github.com/oasp/oasp4js-ionic-application-template[Ionic app template]
+** https://github.com/devonfw/draft-tukl-oasp4mobile[OASP4Mobile] (Draft!)
+* DevOps
+** https://github.com/devonfw/devonfw-shop-floor[devonfw Shop Floor]
+** https://github.com/oasp/s2i[S2I] (Support to run devonfw on OpenShift)
+* Middleware, Platform, etc.
+** https://github.com/devonfw/portal-gateway[portal-gateway] (Microservice integration portal)

@@ -12,17 +12,17 @@ image::images/devconlogo_full.png[,align="center",width="200",Devcon, link="imag
 
 The Devon Console, *Devcon*, is a cross-platform command line tool running on the JVM that provides many automated tasks around the full life-cycle of Devon applications, from installing the basic working environment and generating a new project, to running a test server and deploying an application to production.
 
-Devcon is the easiest way to use Devonfw. By accompanying on project automation, easy command execution and declarative configuration, it gets out of your way and let you focus on your code.
+Devcon is the easiest way to use devonfw. By accompanying on project automation, easy command execution and declarative configuration, it gets out of your way and let you focus on your code.
 
 === Requirements
 
-You will need to have a Java JDK 1.7 or 1.8 installed on your system (devcon GUI requires JDK 1.8). It is *not* necessary to use the Devonfw Distribution as Devcon can be used independently from that environment. You might even want to use Devcon itself to download & extract the Devon Distribution zip file to and on your system! (see down...) 
+You will need to have a Java JDK 1.7 or 1.8 installed on your system (devcon GUI requires JDK 1.8). It is *not* necessary to use the devonfw Distribution as Devcon can be used independently from that environment. You might even want to use Devcon itself to download & extract the Devon Distribution zip file to and on your system! (see down...) 
 
 === Download Devcon
 
-From the Devonfw version 2.1.1 onwards Devcon is included by default within the Devonfw distributions.
+From the devonfw version 2.1.1 onwards Devcon is included by default within the devonfw distributions.
 
-However, if you want to install Devcon locally (Devcon can be used to get the last version of Devonfw distribution, so it can be useful to do it that way) you will need to complete the following steps:
+However, if you want to install Devcon locally (Devcon can be used to get the last version of devonfw distribution, so it can be useful to do it that way) you will need to complete the following steps:
 
 - http://devonfw.github.io/download/devcon/devcon.jar[*download the Devcon jar from the devonfw repository*]
 
@@ -35,7 +35,7 @@ java -jar devcon.jar system installDevcon
 
 This will install the devcon binaries to a folder _'.devcon'_ in your _'%HOME%'_ directory. Devcon is now added to the _'%PATH%'_ environment variable on your system, allowing it to execute directly from the console. However, after devcon installation on Windows, you need to close the console and reopen it in order to work the environment variables (only for the first time).
 
-Remember that those steps are only necessary in case you want to install Devcon locally on your environment. As mentioned before an installation of Devcon is included by default in the Devonfw distributions (version 2.1.1 or higher) which means that executing the `console.bat` script will open a command line with Devcon available. 
+Remember that those steps are only necessary in case you want to install Devcon locally on your environment. As mentioned before an installation of Devcon is included by default in the devonfw distributions (version 2.1.1 or higher) which means that executing the `console.bat` script will open a command line with Devcon available. 
 
 Once you know how obtain Devcon, two commands are available to open devon user guide. Try either one, or both of
 
@@ -227,13 +227,13 @@ This command is to say something
 
 With this global parameter, you can ask devcon to prompt for all parameters (both optional and mandatory) when launching a command.
 
-To give an example, you can use the _oasp4j create_ command (that creates a new server project based on _OASP4J_ model). In this case we would need to provide several parameters so the command call would look like
+To give an example, you can use the _devon4j create_ command (that creates a new server project based on _devon4j_ model). In this case we would need to provide several parameters so the command call would look like
 [source,batch]
 ----
-D:\devon-dist>devon oasp4j create -servername myServer -groupid com.capgemini -packagename com.capgemini.myServer -version 1.0
+D:\devon-dist>devon devon4j create -servername myServer -groupid com.capgemini -packagename com.capgemini.myServer -version 1.0
 ----
 
-As you can see the command is defined by `devon oasp4j create` words and the rest of the command line attributes are parameters.
+As you can see the command is defined by `devon devon4j create` words and the rest of the command line attributes are parameters.
 
 With the global parameter *-p* Devcon gives the user the option to avoid defining any parameter when launching the command and provide step by step all parameters after that, so the usage of some commands can be way easier.
 
@@ -241,10 +241,10 @@ Going back to the previous example if we use the *-p* parameter we get
 
 [source,batch]
 ----
-D:\devon-dist>devon oasp4j create -p
+D:\devon-dist>devon devon4j create -p
 Hello, this is Devcon!
 Copyright (c) 2016 Capgemini
-Command: devon oasp4j create
+Command: devon devon4j create
 Description: This command is used to create new server project
 
 Parameter: serverpath - where to create

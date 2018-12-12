@@ -6,13 +6,13 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Microservices in Devonfw
+== Microservices in devonfw
 
 === Introduction
 
 The Microservices architecture is an approach for application development based on a series of _small_ services grouped under a business domain. Each individual service runs autonomously and communicating with each other through their APIs. That independence between the different services allows to manage (upgrade, fix, deploy, etc.) each one without affecting the rest of the system's services. In addition to that the microservices architecture allows to scale specific services when facing an increment of the requests, so the applications based on microservices are more flexible and stable, and can be adapted quickly to demand changes.
 
-However, this new approach, developing apps based on microservices, presents some downsides. To address those, Devonfw microservices approach is based on http://cloud.spring.io/spring-cloud-netflix/[Spring Cloud Netflix], that provides all the main components for microservices integrated within Spring Boot context.   
+However, this new approach, developing apps based on microservices, presents some downsides. To address those, devonfw microservices approach is based on http://cloud.spring.io/spring-cloud-netflix/[Spring Cloud Netflix], that provides all the main components for microservices integrated within Spring Boot context.   
 
 Let's see the main challenges when working with microservices:
 
@@ -73,21 +73,21 @@ Using annotations, Spring-cloud generates, automatically, a fully configured RES
 
 link:http://cloud.spring.io/spring-cloud-static/spring-cloud-netflix/1.3.0.M1/#router_and_filter_zuul[Zuul] is the entry point of the apps based on Spring-cloud microservices. It allows dynamic routing, load balancing, monitoring and securing of requests. By default _Zuul_ uses _Ribbon_ to locate, through Eureka, the instances of the microservice that it wants to invoke and sends the requests within a _Hystrix Command_, taking advantage of its functionality.
 
-=== How to create microservices in Devonfw?
+=== How to create microservices in devonfw?
 
-Follow the instructions in the link below to set up Devonfw distribution
+Follow the instructions in the link below to set up devonfw distribution
 
-<<Download and Setup,Getting started Download and Install Devonfw distribution>> 
+<<Download and Setup,Getting started Download and Install devonfw distribution>> 
 
-Next, install Devonfw modules and dependencies
+Next, install devonfw modules and dependencies
 
 ==== Step 1: Open the console
 
-Open the Devonfw console by executing the batch file _console.bat_ from the Devonfw distribution. It is a pre-configured console which automatically uses the software and configuration provided by the Devonfw distribution.
+Open the devonfw console by executing the batch file _console.bat_ from the devonfw distribution. It is a pre-configured console which automatically uses the software and configuration provided by the devonfw distribution.
 
 ==== Step 2: Change the directory
 
-Run the following command in the console to change directory to Devonfw module
+Run the following command in the console to change directory to devonfw module
 
 [source,bash]
 ----
@@ -108,17 +108,17 @@ In case installation fails, try running the command again as it is often due to 
 
 Now, you can use the Microservices archetype given below to create Microservices. 
 
-In order to generate microservices in a Devonfw project we can choose between two approaches:
+In order to generate microservices in a devonfw project we can choose between two approaches:
 
-- generate a new OASP4J application and implement one by one all the needed components (based on Spring Cloud).
+- generate a new devon4j application and implement one by one all the needed components (based on Spring Cloud).
 
-- generate a new OASP4J application through the custom microservice archetype included in the Devonfw distributions.
+- generate a new devon4j application through the custom microservice archetype included in the devonfw distributions.
 
-That second approach, using the Devonfw microservices archetype, will generate automatically all the basic structure and components to start developing the microservices based application.
+That second approach, using the devonfw microservices archetype, will generate automatically all the basic structure and components to start developing the microservices based application.
 
-=== Devonfw archetypes
+=== devonfw archetypes
 
-To simplify starting with projects based on microservices, Devonfw includes two archetypes to generate pre-configured projects that include all the basic components of the _Spring Cloud_ implementation.
+To simplify starting with projects based on microservices, devonfw includes two archetypes to generate pre-configured projects that include all the basic components of the _Spring Cloud_ implementation.
 
 - *archetypes-microservices-infra*: generates a project with the needed infrastructure services to manage microservices. Includes the _Eureka_ service, _Zuul_ service and the authentication service.
 
@@ -126,7 +126,7 @@ To simplify starting with projects based on microservices, Devonfw includes two 
 
 === Create New Microservices infrastructure application
 
-To generate a new microservices infrastructure application through the Devonfw archetype you only need to open a Devonfw console (_console.bat_ script) and follow the same steps described in <<Creating your First Application,getting started creating new devonfw oasp4j application>>. But, instead of using the _standard_ archetype, we must provide the special infrastructure archetype `archetype-microservice-infra`. Remember to provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, Also provide the -DarchetypeVersion with latest value:
+To generate a new microservices infrastructure application through the devonfw archetype you only need to open a devonfw console (_console.bat_ script) and follow the same steps described in <<Creating your First Application,getting started creating new devonfw devon4j application>>. But, instead of using the _standard_ archetype, we must provide the special infrastructure archetype `archetype-microservice-infra`. Remember to provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, Also provide the -DarchetypeVersion with latest value:
 
 [source, bash]
 ----
@@ -157,7 +157,7 @@ This service runs by default on port _9999_, although, as in previous services, 
 
 === Create New Microservices Application 
 
-To generate a new microservice project through the Devonfw archetype, as in previous archetype example, you can follow the instructions explained in <<Creating your First Application,getting started creating new devonfw oasp4j application>>. But, instead of using the _standard_ archetype, we must provide the special microservices archetype `archetype-microservices`. Open a Devonfw console (_console.bat_ script) and launch a _Maven_ command like the following (provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, also provide the -DarchetypeVersion with latest value):
+To generate a new microservice project through the devonfw archetype, as in previous archetype example, you can follow the instructions explained in <<Creating your First Application,getting started creating new devonfw devon4j application>>. But, instead of using the _standard_ archetype, we must provide the special microservices archetype `archetype-microservices`. Open a devonfw console (_console.bat_ script) and launch a _Maven_ command like the following (provide your own values for _DgroupId_, _DartifactId_, _Dversion_ and _Dpackage_ parameters, also provide the -DarchetypeVersion with latest value):
 
 [source, bash]
 ----
@@ -168,9 +168,9 @@ That command generates a simple application containing the source code for the m
 
 The created microservice runs by default on port _9001_ and has the `context-path` with the same name than the project. This parameters can be changed through the 'application.properties' file of the project.
 
-=== How to use microservices in Devonfw?
+=== How to use microservices in devonfw?
 
-In the following sections we are going to provide some patterns to manage microservices in Devonfw using the archetype, alongside the options that each of the available modules offer.
+In the following sections we are going to provide some patterns to manage microservices in devonfw using the archetype, alongside the options that each of the available modules offer.
 
 ==== Eureka service
 
@@ -382,7 +382,7 @@ It works as follows:
 
 image::images/microservices/microservices_03.png[,width="450", link="images/microservices/microservices_03.png"]
 
-The `service-auth` service is already prepared to listen to the `/login` path and generate the two mentioned tokens. To do so we can use the `JsonWebTokenUtility` class that is implemented in Devonfw
+The `service-auth` service is already prepared to listen to the `/login` path and generate the two mentioned tokens. To do so we can use the `JsonWebTokenUtility` class that is implemented in devonfw
 
 [source,java]
 ----
@@ -469,7 +469,7 @@ public class WebSecurityConfig extends JsonWebTokenSecurityConfig {
 }
 ----
 
-In addition, Devonfw has already implemented the needed interceptors and filters to resend the security header each time that a microservice calls other microservice of the ecosystem.
+In addition, devonfw has already implemented the needed interceptors and filters to resend the security header each time that a microservice calls other microservice of the ecosystem.
 
 When validating the token, it is also checked its expiration date, so it is highly recommended that the client refresh from time to time the token, in order to update its expiration date. This is done by launching a request to `/refresh_jwt` within the `service-auth` module and sending both the _access token_ and the _refresh token_ in the header.
 
@@ -656,7 +656,7 @@ In order to invoke a microservice manually, you would need to implement the foll
 
 - Intercept the response in case it causes an error, to avoid a cascade propagation.
 
-Thanks to the combination of _Feign_, _Hystrix_, _Ribbon_, _Eureka_ and _Devonfw_ it is possible to make a call to another microservice in a declarative, very simple and almost automatic way.
+Thanks to the combination of _Feign_, _Hystrix_, _Ribbon_, _Eureka_ and _devonfw_ it is possible to make a call to another microservice in a declarative, very simple and almost automatic way.
 
 You only need to create an interface with the methods that need to be invoked. This interface must be annotated with `@FeignClient` and each of the methods created must have a path and a method in the `@RequestMapping` annotation. An example interface might be as follows:
 

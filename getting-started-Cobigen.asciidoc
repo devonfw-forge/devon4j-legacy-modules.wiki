@@ -8,23 +8,21 @@ toc::[]
 
 == Getting Started Cobigen
 
-In Devonfw we have a server-side code generator called Cobigen. Cobigen is capable to create CRUD code from an entity or generate the content of the class that defines the user permissions. Cobigen is distributed in the Devonfw distribution as an Eclipse plugin, and is available to all Devonfw developers.
+In devonfw we have a server-side code generator called Cobigen. Cobigen is capable to create CRUD code from an entity or generate the content of the class that defines the user permissions. Cobigen is distributed in the devonfw distribution as an Eclipse plugin, and is available to all devonfw developers.
 
 If you want to go deeper in Cobigen you can visit the documentation of the https://github.com/devonfw/tools-cobigen/wiki/CobiGen[Cobigen core].
 
 === Preparing Cobigen for first use
 
-Before you can use Cobigen, you have to install the templates to be used by Cobigen. The Devonfw distribution comes with a set of default templates in the directory `workspaces\main\CobiGen_Templates`.
+Before you can use Cobigen, you have to install the templates to be used by Cobigen. The Devonfw distribution comes with a set of default templates in the directory `workspaces\runtime-EclipseApplication\CobiGen_Templates`.
 
 1. Open Eclipse by executing the batch file `eclipse-main.bat`
 
-1. Select "File - Import"
+2. Select "File" right click got to CobiGen-Adapt Templates and click on that
 
-1. Select "General - Existing projects into workspace"
+3. Click on "Ok" button and if Cobigen_templates is not imported click on update 
 
-1. Select the directory `workspaces\main\CobiGen_Templates`
-
-1. Finish the import.
+4. Templates will be imported inside workspace and successfully imported message will be show .
 
 [NOTE]
 ====
@@ -157,7 +155,7 @@ public class StaffMemberEntity extends ApplicationPersistenceEntity implements S
 
 ===== Step 2: Generate classes
 
-To generate the rest of the classes concerning the StaffMember CRUD, we only have to do a right click on the `StaffMemberEntity.java` class in Eclipse Project Explorer and select "CobiGen ' Generate".
+To generate the rest of the classes concerning the Employee management CRUD, we only have to do a right click on the `EmployeeEntity.java` class in Eclipse Project Explorer and select "CobiGen ' Generate".
 
 image::images/devonfw-cobigen/devon_guide_cobigen_1_context_menu.png[,width="450", link="images/devonfw-cobigen/devon_guide_cobigen_1_context_menu.png"]
 
@@ -167,9 +165,9 @@ image::images/devonfw-cobigen/devon_guide_cobigen_2_template_selection.png[,widt
 
 In this wizard you can select which classes you want to generate, organized by layer. In this example, please select:
 
-* CRUD DAO's
 * CRUD REST services
-* CRUD logic layer (all in one)
+* CRUD Spring Data Repository
+* CRUD UC Logic
 * Entity infrastructure
 * TO's
 
@@ -195,11 +193,11 @@ Cobigen also works incrementally. Cobigen merges your changes and updates all cl
 
 == Creating user permissions
 
-In OASP4J applications the roles and permissions are defined by the _PermissionConstants_ class. The content of this class is bound with the permissions defined in the _access-control-schema.xml_ file. Cobigen let us to automatically generate (or update) the content of the _PermissionConstants_ class from the _access-control-schema.xml_ content. To achieve this we only have to follow two simple steps.
+In devon4j applications the roles and permissions are defined by the _PermissionConstants_ class. The content of this class is bound with the permissions defined in the _access-control-schema.xml_ file. Cobigen let us to automatically generate (or update) the content of the _PermissionConstants_ class from the _access-control-schema.xml_ content. To achieve this we only have to follow two simple steps.
 
 ===== Step 1: Define the permissions and roles
 
-In Eclipse open the _access-control-schema.xml_ located in _/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml_ and define the permissions to the roles or group of roles like:
+In Eclipse open the _access-control-schema.xml_ located in _/devon4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml_ and define the permissions to the roles or group of roles like:
 
 [source,xml]
 ----
@@ -221,7 +219,7 @@ This action opens a code generator wizard, like this:
 
 image::images/devonfw-cobigen/devon_guide_cobigen_8a_permissions_template_selection.png[,width="450", link="images/devonfw-cobigen/devon_guide_cobigen_8a_permissions_template_selection.png"]
 
-In this case you have only one option. Select _Permissions Constants_ and press _Finish_. You should see now the new Permissions added in the file _/oasp4j-sample-core/src/main/java/io/oasp/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java_
+In this case you have only one option. Select _Permissions Constants_ and press _Finish_. You should see now the new Permissions added in the file _/devon4j-sample-core/src/main/java/io/devonfw/gastronomy/restaurant/general/common/api/constants/PermissionConstants.java_
 
 
 [source,java]
@@ -254,6 +252,6 @@ image::images/devonfw-cobigen/devon_guide_cobigen_6_error.png[,width="250", link
 
 Click in _Advance Health Check_
 
-image::images/devonfw-cobigen/devon_guide_cobigen_7_error.png[,width="250", link="images/devonfw-cobigen/devon_guide_cobigen_7_error.png"]
+image::images/devonfw-cobigen/devon_guide_cobigen_7.png[,width="250", link="images/devonfw-cobigen/devon_guide_cobigen_7.png"]
 
-Now upgrade the template to _constants/security_permissions_ and press _OK_. You now should be able to use Cobigen to generate the _PermissionConstants_ class content.
+Health check is up to date .

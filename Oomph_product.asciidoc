@@ -86,7 +86,7 @@ The _Command Line Interface_ task is a quute powerfull task that let's you execu
 * `Argument`: the list of arguments. Note that the arguments are separated by white spaces. Arguments must not contain whitespaces by themself.
 * `Priority`: a value when this task has to be executed. `500` denotes normal execution time. Smaller numbers mean earlier.
 
-Due to some problems in Javas ProcessBuilder class spaces in paths can lead to problems if using `msiexec`. To cope with that we provide a helper script at https://raw.githubusercontent.com/oasp/oasp4j-ide/dev_oomph/oasp4j-ide-oomph-setups/resources/msiinstall.bat[OASP4J-IDE dev_oomph branch] that can be used to install msi packages properly.
+Due to some problems in Javas ProcessBuilder class spaces in paths can lead to problems if using `msiexec`. To cope with that we provide a helper script at https://raw.githubusercontent.com/oasp/oasp4j-ide/dev_oomph/oasp4j-ide-oomph-setups/resources/msiinstall.bat[devon-ide dev_oomph branch] that can be used to install msi packages properly.
 `msiinstall.bat` is thightly tailored to the oasp/devon-ide structure. It's first argument denotes the MSI package name without extension inside the `${tmp.download.location}` folder. It's second argument is the subfolder inside the `${software.location}` in which the MSI package will install it's content. This argument can be omitted.
 
 .Example

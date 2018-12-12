@@ -6,7 +6,7 @@ toc::[]
 :source-highlighter: rouge
 :listing-caption: Listing
 
-== Devon in Bluemix
+== devonfw in Bluemix
 
 === Introduction
 
@@ -39,9 +39,9 @@ The value of the VCAP_SERVICES environment variable is available only when you b
 cf env APP_NAME
 ----
 
-==== VCAP services on Devon
+==== VCAP services on devonfw
 
-A simple example below demonstrates how to work with VCAP services in Devon. In this scenario, a dashDB database service is configured in the Devon application. So, you can obtain the database credentials from VCAP service.
+A simple example below demonstrates how to work with VCAP services in devonfw. In this scenario, a dashDB database service is configured in the Devon application. So, you can obtain the database credentials from VCAP service.
 
 The JSON that Bluemix provides us with the VAP_SERVICE variable is the next:
 
@@ -142,7 +142,7 @@ In the example, you are learning how to obtain the credentials of the database. 
 
 ==== Devon logging
 
-Devon uses https://github.com/oasp/oasp4j/tree/develop/modules/logging[OASP logging module] as a logging system. The module uses http://www.slf4j.org/[SLF4J] API and the http://logback.qos.ch/[Logback] implementation and the OASP wiki contains an https://github.com/oasp/oasp4j/wiki/guide-logging[excellent entry] explaining its configuration.
+Devon uses https://github.com/devonfw/devon4j/tree/develop/modules/logging[OASP logging module] as a logging system. The module uses http://www.slf4j.org/[SLF4J] API and the http://logback.qos.ch/[Logback] implementation and the OASP wiki contains an https://github.com/devonfw/devon4j/wiki/guide-logging[excellent entry] explaining its configuration.
 
 By default, the logging system uses the following configuration:
 
@@ -176,7 +176,7 @@ By default, the logging system uses the following configuration:
 In the above configuration, each log level is written in its own file.
 [NOTE]
 ====
-Each appender has its own XML configuration file that can be found on: https://github.com/oasp/oasp4j/tree/develop/modules/logging/src/main/resources/io/oasp/logging/logback[https://github.com/oasp/oasp4j/tree/develop/modules/logging/src/main/resources/io/oasp/logging/logback].
+Each appender has its own XML configuration file that can be found on: https://github.com/devonfw/devon4j/tree/develop/modules/logging/src/main/resources/com/devonfw/logging/logback[https://github.com/devonfw/devon4j/tree/develop/modules/logging/src/main/resources/com/devonfw/logging/logback].
 ====
 
 ==== Bluemix logging

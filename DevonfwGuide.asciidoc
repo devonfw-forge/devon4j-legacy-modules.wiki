@@ -1,4 +1,4 @@
-= Devonfw Guide
+= devonfw Guide
 Jhonatan Core <jhcore@capgemini.com>
 v2.4.0
 
@@ -8,19 +8,19 @@ v2.4.0
 
 [preface]
 == Document Description
-https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_] provides a solution to building applications which combine best-in-class frameworks and libraries as well as industry proven practices and code conventions.
 It massively speeds up development, reduces risks and helps you to deliver better results.
 
-This document contains the complete compendium of the https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_]. From this link you will also find the latest release or nightly snapshot of this documentation.
+This document contains the complete compendium of the https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_]. From this link you will also find the latest release or nightly snapshot of this documentation.
 
 **Current versions:**
 
-* DevonfwGuide - v2.4.0
-* Devonfw - v2.4.0
+* devonfwGuide - v2.4.0
+* devonfw - v2.4.0
 
 **Authors:**
 
-https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_Devonfw_] Team, Capgemini
+https://troom.capgemini.com/sites/vcc/devon/getstarted.aspx[_devonfw_] Team, Capgemini
 
 :leveloffset: 1
 
@@ -65,7 +65,7 @@ include::getting-started-oasp-app-structure[]
 
 <<<<
 
-include::getting-started-understanding-oasp4j-spring-boot-config[]
+include::getting-started-understanding-devon4j-spring-boot-config[]
 
 <<<<
 
@@ -117,7 +117,7 @@ include::getting-started-deployment-on-tomcat[]
 
 :leveloffset: 0
 
-== Devonfw CookBook
+== devonfw CookBook
 
 :leveloffset: 2
 
@@ -351,7 +351,7 @@ include::Client-GUI-Cordova-How-to-start-cordova-project[]
 
 include::getting-started-oasp4js-introduction[]
 ////
-include::Client-GUI-Angular-Introduction-to-oasp4js[]
+include::Client-GUI-Angular-Introduction-to-devon4ng[]
 
 <<<<
 
@@ -367,7 +367,7 @@ include::Client-GUI-Angular-ngmodules[]
 
 <<<<
 
-include::Client-GUI-Angular-Create-New-oasp4js-Application[]
+include::Client-GUI-Angular-Create-New-devon4ng-Application[]
 
 <<<<
 

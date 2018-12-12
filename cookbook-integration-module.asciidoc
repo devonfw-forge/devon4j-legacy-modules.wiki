@@ -18,7 +18,7 @@ The _Integration Module_ is a Java module based on https://projects.spring.io/sp
 
 - *Java Message Service*: JMS allows applications to exchange messages using reliable and loosely coupled communication. To achieve this, the communication is done through message queues so the different applications (message server, and message clients) don’t know the actual addresses of each other, so they work in an emitter/subscriber manner.  To manage those message queues, that are "out" of the applications but should be accessible, the solution provided by Devon relies on a message broker that will be in charge of messages infrastructure.
 
-- *Apache Active MQ*: The _channels_, _queues_ and _messages_ that the solution is based on, need an external infrastructure to be supported. The Devonfw implementation relies on http://activemq.apache.org/[Apache Active MQ] as the message broker to manage the messages and queues that the different applications will use as communication channel. _Active MQ_ is an open source infrastructure that is one of the most popular messaging servers and provides fully support for _JMS_.
+- *Apache Active MQ*: The _channels_, _queues_ and _messages_ that the solution is based on, need an external infrastructure to be supported. The devonfw implementation relies on http://activemq.apache.org/[Apache Active MQ] as the message broker to manage the messages and queues that the different applications will use as communication channel. _Active MQ_ is an open source infrastructure that is one of the most popular messaging servers and provides fully support for _JMS_.
 
 - *Spring Integration* extends the Spring framework to support the Enterprise Integration (system interconnection, electronic data interchange, product data exchange and distributed computing environments). Spring Integration enables lightweight messaging within Spring-based applications providing a simple model for building enterprise integration solutions while maintaining the separation of concerns. Among its features Spring Integration provides JMS support through Channel Adapters for receiving JMS messages.
 
@@ -144,7 +144,7 @@ We will see the detailed usage of the module in the upcoming sections.
 
 ==== Default channels
 
-Based on the mentioned stack of technologies, the Devonfw _Integration module_ provides three communication channels pre-configured and ready to be used out-of-the-box. The user will only need to _enable_ it through the module configuration.
+Based on the mentioned stack of technologies, the devonfw _Integration module_ provides three communication channels pre-configured and ready to be used out-of-the-box. The user will only need to _enable_ it through the module configuration.
 
 ===== Simple message channel
 
@@ -374,7 +374,7 @@ image::images/integration/activemq_simplechannel_read.png[,width="450", link="im
 
 The first you should note is that now the _Number of Consumers_ is _1_ as we have subscribed an application to the channel. Then the _Pending Messages_ has changed to _0_ and the _Messages Dequeued_ has increased to _1_.
 
-At this point we have finished the example for the _in flow_ of the _Integration module_ default _simple channel_. Now you have the whole picture of how a simple integration channel works with Devonfw _Integration module_ and _Active MQ_ server.
+At this point we have finished the example for the _in flow_ of the _Integration module_ default _simple channel_. Now you have the whole picture of how a simple integration channel works with devonfw _Integration module_ and _Active MQ_ server.
 
 ===== How to use the default request-reply channel
 
@@ -670,13 +670,13 @@ Waiting...
 ASYNC RESPONSE: Hello World
 ----
 
-With this we have completed the example about the default asynchronous channel for the request-reply flow of the Devonfw _Integration module_.
+With this we have completed the example about the default asynchronous channel for the request-reply flow of the devonfw _Integration module_.
  
 Also here ends the content about the pre-configured part of the module. Next we will see how to create, programmatically, new channels and queues.
 
 ==== Creating new channels
 
-The Devonfw _Integration module_ provides the option of creating new channels programmatically. The user can generate new channels and send and receive messages defining every step in Java code, without the necessity of configure anything.
+The devonfw _Integration module_ provides the option of creating new channels programmatically. The user can generate new channels and send and receive messages defining every step in Java code, without the necessity of configure anything.
 
 ===== Types of channels that can be created
 
