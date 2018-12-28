@@ -10,7 +10,7 @@ toc::[]
 
 === Run the Server
 
-*Make sure that the SERVER (devon4j) is Up and Running! Otherwise, you wont be able to access any back-end functionalities.*
+IMPORTANT: *Make sure that the SERVER (devon4j) is Up and Running! Otherwise, you wont be able to access any back-end functionalities.*
 
 You can setup the server part using steps mentioned <<Configuring and Running devon4j Application,here>>.
 
