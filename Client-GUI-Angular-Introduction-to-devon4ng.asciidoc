@@ -8,7 +8,7 @@ toc::[]
 
 == devon4ng
 
-[_devon4ng_] is the devonfw front-end implementation based on Angular framework. It supports the development of Angular applications.  https://github.com/devonfw/devon4ng[_devon4ng_] includes Google Material Design as a main visual language, to take the maximum advantage of Angular possibilities and Material components. This makes it possible to build a modular, well-designed and responsive front-end applications.
+https://github.com/devonfw/devon4ng[_devon4ng_] is the devonfw front-end implementation based on Angular framework. It supports the development of Angular applications.  https://github.com/devonfw/devon4ng[_devon4ng_] includes Google Material Design as a main visual language, to take the maximum advantage of Angular possibilities and Material components. This makes it possible to build a modular, well-designed and responsive front-end applications.
 
 === devon4ng Technology Stack
 
