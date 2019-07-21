@@ -1,3 +1,5 @@
+IMPORTANT: **This documentation is deprecated** and will be removed in the following days. Please refer to the new documentation available here https://github.com/devonfw/devonfw-guide/raw/master/devonfw_guide.pdf
+
 = devonfw Guide
  
 Version 3.0
